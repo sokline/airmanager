@@ -1,17 +1,8 @@
-Вижу три проблемы:
-
-1. **OPS не работает** — при переключении режима canvas удаляется из DOM и не восстанавливается
-2. **Надписи работ мелкие** — font-size: 8px слишком маленький
-3. **SPLIT не работает** — та же проблема с canvas
-
-Исправляю:
-
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>ATC Simulator — ULLI / EUROSCOP</title>
+<title>ATC Simulator — ULLI / EUROSCOPE</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Consolas', monospace; background: #0a0e14; color: #9fb8c9; overflow: hidden; height: 100vh; font-size: 12px; }
@@ -2775,14 +2766,3 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
-```
-
-Исправил три проблемы:
-
-1. **OPS теперь работает** — создал отдельные контейнеры `del-panel` и `ops-panel` внутри center, которые показываются/скрываются через CSS вместо удаления canvas из DOM
-
-2. **Надписи работ теперь читаемы** — увеличил font-size с 8px до 11px, добавил белый цвет текста и тень для контраста: `font-size: 11px; color: #fff; font-weight: bold; text-shadow: 0 0 2px rgba(0,0,0,0.8);`
-
-3. **SPLIT теперь работает** — оба панеля (DEL и OPS) отображаются рядом через flexbox, каждый занимает 50% ширины
-
-Теперь при переключении между режимами canvas не удаляется, а просто скрывается через `display: none`, что позволяет корректно возвращаться к радару.
