@@ -206,9 +206,9 @@
   .delivery-status.rejected { background: #3a1a1a; color: #f87171; }
   .delivery-status.rescheduled { background: #1a2332; color: #60a5fa; }
   .del-schedule { position: relative; background: #0a0e14; border: 1px solid #2a3a4f; padding: 10px; overflow-x: auto; }
-  .del-schedule-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 11px; color: #fbbf24; letter-spacing: 1px; position: sticky; top: 0; background: #0a0e14; z-index: 5; padding: 4px 0; }
+  .del-schedule-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 11px; color: #fbbf24; letter-spacing: 1px; }
   .del-timeline-wrap { position: relative; min-width: 100%; }
-  .del-time-axis { display: flex; justify-content: space-between; border-bottom: 1px solid #2a3a4f; padding-bottom: 4px; margin-bottom: 8px; font-size: 9px; color: #6b7a8f; position: sticky; top: 30px; background: #0a0e14; z-index: 4; padding-top: 4px; }
+  .del-time-axis { display: flex; justify-content: space-between; border-bottom: 1px solid #2a3a4f; padding-bottom: 4px; margin-bottom: 8px; font-size: 9px; color: #6b7a8f; }
   .del-flight-row { display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px dotted #1a2332; font-size: 10px; min-height: 36px; }
   .del-flight-info { color: #9fb8c9; }
   .del-flight-info .del-cs { color: #4ade80; font-weight: bold; }
@@ -345,6 +345,42 @@
   .svc-request-block .sr-actions button { padding: 3px 8px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; font-size: 10px; }
   .svc-request-block .sr-actions button.approve { background: #1f3a2a; border-color: #4ade80; color: #4ade80; }
   .svc-request-block .sr-actions button.reject { background: #3a1a1a; border-color: #f87171; color: #f87171; }
+  /* RWY MODE MATRIX */
+  .rwy-matrix { display: grid; grid-template-columns: 140px 1fr 1fr 1fr; gap: 4px; margin-top: 8px; font-size: 11px; }
+  .rwy-matrix .header-cell { background: #1a2332; padding: 6px; text-align: center; color: #fbbf24; font-weight: bold; border: 1px solid #2a3a4f; }
+  .rwy-matrix .rwy-label { background: #1a2332; padding: 6px; color: #4ade80; font-weight: bold; border: 1px solid #2a3a4f; display: flex; align-items: center; }
+  .rwy-matrix .mode-cell { background: #0a0e14; padding: 6px; border: 1px solid #2a3a4f; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .15s; }
+  .rwy-matrix .mode-cell:hover { background: #1a2332; }
+  .rwy-matrix .mode-cell.active { background: #1f3a2a; border-color: #4ade80; }
+  .rwy-matrix .mode-cell input[type=checkbox] { margin-right: 6px; accent-color: #4ade80; width: 14px; height: 14px; }
+  /* STANDS TAB */
+  .apron-section { margin-bottom: 16px; }
+  .apron-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #1a2332; border: 1px solid #2a3a4f; border-left: 4px solid #60a5fa; margin-bottom: 8px; }
+  .apron-header .apron-name { color: #60a5fa; font-weight: bold; font-size: 12px; }
+  .apron-header .apron-desc { color: #6b7a8f; font-size: 10px; margin-top: 2px; }
+  .apron-header .apron-stats { color: #9fb8c9; font-size: 11px; }
+  .apron-header .apron-stats .free { color: #4ade80; }
+  .apron-header .apron-stats .busy { color: #fbbf24; }
+  .stands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; }
+  .stand-card { background: #0a0e14; border: 1px solid #2a3a4f; padding: 8px; cursor: pointer; transition: all .15s; position: relative; }
+  .stand-card:hover { border-color: #4ade80; background: #1a2332; }
+  .stand-card.free { border-left: 3px solid #4ade80; }
+  .stand-card.occupied { border-left: 3px solid #fbbf24; background: #1a1a0a; }
+  .stand-card .stand-id { color: #4ade80; font-weight: bold; font-size: 12px; }
+  .stand-card.occupied .stand-id { color: #fbbf24; }
+  .stand-card .stand-ac { color: #9fb8c9; font-size: 10px; margin-top: 2px; }
+  .stand-card .stand-timer { color: #fbbf24; font-size: 10px; margin-top: 4px; font-weight: bold; }
+  .stand-card .stand-type { color: #6b7a8f; font-size: 9px; margin-top: 2px; }
+  .stand-detail-modal { background: #0f1620; border: 1px solid #4ade80; width: 600px; max-height: 80vh; overflow-y: auto; }
+  .stand-detail-header { padding: 14px 18px; background: linear-gradient(180deg, #1a2332, #0f1620); border-bottom: 1px solid #2a3a4f; display: flex; justify-content: space-between; align-items: center; }
+  .stand-detail-header .sd-name { color: #4ade80; font-size: 18px; font-weight: bold; }
+  .stand-detail-header .sd-sub { color: #6b7a8f; font-size: 11px; margin-top: 2px; }
+  .stand-detail-header .close-btn { background: none; border: 1px solid #f87171; color: #f87171; width: 28px; height: 28px; cursor: pointer; font-family: inherit; }
+  .stand-detail-body { padding: 16px; }
+  .stand-history-item { padding: 6px 8px; border-bottom: 1px solid #1a2332; font-size: 10px; display: grid; grid-template-columns: 80px 100px 1fr; gap: 8px; }
+  .stand-history-item .sh-time { color: #6b7a8f; }
+  .stand-history-item .sh-ac { color: #4ade80; font-weight: bold; }
+  .stand-history-item .sh-msg { color: #9fb8c9; }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: #0a0e14; }
   ::-webkit-scrollbar-thumb { background: #2a3a4f; }
@@ -360,12 +396,12 @@
       <div class="role-option" data-role="atc" onclick="selectRole('atc')">
         <div class="role-icon">📡</div>
         <div class="role-name">ДИСПЕТЧЕР ОВД</div>
-        <div class="role-desc">GND · TWR · APP · CTR<br>Радар, управление движением</div>
+        <div class="role-desc">GND · TWR · APP · CTR</div>
       </div>
       <div class="role-option" data-role="del" onclick="selectRole('del')">
         <div class="role-icon">📋</div>
         <div class="role-name">ДЕЛИВЕРИ / GPS</div>
-        <div class="role-desc">DEL · Оператор наземных служб<br>Расписание, службы, экономика</div>
+        <div class="role-desc">DEL · Наземные службы</div>
       </div>
       <div class="role-option" data-role="full" onclick="selectRole('full')">
         <div class="role-icon">🎛️</div>
@@ -438,6 +474,7 @@
       <div class="tabs">
         <div class="tab active" data-tab="selected">БОРТ</div>
         <div class="tab" data-tab="fids">ТАБЛО</div>
+        <div class="tab" data-tab="stands">СТОЯНКИ</div>
         <div class="tab" data-tab="del">ДЕЛИВЕРИ</div>
         <div class="tab" data-tab="svc-requests">ЗАПРОСЫ СЛУЖБ</div>
         <div class="tab" data-tab="requests">ЗАПРОСЫ</div>
@@ -460,6 +497,9 @@
           <div class="flight-row header"><div>РЕЙС</div><div>ОТК</div><div>ВРЕМЯ</div><div>СТАТУС</div><div>ВС</div></div>
           <div id="fids-arr"></div>
         </div>
+      </div>
+      <div class="tab-content" id="tab-stands">
+        <div class="fids-section" id="stands-section"></div>
       </div>
       <div class="tab-content" id="tab-del">
         <div class="fids-section" id="del-schedule-section"></div>
@@ -488,6 +528,17 @@
 
 <div class="toast-container" id="toast-container"></div>
 
+<!-- STAND DETAIL MODAL -->
+<div class="modal-bg" id="modal-stand">
+  <div class="stand-detail-modal">
+    <div class="stand-detail-header">
+      <div><div class="sd-name" id="sd-name">—</div><div class="sd-sub" id="sd-sub">—</div></div>
+      <button class="close-btn" onclick="closeStandModal()">×</button>
+    </div>
+    <div class="stand-detail-body" id="stand-detail-body"></div>
+  </div>
+</div>
+
 <!-- METAR MODAL -->
 <div class="modal-bg" id="modal-metar">
   <div class="modal">
@@ -495,14 +546,7 @@
       <h3>🌤 METAR ULLI — ПУЛКОВО</h3>
       <button onclick="closeMetarModal()" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:18px">×</button>
     </div>
-    <div class="modal-body">
-      <div id="metar-content"></div>
-      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
-        <button onclick="fetchRealMetar()" style="padding:6px 16px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">🔄 ОБНОВИТЬ (реальный)</button>
-        <button onclick="generateMetar()" style="padding:6px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">🎲 СГЕНЕРИРОВАТЬ</button>
-        <button onclick="closeMetarModal()" style="padding:6px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">ЗАКРЫТЬ</button>
-      </div>
-    </div>
+    <div class="modal-body" id="metar-content"></div>
   </div>
 </div>
 
@@ -519,9 +563,9 @@
 
 <!-- RUNWAY MODAL -->
 <div class="modal-bg" id="modal-rwy">
-  <div class="modal">
+  <div class="modal wide">
     <div class="modal-header">
-      <h3>🛬 УПРАВЛЕНИЕ ВПП</h3>
+      <h3>🛬 УПРАВЛЕНИЕ ВПП И РЕЖИМАМИ</h3>
       <button onclick="closeRwyModal()" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:18px">×</button>
     </div>
     <div class="modal-body" id="rwy-modal-body"></div>
@@ -564,6 +608,7 @@
           <div style="color:#60a5fa; font-size:10px; margin-bottom:6px;">СЛУЖБЫ</div>
           <div class="check-row"><input type="checkbox" id="s-checkin" checked><label for="s-checkin">Регистрация</label></div>
           <div class="check-row"><input type="checkbox" id="s-baggage" checked><label for="s-baggage">Багаж</label></div>
+          <div class="check-row"><input type="checkbox" id="s-cargo" checked><label for="s-cargo">Грузовой терминал</label></div>
           <div class="check-row"><input type="checkbox" id="s-fuel" checked><label for="s-fuel">Топливо</label></div>
           <div class="check-row"><input type="checkbox" id="s-cleaning" checked><label for="s-cleaning">Клининг</label></div>
           <div class="check-row"><input type="checkbox" id="s-catering" checked><label for="s-catering">Кейтеринг</label></div>
@@ -633,34 +678,35 @@ const state = {
   maintenance: [],
   nextFlightNum: 100,
   nextACReg: 1,
-  activeRunway: '10L',
-  runwayDirection: '10',
-  modules: { del:true, gnd:true, twr:true, app:true, ctr:true, checkin:true, baggage:true, fuel:true, cleaning:true, catering:true, water:true, sewage:true, stairs:true, tow:true, tech:true, deice:true },
+  modules: { del:true, gnd:true, twr:true, app:true, ctr:true, checkin:true, baggage:true, cargo:true, fuel:true, cleaning:true, catering:true, water:true, sewage:true, stairs:true, tow:true, tech:true, deice:true },
   draggingDB: null, dragStartX:0, dragStartY:0, dragOffsetStartX:0, dragOffsetStartY:0,
   cmdPanelSignature: '',
   cmdPanelInteracting: false,
   requestCounter: 0,
   viewMode: 'radar',
   userRole: null,
-  economy: { enabled: true, balance: 5000000, revenue: 0, expenses: 0, prices: { landing:150000, takeoff:120000, parking:5000, fuel:85, cleaning:45000, catering:120000 } },
+  economy: { enabled: true, balance: 5000000, revenue: 0, expenses: 0, prices: { landing:150000, takeoff:120000, parking:5000, fuel:85, cleaning:45000, catering:120000, cargo:250000 } },
+  // RWY CONFIG: 2 физические ВПП, каждая может быть в режиме ARR/DEP/BOTH
   runways: {
-    '10L': { status: 'OPEN', closeUntil: 0, closeReason: '' },
-    '10R': { status: 'OPEN', closeUntil: 0, closeReason: '' },
-    '28R': { status: 'OPEN', closeUntil: 0, closeReason: '' },
-    '28L': { status: 'OPEN', closeUntil: 0, closeReason: '' },
+    '10L/28R': { status: 'OPEN', closeUntil: 0, closeReason: '', mode: 'BOTH' },
+    '10R/28L': { status: 'OPEN', closeUntil: 0, closeReason: '', mode: 'BOTH' },
   },
+  runwayDirection: '10',
   aprons: {
-    '1': { status: 'OPEN', closeUntil: 0, closeReason: '' },
-    '2': { status: 'OPEN', closeUntil: 0, closeReason: '' },
-    '3': { status: 'OPEN', closeUntil: 0, closeReason: '' },
-    '6': { status: 'OPEN', closeUntil: 0, closeReason: '' },
-    '7': { status: 'OPEN', closeUntil: 0, closeReason: '' },
+    '1': { status: 'OPEN', closeUntil: 0, closeReason: '', name: 'Перрон №1 (основной)', desc: '102-105 международные, 106-109 внутренние' },
+    '2': { status: 'OPEN', closeUntil: 0, closeReason: '', name: 'Перрон №2 (вспомогательный)', desc: 'Псковавиа и др.' },
+    '3': { status: 'OPEN', closeUntil: 0, closeReason: '', name: 'Перрон №3', desc: 'Ремонтная база Россия' },
+    '4': { status: 'OPEN', closeUntil: 0, closeReason: '', name: 'Перрон №4', desc: 'Вертолёты и АОН' },
+    '5': { status: 'OPEN', closeUntil: 0, closeReason: '', name: 'Перрон №5', desc: 'АОН' },
+    '6': { status: 'OPEN', closeUntil: 0, closeReason: '', name: 'Перрон №6 (бизнес)', desc: 'Пулково-3, бизнес-джеты, 30+ стоянок' },
+    '7': { status: 'OPEN', closeUntil: 0, closeReason: '', name: 'Перрон №7 (грузовой)', desc: 'Грузовой терминал' },
   },
   metar: { vis: 10000, windDir: 100, windSpd: 5, temp: -5, dew: -8, qnh: 1013, cloud: 'FEW020', raw: '', lastUpdate: 0 },
   toasts: [],
   bellItems: [],
   selectedRole: null,
-  svcRequests: [], // Отдельный блок запросов на службы
+  svcRequests: [],
+  selectedStand: null,
 };
 
 const controllers = [
@@ -696,41 +742,108 @@ const airport = {
   taxiEdges: [],
 };
 
-// Реальные стоянки Пулково (упрощённо)
-const standDefs = [];
-// Apron 1: 101-155
-for (let i=1; i<=55; i++) standDefs.push({ id: String(i).padStart(3,'0'), apron: '1' });
-// Apron 2: 301-389
-for (let i=301; i<=389; i++) standDefs.push({ id: String(i), apron: '2' });
-// Apron 6,7: 600-711
-for (let i=600; i<=711; i++) standDefs.push({ id: String(i), apron: i<650?'6':'7' });
+// Реальные стоянки Пулково по перронам
+const apronStands = {
+  '1': { // Основной - международные и внутренние
+    name: 'Перрон №1 (основной)',
+    desc: '102-105 международные, 106-109 внутренние',
+    stands: ['102','103','104','105','106','107','108','109','110','111','112','113','114','115','131','132','133','134','135','136','137','138','139','140','141','142','143','144','145','150','151','152','153','154','155'],
+    color: '#60a5fa',
+  },
+  '2': { // Вспомогательный
+    name: 'Перрон №2 (вспомогательный)',
+    desc: 'Псковавиа и другие региональные',
+    stands: ['301','302','303','304','305','306','307','308','309','310','311','312','313','314','315','316','317','318','319'],
+    color: '#a78bfa',
+  },
+  '3': { // Ремонтная база
+    name: 'Перрон №3',
+    desc: 'Ремонтная база авиакомпании Россия',
+    stands: ['379','380','381','382','383','384','385','386','387','388','389'],
+    color: '#f472b6',
+  },
+  '4': { // Вертолёты и АОН
+    name: 'Перрон №4 (вертолёты/АОН)',
+    desc: 'Вертолёты и авиация общего назначения',
+    stands: ['H01','H02','H03','H04','G01','G02','G03','G04'],
+    color: '#fbbf24',
+  },
+  '5': { // АОН
+    name: 'Перрон №5 (АОН)',
+    desc: 'Авиация общего назначения',
+    stands: ['A01','A02','A03','A04','A05','A06','A07','A08'],
+    color: '#fbbf24',
+  },
+  '6': { // Бизнес
+    name: 'Перрон №6 (бизнес)',
+    desc: 'Пулково-3, бизнес-джеты, 3 парадные',
+    stands: ['600','601','602','603','604','605','606','607','608','609','610','611','612','701','702','703','704','705','706','707','708','709','710','711'],
+    color: '#fbbf24',
+  },
+  '7': { // Грузовой
+    name: 'Перрон №7 (грузовой)',
+    desc: 'Грузовой терминал',
+    stands: ['C01','C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12'],
+    color: '#f87171',
+  },
+};
 
-// Используем первые 40 стоянок для производительности
-const usedStands = standDefs.slice(0, 40);
-usedStands.forEach((s, i) => {
-  const row = Math.floor(i / 8);
-  const col = i % 8;
-  const x = 0.38 + col * 0.03 + (row % 2) * 0.015;
-  const y = 0.35 + row * 0.04;
-  airport.stands.push({ id: s.id, x: x, y: y, node: 'S'+i, apron: s.apron, occupied: false });
-  airport.taxiNodes['S'+i] = { x: x, y: y };
+// Генерация стоянок
+let standIdx = 0;
+Object.entries(apronStands).forEach(([apronId, apron]) => {
+  apron.stands.forEach((standId, i) => {
+    const row = Math.floor(i / 8);
+    const col = i % 8;
+    const baseX = 0.30 + (parseInt(apronId) * 0.08);
+    const baseY = 0.30 + (row * 0.06);
+    const x = baseX + col * 0.025 + (row % 2) * 0.012;
+    const y = baseY + (row * 0.04);
+    airport.stands.push({
+      id: standId,
+      apron: apronId,
+      x: x, y: y,
+      node: 'S'+standIdx,
+      occupied: false,
+      occupiedBy: null,
+      occupiedSince: 0,
+      history: [],
+      type: apronId === '7' ? 'cargo' : (apronId === '6' ? 'business' : apronId === '4' || apronId === '5' ? 'ga' : 'passenger'),
+    });
+    airport.taxiNodes['S'+standIdx] = { x: x, y: y };
+    standIdx++;
+  });
 });
 
-// Соединения между стоянками
-for (let i=0; i<airport.stands.length-1; i++) {
-  if ((i+1) % 8 !== 0) airport.taxiEdges.push(['S'+i, 'S'+(i+1)]);
-  if (i+8 < airport.stands.length) airport.taxiEdges.push(['S'+i, 'S'+(i+8)]);
-}
-// Соединения с ВПП
-const midStand = Math.floor(airport.stands.length/2);
+// Соединения между стоянками внутри перрона
+Object.entries(apronStands).forEach(([apronId, apron]) => {
+  const apronStandsList = airport.stands.filter(s => s.apron === apronId);
+  for (let i=0; i<apronStandsList.length-1; i++) {
+    if ((i+1) % 8 !== 0) airport.taxiEdges.push([apronStandsList[i].node, apronStandsList[i+1].node]);
+    if (i+8 < apronStandsList.length) airport.taxiEdges.push([apronStandsList[i].node, apronStandsList[i+8].node]);
+  }
+});
+
+// Соединения перронов с ВПП
+const apronConnectors = {
+  '1': 'HS10L', '2': 'HS10L', '3': 'HS10L',
+  '4': 'HS10R', '5': 'HS10R', '6': 'HS10R', '7': 'HS10R',
+};
 airport.taxiNodes['HS10L'] = { x: 0.40, y: 0.515 };
 airport.taxiNodes['HS10R'] = { x: 0.40, y: 0.635 };
 airport.taxiNodes['RWY10L'] = { x: 0.25, y: 0.52 };
 airport.taxiNodes['RWY10R'] = { x: 0.31, y: 0.64 };
-airport.taxiEdges.push(['S'+midStand, 'HS10L']);
-airport.taxiEdges.push(['S'+Math.floor(airport.stands.length/3), 'HS10R']);
 airport.taxiEdges.push(['HS10L', 'RWY10L']);
 airport.taxiEdges.push(['HS10R', 'RWY10R']);
+
+// Соединяем каждый перрон с ближайшим HS
+Object.entries(apronStands).forEach(([apronId, apron]) => {
+  const apronStandsList = airport.stands.filter(s => s.apron === apronId);
+  if (apronStandsList.length > 0) {
+    const connector = apronConnectors[apronId];
+    const midStand = apronStandsList[Math.floor(apronStandsList.length/2)];
+    airport.taxiEdges.push([midStand.node, connector]);
+  }
+});
 
 function findTaxiPath(fromNode, toNode) {
   const nodes = airport.taxiNodes;
@@ -760,7 +873,22 @@ function findTaxiPath(fromNode, toNode) {
   return path.map(n => ({ name: n, x: nodes[n].x, y: nodes[n].y }));
 }
 
-function findFreeStand() {
+function findFreeStand(apronPref, acType, isCargo) {
+  // Приоритет: cargo -> apron 7, business -> apron 6, GA -> 4/5, passenger -> 1
+  let targetApron = apronPref;
+  if (isCargo) targetApron = '7';
+  else if (acType === 'B747' || acType === 'B777' || acType === 'A330F' || acType === 'B767F') targetApron = '7';
+  else if (['GLF5','CL60','C560','H25B'].includes(acType)) targetApron = pick(['4','5','6']);
+  
+  // Ищем свободную стоянку в предпочтительном перроне
+  for (const s of airport.stands) {
+    if (s.apron === targetApron && !s.occupied) return s;
+  }
+  // Если нет — в любом свободном подходящем типа
+  for (const s of airport.stands) {
+    if (!s.occupied && (isCargo ? s.apron === '7' : s.apron !== '7')) return s;
+  }
+  // В крайнем случае — любая
   for (const s of airport.stands) {
     if (!s.occupied) return s;
   }
@@ -792,15 +920,23 @@ const defaultRoutes = [
   { from_city:'СПб', from_icao:'ULLI', to_city:'Москва', to_icao:'UUEE', count:6, airline:'SU' },
   { from_city:'СПб', from_icao:'ULLI', to_city:'Екатеринбург', to_icao:'USSS', count:2, airline:'U6' },
   { from_city:'Минск', from_icao:'UMMS', to_city:'СПб', to_icao:'ULLI', count:2, airline:'B2' },
+  { from_city:'СПб', from_icao:'ULLI', to_city:'Франкфурт', to_icao:'EDDF', count:1, airline:'SU', cargo: true },
+  { from_city:'Шанхай', from_icao:'ZSPD', to_city:'СПб', to_icao:'ULLI', count:1, airline:'CK', cargo: true },
 ];
 state.routes = JSON.parse(JSON.stringify(defaultRoutes));
 
 const cabinLayouts = {
-  A320: { rows: 30, config: ['A','B','C','aisle','D','E','F'], total: 180, fuelCapacity: 24000 },
-  B738: { rows: 30, config: ['A','B','C','aisle','D','E','F'], total: 180, fuelCapacity: 26000 },
-  E190: { rows: 25, config: ['A','C','aisle','D','F'], total: 100, fuelCapacity: 13000 },
-  A321: { rows: 35, config: ['A','B','C','aisle','D','E','F'], total: 210, fuelCapacity: 32000 },
-  B763: { rows: 28, config: ['A','B','C','aisle','D','E','F','G'], total: 210, fuelCapacity: 91000 },
+  A320: { rows: 30, config: ['A','B','C','aisle','D','E','F'], total: 180, fuelCapacity: 24000, category: 'passenger' },
+  B738: { rows: 30, config: ['A','B','C','aisle','D','E','F'], total: 180, fuelCapacity: 26000, category: 'passenger' },
+  E190: { rows: 25, config: ['A','C','aisle','D','F'], total: 100, fuelCapacity: 13000, category: 'passenger' },
+  A321: { rows: 35, config: ['A','B','C','aisle','D','E','F'], total: 210, fuelCapacity: 32000, category: 'passenger' },
+  B763: { rows: 28, config: ['A','B','C','aisle','D','E','F','G'], total: 210, fuelCapacity: 91000, category: 'passenger' },
+  B747: { rows: 0, config: [], total: 0, fuelCapacity: 200000, category: 'cargo', cargoCapacity: 140000 },
+  B777: { rows: 0, config: [], total: 0, fuelCapacity: 180000, category: 'cargo', cargoCapacity: 100000 },
+  A330F: { rows: 0, config: [], total: 0, fuelCapacity: 140000, category: 'cargo', cargoCapacity: 70000 },
+  B767F: { rows: 0, config: [], total: 0, fuelCapacity: 90000, category: 'cargo', cargoCapacity: 52000 },
+  GLF5: { rows: 0, config: [], total: 0, fuelCapacity: 18000, category: 'business' },
+  CL60: { rows: 0, config: [], total: 0, fuelCapacity: 12000, category: 'business' },
 };
 
 const maleNames = ['Иванов','Петров','Сидоров','Кузнецов','Попов','Соколов','Лебедев','Козлов'];
@@ -877,6 +1013,7 @@ function generatePassenger(id, seatNo) {
 
 function generatePassengersForFlight(flight) {
   const layout = cabinLayouts[flight.acType] || cabinLayouts.A320;
+  if (layout.category !== 'passenger') return [];
   const paxCount = Math.floor(layout.total * rand(0.7, 0.98));
   const passengers = [];
   const seats = [];
@@ -904,19 +1041,34 @@ const serviceTypes = [
   { id:'tow', name:'Буксировщик', icon:'🚜', duration: 600000, module:'tow', mandatory: false, category:'apron', price: 35000 },
   { id:'tech', name:'Тех. осмотр', icon:'🔧', duration: 2700000, module:'tech', mandatory: false, category:'apron', price: 80000 },
   { id:'deice', name:'Антиобледенитель', icon:'❄️', duration: 1200000, module:'deice', mandatory: false, category:'apron', price: 95000 },
+  // Грузовые службы
+  { id:'cargo_load', name:'Погрузка груза', icon:'📦↓', duration: 3600000, module:'cargo', mandatory: true, category:'cargo', price: 150000 },
+  { id:'cargo_unload', name:'Выгрузка груза', icon:'📦↑', duration: 3000000, module:'cargo', mandatory: true, category:'cargo', price: 120000 },
+  { id:'cargo_security', name:'Досмотр груза', icon:'🔒', duration: 1800000, module:'cargo', mandatory: true, category:'cargo', price: 80000 },
+  { id:'cargo_customs', name:'Таможня груза', icon:'🛃', duration: 2400000, module:'cargo', mandatory: true, category:'cargo', price: 100000 },
+  { id:'cargo_storage', name:'Хранение на складе', icon:'🏭', duration: 7200000, module:'cargo', mandatory: false, category:'cargo', price: 50000 },
+  { id:'cargo_docs', name:'Оформление документов', icon:'📋', duration: 1200000, module:'cargo', mandatory: true, category:'cargo', price: 30000 },
 ];
 
 function generateServicesForFlight(flight) {
   const services = [];
   const baseTime = flight.schedDep - 3*3600000;
   let t = baseTime;
-  serviceTypes.filter(s => s.mandatory && state.modules[s.module]).forEach((st, idx) => {
+  const isCargo = cabinLayouts[flight.acType]?.category === 'cargo';
+  
+  const applicableServices = serviceTypes.filter(s => {
+    if (s.mandatory && !state.modules[s.module]) return false;
+    if (isCargo) return s.category === 'cargo' || s.id === 'fuel' || s.id === 'tow' || s.id === 'tech';
+    return s.category !== 'cargo';
+  });
+  
+  applicableServices.forEach((st, idx) => {
     services.push({
       id: st.id, name: st.name, icon: st.icon,
       start: t, end: t + st.duration, duration: st.duration, originalDuration: st.duration,
       status: 'PENDING', priority: idx,
       assignedTo: 'Бригада ' + randInt(1,8) + '-' + String.fromCharCode(65+randInt(0,3)),
-      mandatory: true, category: st.category, price: st.price,
+      mandatory: st.mandatory, category: st.category, price: st.price,
       stand: flight.stand || '—',
     });
     t += st.duration * 0.5;
@@ -963,6 +1115,14 @@ function logEvent(ac, type, from, msg) {
   if (ac.history.length > 200) ac.history.shift();
 }
 
+function logStandEvent(standId, type, msg) {
+  const stand = airport.stands.find(s => s.id === standId);
+  if (!stand) return;
+  if (!stand.history) stand.history = [];
+  stand.history.unshift({ time: state.simTime, type, msg });
+  if (stand.history.length > 50) stand.history.pop();
+}
+
 function showToast(title, msg, type='info', duration=5000) {
   const id = Date.now() + Math.random();
   const toast = { id, title, msg, type, createdAt: Date.now(), duration };
@@ -983,11 +1143,7 @@ function renderToasts() {
   state.toasts.forEach(t => {
     const div = document.createElement('div');
     div.className = `toast ${t.type}`;
-    div.innerHTML = `
-      <div class="toast-close" onclick="dismissToast(${t.id})">×</div>
-      <div class="toast-title">${t.title}</div>
-      <div class="toast-msg">${t.msg}</div>
-    `;
+    div.innerHTML = `<div class="toast-close" onclick="dismissToast(${t.id})">×</div><div class="toast-title">${t.title}</div><div class="toast-msg">${t.msg}</div>`;
     div.onclick = (e) => { if (!e.target.classList.contains('toast-close')) dismissToast(t.id); };
     container.appendChild(div);
   });
@@ -1013,12 +1169,8 @@ function clearBell() {
 function updateBellBadge() {
   const badge = document.getElementById('bell-badge');
   const count = state.bellItems.length;
-  if (count > 0) {
-    badge.style.display = 'block';
-    badge.textContent = count > 99 ? '99+' : count;
-  } else {
-    badge.style.display = 'none';
-  }
+  if (count > 0) { badge.style.display = 'block'; badge.textContent = count > 99 ? '99+' : count; }
+  else { badge.style.display = 'none'; }
 }
 
 function renderBellDropdown() {
@@ -1027,30 +1179,13 @@ function renderBellDropdown() {
     dd.innerHTML = '<div style="padding:20px; text-align:center; color:#6b7a8f;">Нет уведомлений</div>';
     return;
   }
-  dd.innerHTML = `
-    <div class="bell-header">
-      <span>🔔 УВЕДОМЛЕНИЯ (${state.bellItems.length})</span>
-      <button onclick="clearBell()">✓ ПРОЧИТАНО</button>
-    </div>
-    ${state.bellItems.slice(0, 20).map(b => `
-      <div class="bell-item">
-        <div class="bell-time">${fmtTime(b.time)} · ${b.type.toUpperCase()}</div>
-        <div style="color:#fbbf24; font-weight:bold;">${b.title}</div>
-        <div class="bell-msg">${b.msg}</div>
-      </div>
-    `).join('')}
-  `;
+  dd.innerHTML = `<div class="bell-header"><span>🔔 УВЕДОМЛЕНИЯ (${state.bellItems.length})</span><button onclick="clearBell()">✓ ПРОЧИТАНО</button></div>` +
+    state.bellItems.slice(0, 20).map(b => `<div class="bell-item"><div class="bell-time">${fmtTime(b.time)} · ${b.type.toUpperCase()}</div><div style="color:#fbbf24; font-weight:bold;">${b.title}</div><div class="bell-msg">${b.msg}</div></div>`).join('');
 }
 
 function createRequest(ac, type, pos, label) {
   state.requestCounter++;
-  const req = {
-    id: state.requestCounter, type, pos, label,
-    callsign: ac.callsign,
-    requestedAt: state.simTime,
-    grantedAt: null,
-    status: 'PENDING',
-  };
+  const req = { id: state.requestCounter, type, pos, label, callsign: ac.callsign, requestedAt: state.simTime, grantedAt: null, status: 'PENDING' };
   if (!ac.requestQueue) ac.requestQueue = [];
   if (ac.requestQueue.some(r => r.type === type && r.status === 'PENDING')) return null;
   ac.requestQueue.push(req);
@@ -1067,8 +1202,7 @@ function grantRequest(ac, type, byAI=false) {
     req.grantedAt = state.simTime;
     req.grantedBy = byAI ? 'AI' : 'MANUAL';
     const waitMin = ((req.grantedAt - req.requestedAt) / 60000).toFixed(1);
-    const by = byAI ? '🤖 AI' : 'DISP';
-    logEvent(ac, 'cmd', by, `✓ Разрешение: ${req.label} (ожидание ${waitMin} мин)`);
+    logEvent(ac, 'cmd', byAI ? '🤖 AI' : 'DISP', `✓ Разрешение: ${req.label} (ожидание ${waitMin} мин)`);
   }
 }
 
@@ -1076,46 +1210,37 @@ function getPendingRequests(ac) {
   const reqs = [];
   const st = ac.state;
   const isDep = ac.flight?.isDeparture;
-
   if (isDep) {
     if (st === 'PUSH' && !ac.releaseCleared) {
-      if (!ac.requestQueue?.some(r => r.type === 'gnd_release' && r.status === 'PENDING'))
-        createRequest(ac, 'gnd_release', 'GND', 'СОГЛАСОВАНИЕ ВЫЛЕТА');
+      if (!ac.requestQueue?.some(r => r.type === 'gnd_release' && r.status === 'PENDING')) createRequest(ac, 'gnd_release', 'GND', 'СОГЛАСОВАНИЕ ВЫЛЕТА');
       reqs.push({ pos: 'GND', cmd: 'gnd_release', label: '⚠ СОГЛАСОВАНИЕ ВЫЛЕТА' });
     }
     if (st === 'PUSH' && ac.releaseCleared && !ac.pushbackCleared) {
-      if (!ac.requestQueue?.some(r => r.type === 'gnd_pushback' && r.status === 'PENDING'))
-        createRequest(ac, 'gnd_pushback', 'GND', 'ВЫТАЛКИВАНИЕ');
+      if (!ac.requestQueue?.some(r => r.type === 'gnd_pushback' && r.status === 'PENDING')) createRequest(ac, 'gnd_pushback', 'GND', 'ВЫТАЛКИВАНИЕ');
       reqs.push({ pos: 'GND', cmd: 'gnd_pushback', label: '⚠ ВЫТАЛКИВАНИЕ' });
     }
     if (st === 'TAXI' && !ac.taxiCleared) {
-      if (!ac.requestQueue?.some(r => r.type === 'gnd_taxi' && r.status === 'PENDING'))
-        createRequest(ac, 'gnd_taxi', 'GND', 'РУЛЕНИЕ К ВПП');
+      if (!ac.requestQueue?.some(r => r.type === 'gnd_taxi' && r.status === 'PENDING')) createRequest(ac, 'gnd_taxi', 'GND', 'РУЛЕНИЕ К ВПП');
       reqs.push({ pos: 'GND', cmd: 'gnd_taxi', label: '⚠ РУЛЕНИЕ К ВПП' });
     }
   } else {
     if (st === 'TAXI_IN' && !ac.taxiCleared) {
-      if (!ac.requestQueue?.some(r => r.type === 'gnd_taxi_in' && r.status === 'PENDING'))
-        createRequest(ac, 'gnd_taxi_in', 'GND', 'РУЛЕНИЕ НА ПЕРРОН');
+      if (!ac.requestQueue?.some(r => r.type === 'gnd_taxi_in' && r.status === 'PENDING')) createRequest(ac, 'gnd_taxi_in', 'GND', 'РУЛЕНИЕ НА ПЕРРОН');
       reqs.push({ pos: 'GND', cmd: 'gnd_taxi_in', label: '⚠ РУЛЕНИЕ НА ПЕРРОН' });
     }
   }
-
   if (isDep) {
     if (st === 'WAIT' && !ac.lineupCleared) {
-      if (!ac.requestQueue?.some(r => r.type === 'twr_lineup' && r.status === 'PENDING'))
-        createRequest(ac, 'twr_lineup', 'TWR', 'ЗАНЯТИЕ ИСПОЛНИТЕЛЬНОГО');
+      if (!ac.requestQueue?.some(r => r.type === 'twr_lineup' && r.status === 'PENDING')) createRequest(ac, 'twr_lineup', 'TWR', 'ЗАНЯТИЕ ИСПОЛНИТЕЛЬНОГО');
       reqs.push({ pos: 'TWR', cmd: 'twr_lineup', label: '⚠ ЗАНЯТИЕ ВПП' });
     }
     if (st === 'LINEUP' && !ac.takeoffCleared) {
-      if (!ac.requestQueue?.some(r => r.type === 'twr_cleared_takeoff' && r.status === 'PENDING'))
-        createRequest(ac, 'twr_cleared_takeoff', 'TWR', 'ВЗЛЁТ');
+      if (!ac.requestQueue?.some(r => r.type === 'twr_cleared_takeoff' && r.status === 'PENDING')) createRequest(ac, 'twr_cleared_takeoff', 'TWR', 'ВЗЛЁТ');
       reqs.push({ pos: 'TWR', cmd: 'twr_cleared_takeoff', label: '⚠ ВЗЛЁТ' });
     }
   } else {
     if (st === 'APPROACH' && !ac.landingCleared) {
-      if (!ac.requestQueue?.some(r => r.type === 'twr_cleared_land' && r.status === 'PENDING'))
-        createRequest(ac, 'twr_cleared_land', 'TWR', 'ПОСАДКА');
+      if (!ac.requestQueue?.some(r => r.type === 'twr_cleared_land' && r.status === 'PENDING')) createRequest(ac, 'twr_cleared_land', 'TWR', 'ПОСАДКА');
       reqs.push({ pos: 'TWR', cmd: 'twr_cleared_land', label: '⚠ ПОСАДКА' });
     }
   }
@@ -1171,7 +1296,8 @@ function generateAutoServiceRequests(flight) {
   if (!flight.additionalRequests) flight.additionalRequests = [];
   if (flight._autoServicesGenerated) return;
   flight._autoServicesGenerated = true;
-  const optionalServices = serviceTypes.filter(s => !s.mandatory && state.modules[s.module]);
+  const isCargo = cabinLayouts[flight.acType]?.category === 'cargo';
+  const optionalServices = serviceTypes.filter(s => !s.mandatory && state.modules[s.module] && (isCargo ? s.category === 'cargo' : s.category !== 'cargo'));
   if (Math.random() > 0.6) return;
   const numRequests = randInt(1, 3);
   const shuffled = [...optionalServices].sort(() => Math.random() - 0.5);
@@ -1182,22 +1308,16 @@ function generateAutoServiceRequests(flight) {
     const svcReq = {
       id: st.id, name: st.name, icon: st.icon,
       start, end: start + st.duration, duration: st.duration, originalDuration: st.duration,
-      status: 'REQUESTED',
-      priority: 100 + i,
+      status: 'REQUESTED', priority: 100 + i,
       assignedTo: 'Бригада ' + randInt(1,8) + '-' + String.fromCharCode(65+randInt(0,3)),
       mandatory: false, category: st.category,
-      requestedAt: state.simTime,
-      approvedByDel: null,
-      price: st.price,
-      stand: flight.stand || '—',
-      flightCallsign: flight.callsign,
+      requestedAt: state.simTime, approvedByDel: null,
+      price: st.price, stand: flight.stand || '—', flightCallsign: flight.callsign,
     };
     flight.additionalRequests.push(svcReq);
     state.svcRequests.push(svcReq);
   }
-  if (numRequests > 0) {
-    showToast('📨 ЗАПРОС ОТ БОРТА', `${flight.callsign} запросил доп. услуги (${numRequests})`, 'info');
-  }
+  if (numRequests > 0) showToast('📨 ЗАПРОС ОТ БОРТА', `${flight.callsign} запросил доп. услуги (${numRequests})`, 'info');
 }
 
 function generateFlights() {
@@ -1213,41 +1333,31 @@ function generateFlights() {
       const num = state.nextFlightNum++;
       const callsign = r.airline + num;
       const isDep = r.from_icao === 'ULLI';
-      const acType = pick(['A320','B738','E190','A321','B763']);
-      const stand = findFreeStand();
+      const isCargo = r.cargo || false;
+      const acTypes = isCargo ? ['B747','B777','A330F','B767F'] : ['A320','B738','E190','A321','B763'];
+      const acType = pick(acTypes);
+      const stand = findFreeStand(null, acType, isCargo);
       stand.occupied = true;
+      stand.occupiedBy = callsign;
+      stand.occupiedSince = depT - 3*3600000;
       const fuelCap = cabinLayouts[acType]?.fuelCapacity || 24000;
       state.flights.push({
         callsign, airline: r.airline, number: num,
         dep_icao: r.from_icao, dep_city: r.from_city,
         arr_icao: r.to_icao, arr_city: r.to_city,
         schedDep: depT, schedArr: depT + flightTime,
-        isDeparture: isDep,
+        isDeparture: isDep, isCargo: isCargo,
         acReg: 'RA-' + String(state.nextACReg++).padStart(4,'0'),
-        acType,
-        stand: stand.id,
+        acType, stand: stand.id,
         passengers: generatePassengersForFlight({acType}),
-        services: generateServicesForFlight({schedDep: depT, stand: stand.id}),
+        cargoWeight: isCargo ? randInt(20000, 80000) : 0,
+        services: generateServicesForFlight({schedDep: depT, stand: stand.id, acType}),
         additionalRequests: [],
         deliveryStatus: isDep ? 'PENDING' : 'NOT_REQUIRED',
-        deliveryApprovedAt: null,
-        deliveryLog: [],
+        deliveryApprovedAt: null, deliveryLog: [],
         _autoServicesGenerated: false,
-        fuel: {
-          current: isDep ? Math.floor(fuelCap * rand(0.3, 0.5)) : Math.floor(fuelCap * rand(0.1, 0.3)),
-          capacity: fuelCap,
-          consumption: randInt(2000, 3500),
-          requestedAmount: 0,
-        },
-        docs: {
-          flightPlan: false,
-          weightBalance: false,
-          NOTAM_check: false,
-          crewBriefing: false,
-          customs: isDep ? false : true,
-          immigration: isDep ? false : true,
-          techLog: false,
-        },
+        fuel: { current: isDep ? Math.floor(fuelCap * rand(0.3, 0.5)) : Math.floor(fuelCap * rand(0.1, 0.3)), capacity: fuelCap, consumption: randInt(2000, 3500), requestedAmount: 0 },
+        docs: { flightPlan: false, weightBalance: false, NOTAM_check: false, crewBriefing: false, customs: isDep ? false : true, immigration: isDep ? false : true, techLog: false },
       });
     }
   });
@@ -1289,38 +1399,30 @@ function spawnDeparture(f) {
   const stand = airport.stands.find(s => s.id === f.stand) || airport.stands[0];
   const rwyId = state.activeRunway;
   const taxiPath = buildTaxiRouteFromStand(stand.node, rwyId);
-  // Микросмещение чтобы борты не сливались
   const microX = (Math.random() - 0.5) * 0.002;
   const microY = (Math.random() - 0.5) * 0.002;
   const ac = {
     callsign: f.callsign, flight: f,
     x: stand.x + microX, y: stand.y + microY,
-    alt: 0, gs: 0, hdg: 100,
-    sq: randInt(1000,7777),
+    alt: 0, gs: 0, hdg: 100, sq: randInt(1000,7777),
     state: 'PUSH', stateTime: state.simTime,
     stand: stand.id, standNode: stand.node,
-    assignedRunway: rwyId,
-    taxiPath: taxiPath, taxiPathIdx: 0,
+    assignedRunway: rwyId, taxiPath: taxiPath, taxiPathIdx: 0,
     route: buildDepartureRoute(f),
     releaseCleared: false, pushbackCleared: false, taxiCleared: false,
     lineupCleared: false, takeoffCleared: false,
     approachCleared: false, landingCleared: false,
     assignedFL: null, assignedHdg: null, assignedSpd: null,
-    directTo: null, handedOff: null,
-    currentPos: 'GND',
+    directTo: null, handedOff: null, currentPos: 'GND',
     history: [], requestQueue: [],
-    dbOffsetX: 14, dbOffsetY: -6,
-    _lastMoveTime: 0,
+    dbOffsetX: 14, dbOffsetY: -6, _lastMoveTime: 0,
   };
-  logEvent(ac, 'info', 'SYSTEM', `Создан ${f.acType} ${f.acReg} на ${stand.id}`);
+  logEvent(ac, 'info', 'SYSTEM', `Создан ${f.acType} ${f.acReg} на ${stand.id} (перрон ${stand.apron})`);
   logEvent(ac, 'info', 'SYSTEM', `${f.dep_icao} → ${f.arr_icao}, план. ${fmtHM(f.schedDep)}`);
   logEvent(ac, 'info', 'SYSTEM', `Пассажиров: ${f.passengers.length}, Топливо: ${f.fuel.current}кг/${f.fuel.capacity}кг`);
   logEvent(ac, 'info', 'SYSTEM', `ВПП: ${rwyId}, маршрут руления: ${taxiPath.length} точек`);
-  if (f.deliveryStatus === 'APPROVED') {
-    logEvent(ac, 'cmd', '🤖 AI-DEL', `Рейс предварительно согласован DEL`);
-  } else {
-    logEvent(ac, 'warn', 'SYSTEM', `⚠ Ожидает согласования DEL`);
-  }
+  if (f.deliveryStatus === 'APPROVED') logEvent(ac, 'cmd', '🤖 AI-DEL', `Рейс предварительно согласован DEL`);
+  else logEvent(ac, 'warn', 'SYSTEM', `⚠ Ожидает согласования DEL`);
   state.aircraft.push(ac);
 }
 
@@ -1331,39 +1433,26 @@ function spawnArrival(f) {
     callsign: f.callsign, flight: f,
     x: 0.5 + Math.cos(angle)*r, y: 0.5 + Math.sin(angle)*r,
     alt: 32000, gs: 450, hdg: ((angle*180/Math.PI) + 180) % 360,
-    sq: randInt(1000,7777),
-    state: 'CRUISE', stateTime: state.simTime,
+    sq: randInt(1000,7777), state: 'CRUISE', stateTime: state.simTime,
     route: buildArrivalRoute(f),
     stand: null, standNode: null,
-    assignedRunway: state.activeRunway,
-    taxiPath: null, taxiPathIdx: 0,
+    assignedRunway: state.activeRunway, taxiPath: null, taxiPathIdx: 0,
     releaseCleared:false, pushbackCleared:false, taxiCleared:false,
     lineupCleared:false, takeoffCleared:false,
     approachCleared:false, landingCleared:false,
     assignedFL:null, assignedHdg:null, assignedSpd:null, directTo:null, handedOff:null,
-    currentPos: 'CTR',
-    history: [], requestQueue: [],
-    dbOffsetX: 14, dbOffsetY: -6,
-    _lastMoveTime: 0,
+    currentPos: 'CTR', history: [], requestQueue: [],
+    dbOffsetX: 14, dbOffsetY: -6, _lastMoveTime: 0,
   };
   logEvent(ac, 'info', 'SYSTEM', `Прилёт ${f.acType} из ${f.dep_icao}`);
   state.aircraft.push(ac);
 }
 
 function buildDepartureRoute() {
-  return [
-    {x:0.6, y:0.5, name:'CLIMB', alt:5000, spd:250},
-    {x:0.75, y:0.4, name:'ULLI2', alt:15000, spd:320},
-    {x:0.95, y:0.25, name:'EXIT', alt:34000, spd:450},
-  ];
+  return [{x:0.6, y:0.5, name:'CLIMB', alt:5000, spd:250},{x:0.75, y:0.4, name:'ULLI2', alt:15000, spd:320},{x:0.95, y:0.25, name:'EXIT', alt:34000, spd:450}];
 }
 function buildArrivalRoute() {
-  return [
-    {x:0.2, y:0.6, name:'ULLI1', alt:15000, spd:320},
-    {x:0.35, y:0.55, name:'STAR1', alt:8000, spd:250},
-    {x:0.5, y:0.5, name:'IF', alt:3000, spd:200},
-    {x:0.5, y:0.52, name:'RWY', alt:0, spd:150},
-  ];
+  return [{x:0.2, y:0.6, name:'ULLI1', alt:15000, spd:320},{x:0.35, y:0.55, name:'STAR1', alt:8000, spd:250},{x:0.5, y:0.5, name:'IF', alt:3000, spd:200},{x:0.5, y:0.52, name:'RWY', alt:0, spd:150}];
 }
 
 function updateServices() {
@@ -1373,10 +1462,7 @@ function updateServices() {
       if (s.status === 'PENDING' && state.simTime >= s.start) s.status = 'IN_PROGRESS';
       else if (s.status === 'IN_PROGRESS' && state.simTime >= s.end) {
         s.status = 'DONE';
-        if (state.economy.enabled && s.price > 0) {
-          state.economy.revenue += s.price;
-          state.economy.balance += s.price;
-        }
+        if (state.economy.enabled && s.price > 0) { state.economy.revenue += s.price; state.economy.balance += s.price; }
       }
     });
     if (f.additionalRequests) {
@@ -1384,10 +1470,7 @@ function updateServices() {
         if (r.status === 'REQUESTED' && r.approvedByDel === true && state.simTime >= r.start) r.status = 'IN_PROGRESS';
         else if (r.status === 'IN_PROGRESS' && state.simTime >= r.end) {
           r.status = 'DONE';
-          if (state.economy.enabled && r.price > 0) {
-            state.economy.revenue += r.price;
-            state.economy.balance += r.price;
-          }
+          if (state.economy.enabled && r.price > 0) { state.economy.revenue += r.price; state.economy.balance += r.price; }
         }
       });
     }
@@ -1395,9 +1478,7 @@ function updateServices() {
 }
 
 const METERS_PER_UNIT = 40000;
-function hdgToVector(hdg) {
-  return { dx: Math.sin(hdg * Math.PI / 180), dy: -Math.cos(hdg * Math.PI / 180) };
-}
+function hdgToVector(hdg) { return { dx: Math.sin(hdg * Math.PI / 180), dy: -Math.cos(hdg * Math.PI / 180) }; }
 function vectorToHdg(dx, dy) { return (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360; }
 
 function moveToward(ac, target, gsKt, dtSimSec) {
@@ -1437,12 +1518,9 @@ function updateAircraft(dt) {
     const prevState = ac.state;
     const newPos = computeCurrentPosition(ac);
     if (newPos !== ac.currentPos) {
-      if (ac.handedOff && ac.handedOff !== newPos) {
-        logEvent(ac, 'handoff', ac.currentPos + '→' + newPos, `Передача: ${ac.currentPos} → ${newPos}`);
-      }
+      if (ac.handedOff && ac.handedOff !== newPos) logEvent(ac, 'handoff', ac.currentPos + '→' + newPos, `Передача: ${ac.currentPos} → ${newPos}`);
       ac.currentPos = newPos;
     }
-
     if (ac.alt > 100 && ac.flight?.fuel) {
       const fuelBurn = (ac.flight.fuel.consumption / 3600) * dtSim;
       ac.flight.fuel.current = Math.max(0, ac.flight.fuel.current - fuelBurn);
@@ -1451,8 +1529,7 @@ function updateAircraft(dt) {
     switch(ac.state) {
       case 'PUSH':
         if (ac.pushbackCleared && state.simTime - ac.stateTime > 2000) {
-          ac.state='TAXI'; ac.stateTime=state.simTime; ac.gs=0;
-          ac.taxiPathIdx = 0;
+          ac.state='TAXI'; ac.stateTime=state.simTime; ac.gs=0; ac.taxiPathIdx = 0;
           logEvent(ac, 'info', ac.callsign, 'Начало руления');
           showToast('🚗 РУЛЕНИЕ', `${ac.callsign} начал руление к ВПП`, 'info');
         }
@@ -1463,10 +1540,7 @@ function updateAircraft(dt) {
           const reached = moveToward(ac, target, 20, dtSim);
           if (reached) {
             ac.taxiPathIdx++;
-            if (ac.taxiPathIdx >= ac.taxiPath.length) {
-              ac.state='WAIT'; ac.stateTime=state.simTime; ac.gs=0;
-              logEvent(ac, 'info', ac.callsign, 'Прибыл к точке ожидания ВПП');
-            }
+            if (ac.taxiPathIdx >= ac.taxiPath.length) { ac.state='WAIT'; ac.stateTime=state.simTime; ac.gs=0; logEvent(ac, 'info', ac.callsign, 'Прибыл к точке ожидания ВПП'); }
           }
         } else { ac.gs = 0; }
         break;
@@ -1485,13 +1559,14 @@ function updateAircraft(dt) {
         ac.gs = Math.min(180, ac.gs + dtSim*0.08);
         const rwyHdg = airport.rwys.find(r => r.id === ac.assignedRunway)?.hdg || 100;
         moveAlongHdg(ac, rwyHdg, ac.gs, dtSim);
-        if (ac.gs > 140) { ac.alt += dtSim*5; ac.state='CLIMB'; ac.stateTime=state.simTime; logEvent(ac, 'info', ac.callsign, 'Отрыв, набор');
+        if (ac.gs > 140) {
+          ac.alt += dtSim*5; ac.state='CLIMB'; ac.stateTime=state.simTime;
+          logEvent(ac, 'info', ac.callsign, 'Отрыв, набор');
           showToast('🛫 ВЗЛЁТ', `${ac.callsign} взлетел с ${ac.assignedRunway}`, 'success');
-          if (state.economy.enabled) {
-            const price = state.economy.prices.takeoff || 120000;
-            state.economy.revenue += price;
-            state.economy.balance += price;
-          }
+          if (state.economy.enabled) { state.economy.revenue += state.economy.prices.takeoff||120000; state.economy.balance += state.economy.prices.takeoff||120000; }
+          // Освобождаем стоянку
+          const stand = airport.stands.find(s => s.id === ac.stand);
+          if (stand) { stand.occupied = false; stand.occupiedBy = null; stand.occupiedUntil = state.simTime; logStandEvent(stand.id, 'DEPARTURE', `${ac.callsign} убыл`); }
         }
         break;
       case 'CLIMB':
@@ -1511,11 +1586,8 @@ function updateAircraft(dt) {
           if (ac.x < -0.15 || ac.x > 1.15 || ac.y < -0.15 || ac.y > 1.15) ac.state='DONE';
         } else {
           const nextWp = ac.directTo || ac.route.find(w => dist(ac,w) > 0.02);
-          if (nextWp) {
-            moveToward(ac, nextWp, ac.gs, dtSim);
-            const tgt = ac.assignedFL || 3000;
-            ac.alt = Math.max(tgt, ac.alt - dtSim*5);
-          } else { ac.state='APPROACH'; ac.stateTime=state.simTime; }
+          if (nextWp) { moveToward(ac, nextWp, ac.gs, dtSim); const tgt = ac.assignedFL || 3000; ac.alt = Math.max(tgt, ac.alt - dtSim*5); }
+          else { ac.state='APPROACH'; ac.stateTime=state.simTime; }
         }
         break;
       case 'APPROACH':
@@ -1533,19 +1605,19 @@ function updateAircraft(dt) {
         moveAlongHdg(ac, rwyHdgL, ac.gs, dtSim);
         if (ac.gs < 40) {
           ac.state='TAXI_IN'; ac.stateTime=state.simTime;
-          const stand = findFreeStand();
+          const stand = findFreeStand(null, ac.flight.acType, ac.flight.isCargo);
           ac.stand = stand.id;
           ac.standNode = stand.node;
           ac.flight.stand = stand.id;
+          stand.occupied = true;
+          stand.occupiedBy = ac.callsign;
+          stand.occupiedSince = state.simTime;
+          logStandEvent(stand.id, 'ARRIVAL', `${ac.callsign} прибыл на стоянку`);
           ac.taxiPath = buildTaxiRouteToStand(ac.assignedRunway, stand.node);
           ac.taxiPathIdx = 0;
-          logEvent(ac, 'info', ac.callsign, `Освобождение ВПП, руление на ${stand.id}`);
+          logEvent(ac, 'info', ac.callsign, `Освобождение ВПП, руление на ${stand.id} (перрон ${stand.apron})`);
           showToast('🛬 ПОСАДКА', `${ac.callsign} приземлился, рулит на ${stand.id}`, 'success');
-          if (state.economy.enabled) {
-            const price = state.economy.prices.landing || 150000;
-            state.economy.revenue += price;
-            state.economy.balance += price;
-          }
+          if (state.economy.enabled) { state.economy.revenue += state.economy.prices.landing||150000; state.economy.balance += state.economy.prices.landing||150000; }
         }
         break;
       case 'TAXI_IN':
@@ -1607,23 +1679,13 @@ function setViewMode(mode) {
   delPanel.classList.remove('active');
   opsPanel.classList.remove('active');
   
-  if (mode === 'radar') {
-    radarContainer.style.display = 'block';
-  } else if (mode === 'del') {
-    delPanel.style.display = 'block';
-    delPanel.classList.add('active');
-    delPanel.innerHTML = renderDelScheduleFull();
-  } else if (mode === 'ops') {
-    opsPanel.style.display = 'block';
-    opsPanel.classList.add('active');
-    opsPanel.innerHTML = renderOpsScheduleFull();
-  } else if (mode === 'split') {
-    delPanel.style.display = 'block';
-    opsPanel.style.display = 'block';
-    delPanel.classList.add('active');
-    opsPanel.classList.add('active');
-    delPanel.style.flex = '1';
-    opsPanel.style.flex = '1';
+  if (mode === 'radar') radarContainer.style.display = 'block';
+  else if (mode === 'del') { delPanel.style.display = 'block'; delPanel.classList.add('active'); delPanel.innerHTML = renderDelScheduleFull(); }
+  else if (mode === 'ops') { opsPanel.style.display = 'block'; opsPanel.classList.add('active'); opsPanel.innerHTML = renderOpsScheduleFull(); }
+  else if (mode === 'split') {
+    delPanel.style.display = 'block'; opsPanel.style.display = 'block';
+    delPanel.classList.add('active'); opsPanel.classList.add('active');
+    delPanel.style.flex = '1'; opsPanel.style.flex = '1';
     delPanel.innerHTML = renderDelScheduleFull();
     opsPanel.innerHTML = renderOpsScheduleFull();
   }
@@ -1701,16 +1763,13 @@ function drawAirportFeatures(view, cx, cy, W, H, rangeKm) {
       const p1 = acToScreen(rwy.x1, rwy.y1, cx, cy, W, H, rangeKm);
       const p2 = acToScreen(rwy.x2, rwy.y2, cx, cy, W, H, rangeKm);
       const isActive = rwy.id === state.activeRunway;
-      const rwyState = state.runways[rwy.id];
-      const isClosed = rwyState && rwyState.status === 'CLOSED';
-      ctx.strokeStyle = isClosed ? '#f87171' : isActive ? '#fbbf24' : '#4ade80';
+      ctx.strokeStyle = isActive ? '#fbbf24' : '#4ade80';
       ctx.lineWidth = view.startsWith('GND_') ? 6 : 4;
       ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-      ctx.fillStyle = isClosed ? '#f87171' : isActive ? '#fbbf24' : '#4ade80';
+      ctx.fillStyle = isActive ? '#fbbf24' : '#4ade80';
       ctx.font = '10px Consolas';
       let label = rwy.fullId;
-      if (isClosed) label += ' ✕';
-      else if (isActive) label += ' ●';
+      if (isActive) label += ' ●';
       ctx.fillText(label, p1.x-10, p1.y-8);
     });
     ctx.strokeStyle = '#2a5a3f'; ctx.lineWidth = 1.5;
@@ -1725,9 +1784,12 @@ function drawAirportFeatures(view, cx, cy, W, H, rangeKm) {
   if (view === 'GND_STANDS' || view === 'GND_APRON' || view.startsWith('GND_')) {
     airport.stands.forEach(s => {
       const p = acToScreen(s.x, s.y, cx, cy, W, H, rangeKm);
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1;
+      const apronInfo = apronStands[s.apron];
+      ctx.strokeStyle = s.occupied ? '#fbbf24' : (apronInfo?.color || '#fbbf24');
+      ctx.lineWidth = s.occupied ? 2 : 1;
       ctx.strokeRect(p.x-6, p.y-4, 12, 8);
-      ctx.fillStyle = '#fbbf24'; ctx.font = '8px Consolas';
+      ctx.fillStyle = s.occupied ? '#fbbf24' : (apronInfo?.color || '#fbbf24');
+      ctx.font = '7px Consolas';
       ctx.fillText(s.id, p.x-6, p.y-6);
     });
   }
@@ -1999,7 +2061,7 @@ function renderSelected() {
     <div class="row"><span>Состояние</span><span>${ac.state}</span></div>
     <div class="row"><span>Диспетчер</span><span>${ac.currentPos}</span></div>
     <div class="row"><span>DEL статус</span><span class="delivery-status ${f?.deliveryStatus?.toLowerCase()||''}">${f?.deliveryStatus||'—'}</span></div>
-    <div class="row"><span>Стоянка</span><span>${f?.stand||'—'}</span></div>
+    <div class="row"><span>Стоянка</span><span>${f?.stand||'—'} (перрон ${airport.stands.find(s=>s.id===f?.stand)?.apron||'—'})</span></div>
     <div class="row"><span>Топливо</span><span>${Math.floor(f?.fuel?.current||0)} кг (${fuelPct}%)</span></div>
     <div style="margin-top:4px;"><div class="fuel-bar"><div class="fuel-bar-fill" style="width:${fuelPct}%;"></div></div></div>
     <div class="row"><span>Высота</span><span>${Math.floor(ac.alt)} ft</span></div>
@@ -2057,11 +2119,7 @@ function renderRequestQueue(ac, pos) {
   recent.slice().reverse().forEach(r => {
     const waitMin = ((r.grantedAt - r.requestedAt) / 60000).toFixed(1);
     const byAI = r.grantedBy === 'AI';
-    html += `<div class="req-queue-item" style="border-left-color:#4ade80; opacity:0.7;">
-      <div class="q-num">#${r.id}</div>
-      <div class="q-info">✓ ${r.label} ${byAI?'<span style="color:#60a5fa;">[AI]</span>':''}</div>
-      <div class="q-time">ожид. ${waitMin} мин</div>
-    </div>`;
+    html += `<div class="req-queue-item" style="border-left-color:#4ade80; opacity:0.7;"><div class="q-num">#${r.id}</div><div class="q-info">✓ ${r.label} ${byAI?'<span style="color:#60a5fa;">[AI]</span>':''}</div><div class="q-time">ожид. ${waitMin} мин</div></div>`;
   });
   html += `</div>`;
   return html;
@@ -2077,7 +2135,7 @@ function buildDELPanel(ac) {
   html += `<div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:8px;">
     <div style="color:#4ade80; font-weight:bold; font-size:14px;">${f.callsign}</div>
     <div style="color:#fbbf24; font-size:11px;">${f.dep_icao} → ${f.arr_icao} · ${f.acType} · ${f.acReg}</div>
-    <div style="color:#6b7a8f; font-size:10px; margin-top:4px;">План. вылет: ${fmtHM(f.schedDep)} · Стоянка: ${f.stand||'—'}</div>
+    <div style="color:#6b7a8f; font-size:10px; margin-top:4px;">План. вылет: ${fmtHM(f.schedDep)} · Стоянка: ${f.stand||'—'} (перрон ${airport.stands.find(s=>s.id===f.stand)?.apron||'—'})</div>
     <div style="margin-top:6px;">Статус DEL: <span class="delivery-status ${f.deliveryStatus.toLowerCase()}">${f.deliveryStatus}</span></div>
   </div>`;
   
@@ -2213,7 +2271,7 @@ function buildTWRPanel(ac) {
     const isClosed = rs.status === 'CLOSED';
     const timeLeft = isClosed ? Math.max(0, rs.closeUntil - state.simTime) : 0;
     html += `<div style="padding:4px; background:#1a2332; margin-bottom:3px; display:flex; justify-content:space-between; align-items:center;">
-      <span class="rwy-status ${isClosed?'closed':'open'}">${id} ${isClosed?'✕ ЗАКРЫТА':'● ОТКРЫТА'}${isClosed ? ` <span class="timer">${fmtDuration(timeLeft)}</span>` : ''}</span>
+      <span class="rwy-status ${isClosed?'closed':'open'}">${id} ${isClosed?'✕ ЗАКРЫТА':'● ОТКРЫТА'}${isClosed ? ` <span class="timer">${fmtDuration(timeLeft)}</span>` : ''} <span style="color:#6b7a8f; font-size:9px;">[${rs.mode}]</span></span>
       <div style="display:flex; gap:4px;">
         ${isClosed ? `<button data-cmd="twr_open_rwy" data-val="${id}" style="padding:2px 6px; background:#1f3a2a; color:#4ade80; border:1px solid #4ade80;">ОТКРЫТЬ</button>` : `<button data-cmd="twr_close_rwy" data-val="${id}" style="padding:2px 6px; background:#3a1a1a; color:#f87171; border:1px solid #f87171;">ЗАКРЫТЬ</button>`}
       </div>
@@ -2311,10 +2369,8 @@ function execCmd(cmd, val) {
   const f = ac.flight;
   switch(cmd) {
     case 'del_approve':
-      f.deliveryStatus = 'APPROVED';
-      f.deliveryApprovedAt = state.simTime;
-      ac.releaseCleared = true;
-      ac.handedOff = 'GND';
+      f.deliveryStatus = 'APPROVED'; f.deliveryApprovedAt = state.simTime;
+      ac.releaseCleared = true; ac.handedOff = 'GND';
       logEventDel(f, 'DEL', `Рейс согласован`);
       logEvent(ac, 'cmd', 'DEL', '✓ Рейс согласован DEL');
       showToast('✓ DEL СОГЛАСОВАЛ', `${f.callsign} — рейс согласован`, 'success');
@@ -2326,10 +2382,8 @@ function execCmd(cmd, val) {
       showToast('✗ DEL ОТКЛОНИЛ', `${f.callsign} — рейс отклонён`, 'danger');
       break;
     case 'del_reapprove':
-      f.deliveryStatus = 'APPROVED';
-      f.deliveryApprovedAt = state.simTime;
-      ac.releaseCleared = true;
-      ac.handedOff = 'GND';
+      f.deliveryStatus = 'APPROVED'; f.deliveryApprovedAt = state.simTime;
+      ac.releaseCleared = true; ac.handedOff = 'GND';
       logEventDel(f, 'DEL', `Рейс повторно согласован`);
       logEvent(ac, 'cmd', 'DEL', '✓ Рейс повторно согласован');
       break;
@@ -2341,8 +2395,7 @@ function execCmd(cmd, val) {
         d.setUTCHours(h, m, 0, 0);
         const newTime = d.getTime();
         const diff = newTime - f.schedDep;
-        f.schedDep = newTime;
-        f.schedArr = f.schedArr + diff;
+        f.schedDep = newTime; f.schedArr = f.schedArr + diff;
         if (f.services) f.services.forEach(s => { s.start += diff; s.end += diff; });
         if (f.additionalRequests) f.additionalRequests.forEach(s => { s.start += diff; s.end += diff; });
         f.deliveryStatus = 'RESCHEDULED';
@@ -2364,14 +2417,9 @@ function execCmd(cmd, val) {
         const newStart = baseTime + newStartMin * 60000;
         const durDiff = newDur - s.duration;
         const startDiff = newStart - s.start;
-        s.duration = newDur;
-        s.originalDuration = newDur;
-        s.start = newStart;
-        s.end = newStart + newDur;
-        for (let i=idx+1; i<allServices.length; i++) {
-          allServices[i].start += startDiff + durDiff;
-          allServices[i].end += startDiff + durDiff;
-        }
+        s.duration = newDur; s.originalDuration = newDur;
+        s.start = newStart; s.end = newStart + newDur;
+        for (let i=idx+1; i<allServices.length; i++) { allServices[i].start += startDiff + durDiff; allServices[i].end += startDiff + durDiff; }
         showToast('⏱ СЛУЖБА ИЗМЕНЕНА', `${s.name}: старт -${newStartMin}мин, длит. ${newDurMin}мин`, 'info');
       }
       break;
@@ -2389,8 +2437,7 @@ function execCmd(cmd, val) {
     case 'del_reject_svc': {
       const svc = (f.additionalRequests||[]).find(s => s.id === val);
       if (svc) {
-        svc.approvedByDel = false;
-        svc.status = 'REJECTED';
+        svc.approvedByDel = false; svc.status = 'REJECTED';
         logEventDel(f, 'DEL', `Услуга ${svc.name} отклонена`);
         logEvent(ac, 'cmd', 'DEL', `✗ ${svc.name} отклонена`);
       }
@@ -2416,13 +2463,9 @@ function execCmd(cmd, val) {
     case 'gnd_taxi_in': ac.taxiCleared = true; grantRequest(ac, 'gnd_taxi_in'); logEvent(ac, 'cmd', 'GND', '✓ TAXI IN'); break;
     case 'gnd_assign_stand': if (val) { 
       const oldStand = airport.stands.find(s => s.id === ac.stand);
-      if (oldStand) oldStand.occupied = false;
+      if (oldStand) { oldStand.occupied = false; oldStand.occupiedBy = null; oldStand.occupiedUntil = state.simTime; logStandEvent(oldStand.id, 'DEPARTURE', `${ac.callsign} убыл`); }
       const s = airport.stands.find(x=>x.id===val); 
-      if (s) { 
-        s.occupied = true;
-        ac.stand = val; ac.standNode = s.node; ac.flight.stand = val; 
-        ac.taxiPath = buildTaxiRouteToStand(ac.assignedRunway, s.node); ac.taxiPathIdx = 0; 
-      } 
+      if (s) { s.occupied = true; s.occupiedBy = ac.callsign; s.occupiedSince = state.simTime; ac.stand = val; ac.standNode = s.node; ac.flight.stand = val; ac.taxiPath = buildTaxiRouteToStand(ac.assignedRunway, s.node); ac.taxiPathIdx = 0; logStandEvent(s.id, 'ASSIGN', `Назначен ${ac.callsign}`); } 
       logEvent(ac, 'cmd', 'GND', `Стойка ${val}`); 
     } break;
     case 'gnd_hold': ac.gs = 0; logEvent(ac, 'cmd', 'GND', 'HOLD'); break;
@@ -2436,15 +2479,15 @@ function execCmd(cmd, val) {
       const minutes = prompt(`Закрыть ВПП ${rwyId} на сколько минут? (очистка от снега/мусора)`, '30');
       if (minutes) {
         const mins = parseInt(minutes) || 30;
-        state.runways[rwyId] = { status: 'CLOSED', closeUntil: state.simTime + mins*60000, closeReason: 'Очистка' };
-        showToast('🚫 ВПП ЗАКРЫТА', `${rwyId} закрыта на ${mins} мин (очистка)`, 'warn');
+        state.runways[rwyId] = { ...state.runways[rwyId], status: 'CLOSED', closeUntil: state.simTime + mins*60000, closeReason: 'Очистка' };
+        showToast('🚫 ВПП ЗАКРЫТА', `${rwyId} закрыта на ${mins} мин`, 'warn');
         logEvent(ac, 'warn', 'TWR', `ВПП ${rwyId} закрыта на ${mins} мин`);
       }
       break;
     }
     case 'twr_open_rwy': {
       const rwyId = val;
-      state.runways[rwyId] = { status: 'OPEN', closeUntil: 0, closeReason: '' };
+      state.runways[rwyId] = { ...state.runways[rwyId], status: 'OPEN', closeUntil: 0, closeReason: '' };
       showToast('✅ ВПП ОТКРЫТА', `${rwyId} открыта`, 'success');
       logEvent(ac, 'cmd', 'TWR', `ВПП ${rwyId} открыта`);
       break;
@@ -2454,14 +2497,14 @@ function execCmd(cmd, val) {
       const minutes = prompt(`Закрыть перрон ${apronId} на сколько минут?`, '20');
       if (minutes) {
         const mins = parseInt(minutes) || 20;
-        state.aprons[apronId] = { status: 'CLOSED', closeUntil: state.simTime + mins*60000, closeReason: 'Очистка' };
+        state.aprons[apronId] = { ...state.aprons[apronId], status: 'CLOSED', closeUntil: state.simTime + mins*60000, closeReason: 'Очистка' };
         showToast('🚫 ПЕРРОН ЗАКРЫТ', `Apron ${apronId} закрыт на ${mins} мин`, 'warn');
       }
       break;
     }
     case 'twr_open_apron': {
       const apronId = val;
-      state.aprons[apronId] = { status: 'OPEN', closeUntil: 0, closeReason: '' };
+      state.aprons[apronId] = { ...state.aprons[apronId], status: 'OPEN', closeUntil: 0, closeReason: '' };
       showToast('✅ ПЕРРОН ОТКРЫТ', `Apron ${apronId} открыт`, 'success');
       break;
     }
@@ -2496,6 +2539,7 @@ function execCmd(cmd, val) {
   if (state.acModalCallsign === ac.callsign) renderACModal();
 }
 
+// ============ DEL SCHEDULE (с закреплённой временной шкалой) ============
 function renderDelScheduleFull() {
   const depFlights = state.flights.filter(f => f.isDeparture);
   let minT = Infinity, maxT = -Infinity;
@@ -2508,8 +2552,10 @@ function renderDelScheduleFull() {
   const totalDuration = maxT - minT;
   const hoursVisible = Math.ceil(totalDuration / 3600000);
   
-  let html = `<h3 style="position:sticky; top:0; background:#0a0e14; z-index:10; padding-bottom:8px;">▸ ДЕЛИВЕРИ · РАСПИСАНИЕ ПОДГОТОВКИ РЕЙСОВ</h3>`;
-  html += `<div class="panel-subtitle">Вертикальная красная линия — текущее время. Цветные полосы — службы подготовки. Клик по рейсу — карточка.</div>`;
+  let html = `<div style="position:sticky; top:0; background:#0a0e14; z-index:20; padding-bottom:8px; border-bottom:1px solid #2a3a4f;">
+    <h3 style="color:#fbbf24; font-size:12px; letter-spacing:1px; margin-bottom:4px;">▸ ДЕЛИВЕРИ · РАСПИСАНИЕ ПОДГОТОВКИ РЕЙСОВ</h3>
+    <div style="color:#6b7a8f; font-size:10px;">Вертикальная красная линия — текущее время. Цветные полосы — службы подготовки. Клик по рейсу — карточка.</div>
+  </div>`;
   
   const m = state.metar;
   html += `<div class="metar-box">METAR ULLI ${fmtHM(state.simTime)}Z ${String(m.windDir).padStart(3,'0')}${String(m.windSpd).padStart(2,'0')}MPS ${m.vis>=10000?'9999':String(m.vis).padStart(4,'0')} ${m.cloud} ${m.temp<0?'M':''}${Math.abs(m.temp)}/${m.dew<0?'M':''}${Math.abs(m.dew)} Q${m.qnh} <span style="color:#6b7a8f;">(обновлено: ${m.lastUpdate?fmtHM(m.lastUpdate):'—'})</span></div>`;
@@ -2518,7 +2564,7 @@ function renderDelScheduleFull() {
   Object.entries(state.runways).forEach(([id, rs]) => {
     const isClosed = rs.status === 'CLOSED';
     const timeLeft = isClosed ? Math.max(0, rs.closeUntil - state.simTime) : 0;
-    html += `<span class="rwy-status ${isClosed?'closed':'open'}">${id} ${isClosed?'✕':'●'}${isClosed?` ${fmtDuration(timeLeft)}`:''}</span> `;
+    html += `<span class="rwy-status ${isClosed?'closed':'open'}">${id} ${isClosed?'✕':'●'}${isClosed?` ${fmtDuration(timeLeft)}`:''} <span style="font-size:9px;">[${rs.mode}]</span></span> `;
   });
   html += `</div>`;
   
@@ -2534,16 +2580,19 @@ function renderDelScheduleFull() {
   html += `<div class="leg"><div class="leg-box" style="background:rgba(74,222,128,0.2); border:1px solid #4ade80;"></div><div>Блок рейса</div></div>`;
   html += `</div>`;
   
-  html += `<div class="del-schedule"><div class="del-schedule-header"><span>РЕЙС / ВС</span><span>ВРЕМЕННАЯ ШКАЛА (UTC)</span></div>`;
-  html += `<div class="del-timeline-wrap" style="position:relative;">`;
-  html += `<div class="del-time-axis">`;
+  // Закреплённая временная шкала
+  html += `<div class="del-schedule" style="position:relative;">`;
+  html += `<div style="position:sticky; top:0; background:#0a0e14; z-index:15; padding:4px 0; border-bottom:1px solid #2a3a4f;">
+    <div class="del-schedule-header"><span>РЕЙС / ВС</span><span>ВРЕМЕННАЯ ШКАЛА (UTC)</span></div>
+    <div class="del-time-axis" style="position:sticky; top:30px; background:#0a0e14; z-index:14; padding-top:4px;">`;
   const ticks = Math.min(12, hoursVisible);
   for (let i=0; i<=ticks; i++) {
     const t = minT + (totalDuration * i / ticks);
     html += `<div>${fmtHM(t)}</div>`;
   }
-  html += `</div>`;
+  html += `</div></div>`;
   
+  html += `<div class="del-timeline-wrap" style="position:relative;">`;
   const nowPct = ((state.simTime - minT) / totalDuration) * 100;
   html += `<div class="del-now-line" style="left:${nowPct}%;"></div>`;
   
@@ -2592,8 +2641,10 @@ function renderDelScheduleFull() {
 function renderOpsScheduleFull() {
   const depFlights = state.flights.filter(f => f.isDeparture).sort((a,b) => a.schedDep - b.schedDep);
   
-  let html = `<h3 style="position:sticky; top:0; background:#0a0e14; z-index:10; padding-bottom:8px;">▸ ОПЕРАТОР НАЗЕМНЫХ СЛУЖБ · РАСПИСАНИЕ</h3>`;
-  html += `<div class="panel-subtitle">Длительность каждой службы и обратный отсчёт до вылета. Редактирование — клик по службе.</div>`;
+  let html = `<div style="position:sticky; top:0; background:#0a0e14; z-index:20; padding-bottom:8px; border-bottom:1px solid #2a3a4f;">
+    <h3 style="color:#fbbf24; font-size:12px; letter-spacing:1px; margin-bottom:4px;">▸ ОПЕРАТОР НАЗЕМНЫХ СЛУЖБ · РАСПИСАНИЕ</h3>
+    <div style="color:#6b7a8f; font-size:10px;">Длительность каждой службы и обратный отсчёт до вылета. Редактирование — поля ввода.</div>
+  </div>`;
   
   const totalFlights = depFlights.length;
   const approvedFlights = depFlights.filter(f => f.deliveryStatus === 'APPROVED').length;
@@ -2604,7 +2655,6 @@ function renderOpsScheduleFull() {
     <div class="ops-summary-box ${pendingFlights>0?'warn':''}"><div class="osb-val">${pendingFlights}</div><div class="osb-label">ОЖИДАЮТ DEL</div></div>
   </div>`;
   
-  // Статус перронов
   html += `<div style="margin-bottom:10px;"><span style="color:#fbbf24; font-size:10px;">ПЕРРОНЫ: </span>`;
   Object.entries(state.aprons).forEach(([id, ap]) => {
     const isClosed = ap.status === 'CLOSED';
@@ -2681,17 +2731,11 @@ function updateSvcTime(callsign, idx, field, value) {
   if (field === 'start') {
     const newStart = baseTime + val * 60000;
     const diff = newStart - s.start;
-    s.start = newStart;
-    s.end = s.start + s.duration;
-    for (let i=idx+1; i<all.length; i++) {
-      all[i].start += diff;
-      all[i].end += diff;
-    }
+    s.start = newStart; s.end = s.start + s.duration;
+    for (let i=idx+1; i<all.length; i++) { all[i].start += diff; all[i].end += diff; }
   } else if (field === 'dur') {
     const newDur = val * 60000;
-    s.duration = newDur;
-    s.originalDuration = newDur;
-    s.end = s.start + newDur;
+    s.duration = newDur; s.originalDuration = newDur; s.end = s.start + newDur;
   }
   refreshPanels();
 }
@@ -2708,15 +2752,10 @@ function renderDelSchedule() {
 function delApproveFlight(callsign) {
   const f = state.flights.find(x => x.callsign === callsign);
   if (!f) return;
-  f.deliveryStatus = 'APPROVED';
-  f.deliveryApprovedAt = state.simTime;
+  f.deliveryStatus = 'APPROVED'; f.deliveryApprovedAt = state.simTime;
   logEventDel(f, 'DEL', `Рейс согласован вручную`);
   const ac = state.aircraft.find(a => a.callsign === callsign);
-  if (ac) {
-    ac.releaseCleared = true;
-    ac.handedOff = 'GND';
-    logEvent(ac, 'cmd', 'DEL', '✓ Рейс согласован DEL');
-  }
+  if (ac) { ac.releaseCleared = true; ac.handedOff = 'GND'; logEvent(ac, 'cmd', 'DEL', '✓ Рейс согласован DEL'); }
   showToast('✓ РЕЙС СОГЛАСОВАН', `${callsign} — DEL approved`, 'success');
   refreshPanels();
 }
@@ -2735,15 +2774,10 @@ function delRejectFlight(callsign) {
 function delReapproveFlight(callsign) {
   const f = state.flights.find(x => x.callsign === callsign);
   if (!f) return;
-  f.deliveryStatus = 'APPROVED';
-  f.deliveryApprovedAt = state.simTime;
+  f.deliveryStatus = 'APPROVED'; f.deliveryApprovedAt = state.simTime;
   logEventDel(f, 'DEL', `Рейс повторно согласован`);
   const ac = state.aircraft.find(a => a.callsign === callsign);
-  if (ac) {
-    ac.releaseCleared = true;
-    ac.handedOff = 'GND';
-    logEvent(ac, 'cmd', 'DEL', '✓ Рейс повторно согласован');
-  }
+  if (ac) { ac.releaseCleared = true; ac.handedOff = 'GND'; logEvent(ac, 'cmd', 'DEL', '✓ Рейс повторно согласован'); }
   refreshPanels();
 }
 
@@ -2755,6 +2789,7 @@ function refreshPanels() {
   renderSvcTab();
   renderRequestsTab();
   renderSvcRequestsTab();
+  renderStandsTab();
 }
 
 function renderRequestsTab() {
@@ -2857,8 +2892,7 @@ function rejectSvcRequest(callsign, svcId) {
   if (!f) return;
   const svc = (f.additionalRequests||[]).find(s => s.id === svcId);
   if (svc) {
-    svc.approvedByDel = false;
-    svc.status = 'REJECTED';
+    svc.approvedByDel = false; svc.status = 'REJECTED';
     const sr = state.svcRequests.find(r => r.flightCallsign === callsign && r.id === svcId);
     if (sr) sr.approvedByDel = false;
     showToast('✗ УСЛУГА ОТКЛОНЕНА', `${svc.name} для ${callsign}`, 'warn');
@@ -2916,6 +2950,151 @@ function renderSvcTab() {
     html += `</div></div>`;
   });
   section.innerHTML = html;
+}
+
+// ============ STANDS TAB ============
+function renderStandsTab() {
+  const section = document.getElementById('stands-section');
+  let html = `<h4>▸ СТОЯНКИ АЭРОПОРТА ULLI</h4>`;
+  html += `<div style="color:#6b7a8f; font-size:10px; margin-bottom:12px;">Клик по стоянке — подробная информация. Цвет: 🟢 свободна, 🟡 занята.</div>`;
+  
+  Object.entries(apronStands).forEach(([apronId, apron]) => {
+    const apronStandsList = airport.stands.filter(s => s.apron === apronId);
+    const freeCount = apronStandsList.filter(s => !s.occupied).length;
+    const busyCount = apronStandsList.filter(s => s.occupied).length;
+    const apronClosed = state.aprons[apronId]?.status === 'CLOSED';
+    
+    html += `<div class="apron-section">
+      <div class="apron-header" style="border-left-color:${apron.color};">
+        <div>
+          <div class="apron-name">${apron.name} ${apronClosed?'<span style="color:#f87171;">[ЗАКРЫТ]</span>':''}</div>
+          <div class="apron-desc">${apron.desc}</div>
+        </div>
+        <div class="apron-stats">
+          <span class="free">● ${freeCount} своб.</span> / 
+          <span class="busy">● ${busyCount} зан.</span> / 
+          Всего: ${apronStandsList.length}
+        </div>
+      </div>
+      <div class="stands-grid">`;
+    
+    apronStandsList.forEach(s => {
+      const isOccupied = s.occupied;
+      const occupiedFlight = isOccupied ? state.flights.find(f => f.callsign === s.occupiedBy) : null;
+      const occupiedAC = isOccupied ? state.aircraft.find(a => a.callsign === s.occupiedBy) : null;
+      let timerText = '';
+      if (isOccupied && occupiedFlight) {
+        if (occupiedFlight.isDeparture) {
+          const timeToDep = occupiedFlight.schedDep - state.simTime;
+          timerText = `Вылет: ${fmtHM(occupiedFlight.schedDep)} (${fmtCountdown(timeToDep).text})`;
+        } else {
+          timerText = `Прибыл: ${fmtHM(s.occupiedSince)}`;
+        }
+      } else if (s.occupiedUntil) {
+        timerText = `Освободилась: ${fmtHM(s.occupiedUntil)}`;
+      } else {
+        timerText = 'Свободна';
+      }
+      
+      html += `<div class="stand-card ${isOccupied?'occupied':'free'}" onclick="openStandDetail('${s.id}')">
+        <div class="stand-id">${s.id}</div>
+        <div class="stand-type">${s.type === 'cargo' ? '📦 Груз' : s.type === 'business' ? '💼 Бизнес' : s.type === 'ga' ? '🚁 АОН' : '✈ Пасс'}</div>
+        ${isOccupied ? `<div class="stand-ac">${s.occupiedBy}</div><div class="stand-timer">${timerText}</div>` : `<div class="stand-ac" style="color:#4ade80;">СВОБОДНА</div>`}
+      </div>`;
+    });
+    
+    html += `</div></div>`;
+  });
+  
+  section.innerHTML = html;
+}
+
+function openStandDetail(standId) {
+  const stand = airport.stands.find(s => s.id === standId);
+  if (!stand) return;
+  state.selectedStand = standId;
+  
+  document.getElementById('sd-name').textContent = `СТОЯНКА ${standId}`;
+  const apronInfo = apronStands[stand.apron];
+  document.getElementById('sd-sub').textContent = `${apronInfo?.name || ''} · Тип: ${stand.type}`;
+  
+  const body = document.getElementById('stand-detail-body');
+  const isOccupied = stand.occupied;
+  const occupiedFlight = isOccupied ? state.flights.find(f => f.callsign === stand.occupiedBy) : null;
+  const occupiedAC = isOccupied ? state.aircraft.find(a => a.callsign === stand.occupiedBy) : null;
+  
+  let html = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">`;
+  html += `<div class="info-block"><div class="lbl">СТОЯНКА</div><div class="val">${stand.id}</div></div>`;
+  html += `<div class="info-block"><div class="lbl">ПЕРРОН</div><div class="val">${stand.apron} · ${apronInfo?.name||''}</div></div>`;
+  html += `<div class="info-block"><div class="lbl">ТИП</div><div class="val amber">${stand.type === 'cargo' ? 'ГРУЗОВАЯ' : stand.type === 'business' ? 'БИЗНЕС' : stand.type === 'ga' ? 'АОН' : 'ПАССАЖИРСКАЯ'}</div></div>`;
+  html += `<div class="info-block"><div class="lbl">СТАТУС</div><div class="val ${isOccupied?'amber':''}">${isOccupied ? 'ЗАНЯТА' : 'СВОБОДНА'}</div></div>`;
+  html += `</div>`;
+  
+  if (isOccupied && occupiedFlight) {
+    html += `<div class="section-head">▸ ТЕКУЩЕЕ ВС</div>`;
+    html += `<div class="info-grid">
+      <div class="info-block"><div class="lbl">ПОЗЫВНОЙ</div><div class="val">${occupiedFlight.callsign}</div></div>
+      <div class="info-block"><div class="lbl">ТИП ВС</div><div class="val">${occupiedFlight.acType}</div></div>
+      <div class="info-block"><div class="lbl">РЕГИСТРАЦИЯ</div><div class="val">${occupiedFlight.acReg}</div></div>
+      <div class="info-block"><div class="lbl">РЕЙС</div><div class="val">${occupiedFlight.dep_icao} → ${occupiedFlight.arr_icao}</div></div>
+      <div class="info-block"><div class="lbl">ПЛАН. ВЫЛЕТ</div><div class="val amber">${fmtHM(occupiedFlight.schedDep)}</div></div>
+      <div class="info-block"><div class="lbl">СТАТУС DEL</div><div class="val amber">${occupiedFlight.deliveryStatus}</div></div>
+    </div>`;
+    
+    if (occupiedAC) {
+      const timeOnStand = state.simTime - stand.occupiedSince;
+      html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #2a3a4f;">
+        <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ ТЕКУЩЕЕ СОСТОЯНИЕ</div>
+        <div style="font-size:11px;">Состояние: <span style="color:#4ade80;">${occupiedAC.state}</span></div>
+        <div style="font-size:11px;">На стоянке: <span style="color:#fbbf24;">${fmtDuration(timeOnStand)}</span></div>
+        <div style="font-size:11px;">Высота: <span style="color:#9fb8c9;">${Math.floor(occupiedAC.alt)} ft</span></div>
+        <div style="font-size:11px;">Топливо: <span style="color:#9fb8c9;">${Math.floor(occupiedFlight.fuel.current)} кг</span></div>
+      </div>`;
+    }
+    
+    if (occupiedFlight.isDeparture) {
+      const timeToDep = occupiedFlight.schedDep - state.simTime;
+      const countdown = fmtCountdown(timeToDep);
+      html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #fbbf24;">
+        <div style="color:#fbbf24; font-size:11px; margin-bottom:4px;">▸ ДО ВЫЛЕТА</div>
+        <div class="countdown ${countdown.cls}" style="font-size:16px;">${countdown.text}</div>
+      </div>`;
+    }
+  } else if (stand.occupiedUntil) {
+    const timeSinceFree = state.simTime - stand.occupiedUntil;
+    html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #4ade80;">
+      <div style="color:#4ade80; font-size:11px; margin-bottom:4px;">▸ ОСВОБОДИЛАСЬ</div>
+      <div style="font-size:11px;">${fmtHM(stand.occupiedUntil)} (${fmtDuration(timeSinceFree)} назад)</div>
+    </div>`;
+  } else {
+    html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #4ade80;">
+      <div style="color:#4ade80; font-size:11px;">▸ СТОЯНКА СВОБОДНА И ГОТОВА К ПРИЁМУ ВС</div>
+    </div>`;
+  }
+  
+  // История стоянки
+  html += `<div class="section-head">▸ ИСТОРИЯ СТОЯНКИ</div>`;
+  if (stand.history && stand.history.length > 0) {
+    html += `<div style="max-height:200px; overflow-y:auto;">`;
+    stand.history.forEach(h => {
+      html += `<div class="stand-history-item">
+        <div class="sh-time">${fmtTime(h.time)}</div>
+        <div class="sh-ac">${h.type}</div>
+        <div class="sh-msg">${h.msg}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div style="color:#6b7a8f; padding:10px; text-align:center;">История пуста</div>`;
+  }
+  
+  body.innerHTML = html;
+  document.getElementById('modal-stand').classList.add('show');
+}
+
+function closeStandModal() {
+  state.selectedStand = null;
+  document.getElementById('modal-stand').classList.remove('show');
 }
 
 function renderDocsTab() {
@@ -2988,7 +3167,6 @@ function switchTab(name) {
 }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => switchTab(t.dataset.tab));
 
-// ============ METAR MODAL ============
 function showMetarModal() {
   document.getElementById('modal-metar').classList.add('show');
   renderMetarContent();
@@ -3026,6 +3204,11 @@ function renderMetarContent() {
       <div><label>Облачность</label><select id="metar_cloud"><option value="FEW020" ${m.cloud==='FEW020'?'selected':''}>FEW020</option><option value="SCT040" ${m.cloud==='SCT040'?'selected':''}>SCT040</option><option value="BKN060" ${m.cloud==='BKN060'?'selected':''}>BKN060</option><option value="OVC080" ${m.cloud==='OVC080'?'selected':''}>OVC080</option></select></div>
       <button onclick="applyMetar()" style="width:100%; padding:8px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit; margin-top:8px;">ПРИМЕНИТЬ METAR</button>
     </div>
+    <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+      <button onclick="fetchRealMetar()" style="padding:6px 16px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">🔄 ОБНОВИТЬ (реальный)</button>
+      <button onclick="generateMetar()" style="padding:6px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">🎲 СГЕНЕРИРОВАТЬ</button>
+      <button onclick="closeMetarModal()" style="padding:6px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">ЗАКРЫТЬ</button>
+    </div>
   `;
 }
 
@@ -3046,52 +3229,41 @@ async function fetchRealMetar() {
   const content = document.getElementById('metar-content');
   content.innerHTML = '<div style="padding:20px; text-align:center; color:#fbbf24;">Загрузка реального METAR...</div>';
   try {
-    // Пробуем aviationweather.gov (CORS-friendly)
     const response = await fetch('https://aviationweather.gov/api/data/metar?ids=ULLI&format=json');
     if (!response.ok) throw new Error('Network error');
     const data = await response.json();
     if (data && data.length > 0 && data[0].rawOb) {
       state.metar.raw = data[0].rawOb;
       state.metar.lastUpdate = state.simTime;
-      // Парсим основные параметры
       const raw = data[0].rawOb;
       const windMatch = raw.match(/(\d{3})(\d{2})/);
-      if (windMatch) {
-        state.metar.windDir = parseInt(windMatch[1]);
-        state.metar.windSpd = parseInt(windMatch[2]);
-      }
+      if (windMatch) { state.metar.windDir = parseInt(windMatch[1]); state.metar.windSpd = parseInt(windMatch[2]); }
       const visMatch = raw.match(/\s(\d{4})\s/);
       if (visMatch) state.metar.vis = parseInt(visMatch[1]) * 1000;
       const tempMatch = raw.match(/(\d{2})\/(\d{2})/);
-      if (tempMatch) {
-        state.metar.temp = parseInt(tempMatch[1]);
-        state.metar.dew = parseInt(tempMatch[2]);
-      }
+      if (tempMatch) { state.metar.temp = parseInt(tempMatch[1]); state.metar.dew = parseInt(tempMatch[2]); }
       const qnhMatch = raw.match(/Q(\d{4})/);
       if (qnhMatch) state.metar.qnh = parseInt(qnhMatch[1]);
       content.innerHTML = `
         <div class="metar-box" style="font-size:12px; padding:12px; background:#1f3a2a; border-color:#4ade80;">${state.metar.raw}</div>
         <div style="color:#4ade80; padding:10px; text-align:center;">✓ Реальный METAR загружен успешно</div>
-        <div style="margin-top:12px;">
-          <div style="color:#fbbf24; font-size:11px; margin-bottom:8px;">▸ РАСШИФРОВКА</div>
-          <div style="font-size:11px; line-height:1.8;">
-            <div><span style="color:#6b7a8f;">Ветер:</span> <span style="color:#4ade80;">${state.metar.windDir}° / ${state.metar.windSpd} м/с</span></div>
-            <div><span style="color:#6b7a8f;">Видимость:</span> <span style="color:#4ade80;">${state.metar.vis} м</span></div>
-            <div><span style="color:#6b7a8f;">Температура:</span> <span style="color:#4ade80;">${state.metar.temp}°C</span> / Точка росы: ${state.metar.dew}°C</div>
-            <div><span style="color:#6b7a8f;">Давление:</span> <span style="color:#4ade80;">Q${state.metar.qnh} гПа</span></div>
-          </div>
+        ${renderMetarContentInner()}
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+          <button onclick="fetchRealMetar()" style="padding:6px 16px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">🔄 ОБНОВИТЬ ЕЩЁ</button>
+          <button onclick="closeMetarModal()" style="padding:6px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">ЗАКРЫТЬ</button>
         </div>
       `;
       showToast('🌤 METAR ЗАГРУЖЕН', 'Реальные данные ULLI', 'success');
-    } else {
-      throw new Error('No data');
-    }
+    } else { throw new Error('No data'); }
   } catch(e) {
-    // Fallback: генерация реалистичного METAR
     generateMetar();
     content.innerHTML = `
       <div style="padding:10px; background:#3a2a0a; border:1px solid #fbbf24; color:#fbbf24; margin-bottom:12px;">⚠ Не удалось загрузить реальный METAR (CORS). Сгенерирован реалистичный METAR для декабря в СПб.</div>
       ${renderMetarContentInner()}
+      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+        <button onclick="fetchRealMetar()" style="padding:6px 16px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">🔄 ПОПРОБОВАТЬ СНОВА</button>
+        <button onclick="closeMetarModal()" style="padding:6px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">ЗАКРЫТЬ</button>
+      </div>
     `;
   }
 }
@@ -3115,7 +3287,6 @@ function renderMetarContentInner() {
 }
 
 function generateMetar() {
-  // Реалистичный декабрьский METAR для СПб
   const windDirs = [90, 100, 110, 180, 200, 220, 270];
   const clouds = ['FEW020', 'SCT040', 'BKN060', 'OVC080', 'BKN020 SCT040'];
   state.metar.windDir = pick(windDirs);
@@ -3130,7 +3301,6 @@ function generateMetar() {
   showToast('🌤 METAR СГЕНЕРИРОВАН', 'Реалистичные данные для декабря', 'info');
 }
 
-// ============ ECONOMY MODAL ============
 function showEconModal() {
   document.getElementById('modal-econ').classList.add('show');
   renderEconContent();
@@ -3154,13 +3324,7 @@ function renderEconContent() {
       <div class="econ-price-item"><label>⛽ Топливо/литр (₽)</label><input type="number" id="econ_price_fuel" value="${e.prices.fuel||85}"></div>
       <div class="econ-price-item"><label>🧹 Клининг (₽)</label><input type="number" id="econ_price_cleaning" value="${e.prices.cleaning||45000}"></div>
       <div class="econ-price-item"><label>🍽 Кейтеринг (₽)</label><input type="number" id="econ_price_catering" value="${e.prices.catering||120000}"></div>
-    </div>
-    <div class="section-head">▸ СТАТИСТИКА</div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:11px;">
-      <div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f;"><span style="color:#6b7a8f;">Всего рейсов:</span> <span style="color:#4ade80;">${state.flights.length}</span></div>
-      <div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f;"><span style="color:#6b7a8f;">Согласовано DEL:</span> <span style="color:#4ade80;">${state.flights.filter(f=>f.deliveryStatus==='APPROVED').length}</span></div>
-      <div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f;"><span style="color:#6b7a8f;">ВС в воздухе:</span> <span style="color:#fbbf24;">${state.aircraft.filter(a=>a.alt>100).length}</span></div>
-      <div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f;"><span style="color:#6b7a8f;">ВС на земле:</span> <span style="color:#9fb8c9;">${state.aircraft.filter(a=>a.alt<=100).length}</span></div>
+      <div class="econ-price-item"><label>📦 Грузовой терминал (₽)</label><input type="number" id="econ_price_cargo" value="${e.prices.cargo||250000}"></div>
     </div>
     <div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
       <button onclick="resetEconomy()" style="padding:6px 16px; background:#3a1a1a; border:1px solid #f87171; color:#f87171; cursor:pointer; font-family:inherit;">СБРОС БАЛАНСА</button>
@@ -3177,6 +3341,7 @@ function applyEconomy() {
   state.economy.prices.fuel = parseInt(document.getElementById('econ_price_fuel').value) || 85;
   state.economy.prices.cleaning = parseInt(document.getElementById('econ_price_cleaning').value) || 45000;
   state.economy.prices.catering = parseInt(document.getElementById('econ_price_catering').value) || 120000;
+  state.economy.prices.cargo = parseInt(document.getElementById('econ_price_cargo').value) || 250000;
   showToast('💰 ЦЕНЫ ОБНОВЛЕНЫ', 'Экономика аэропорта обновлена', 'success');
   renderEconContent();
 }
@@ -3190,7 +3355,6 @@ function resetEconomy() {
   showToast('💰 БАЛАНС СБРОШЕН', 'Баланс: 5 000 000 ₽', 'warn');
 }
 
-// ============ RUNWAY MODAL ============
 function showRwyModal() {
   document.getElementById('modal-rwy').classList.add('show');
   renderRwyContent();
@@ -3208,6 +3372,33 @@ function renderRwyContent() {
     <div style="color:#6b7a8f; font-size:10px; margin-top:6px;">Текущее направление: <span style="color:#4ade80; font-weight:bold;">${state.runwayDirection}</span> · Активная ВПП: <span style="color:#fbbf24;">${state.activeRunway}</span></div>
   </div>`;
   
+  // Матрица режимов ВПП
+  html += `<div class="rwy-control-panel">
+    <h4>▸ РЕЖИМЫ ИСПОЛЬЗОВАНИЯ ВПП</h4>
+    <div style="color:#6b7a8f; font-size:10px; margin-bottom:8px;">Отметьте чекбоксами назначение каждой ВПП. Можно использовать обе одновременно.</div>
+    <div class="rwy-matrix">
+      <div class="header-cell">ВПП</div>
+      <div class="header-cell">🛬 ПРИЁМ</div>
+      <div class="header-cell">🛫 ОТПРАВКА</div>
+      <div class="header-cell">🔄 ПРИЁМ/ОТПРАВКА</div>
+      ${Object.entries(state.runways).map(([id, rs]) => `
+        <div class="rwy-label">${id}</div>
+        <div class="mode-cell ${rs.mode==='ARR'?'active':''}" onclick="setRwyMode('${id}','ARR')">
+          <input type="checkbox" ${rs.mode==='ARR'?'checked':''} onclick="event.stopPropagation(); setRwyMode('${id}','ARR')">
+          <span>Только приём</span>
+        </div>
+        <div class="mode-cell ${rs.mode==='DEP'?'active':''}" onclick="setRwyMode('${id}','DEP')">
+          <input type="checkbox" ${rs.mode==='DEP'?'checked':''} onclick="event.stopPropagation(); setRwyMode('${id}','DEP')">
+          <span>Только отправка</span>
+        </div>
+        <div class="mode-cell ${rs.mode==='BOTH'?'active':''}" onclick="setRwyMode('${id}','BOTH')">
+          <input type="checkbox" ${rs.mode==='BOTH'?'checked':''} onclick="event.stopPropagation(); setRwyMode('${id}','BOTH')">
+          <span>Оба режима</span>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+  
   html += `<div class="rwy-control-panel">
     <h4>▸ СТАТУС ВПП</h4>`;
   Object.entries(state.runways).forEach(([id, rs]) => {
@@ -3215,7 +3406,7 @@ function renderRwyContent() {
     const timeLeft = isClosed ? Math.max(0, rs.closeUntil - state.simTime) : 0;
     html += `<div class="rwy-item ${isClosed?'closed':''}">
       <div>
-        <div class="rwy-name">${id} ${isClosed?'✕ ЗАКРЫТА':'● ОТКРЫТА'}</div>
+        <div class="rwy-name">${id} ${isClosed?'✕ ЗАКРЫТА':'● ОТКРЫТА'} [${rs.mode}]</div>
         ${isClosed ? `<div class="rwy-timer">Причина: ${rs.closeReason} · Осталось: ${fmtDuration(timeLeft)}</div>` : ''}
       </div>
       <div style="display:flex; gap:4px;">
@@ -3232,7 +3423,8 @@ function renderRwyContent() {
     const timeLeft = isClosed ? Math.max(0, ap.closeUntil - state.simTime) : 0;
     html += `<div class="rwy-item ${isClosed?'closed':''}">
       <div>
-        <div class="rwy-name">APRON ${id} ${isClosed?'✕ ЗАКРЫТ':'● ОТКРЫТ'}</div>
+        <div class="rwy-name">APRON ${id} — ${ap.name} ${isClosed?'✕ ЗАКРЫТ':'● ОТКРЫТ'}</div>
+        <div style="color:#6b7a8f; font-size:9px;">${ap.desc}</div>
         ${isClosed ? `<div class="rwy-timer">Причина: ${ap.closeReason} · Осталось: ${fmtDuration(timeLeft)}</div>` : ''}
       </div>
       <div style="display:flex; gap:4px;">
@@ -3252,18 +3444,24 @@ function setRwyDirection(dir) {
   renderRwyContent();
 }
 
+function setRwyMode(rwyId, mode) {
+  state.runways[rwyId].mode = mode;
+  showToast('🛬 РЕЖИМ ВПП', `${rwyId} → ${mode === 'ARR' ? 'Приём' : mode === 'DEP' ? 'Отправка' : 'Приём/Отправка'}`, 'info');
+  renderRwyContent();
+}
+
 function closeRwy(id) {
   const minutes = prompt(`Закрыть ВПП ${id} на сколько минут? (очистка от снега/мусора)`, '30');
   if (minutes) {
     const mins = parseInt(minutes) || 30;
-    state.runways[id] = { status: 'CLOSED', closeUntil: state.simTime + mins*60000, closeReason: 'Очистка от снега/мусора' };
+    state.runways[id] = { ...state.runways[id], status: 'CLOSED', closeUntil: state.simTime + mins*60000, closeReason: 'Очистка от снега/мусора' };
     showToast('🚫 ВПП ЗАКРЫТА', `${id} закрыта на ${mins} мин`, 'warn');
     renderRwyContent();
   }
 }
 
 function openRwy(id) {
-  state.runways[id] = { status: 'OPEN', closeUntil: 0, closeReason: '' };
+  state.runways[id] = { ...state.runways[id], status: 'OPEN', closeUntil: 0, closeReason: '' };
   showToast('✅ ВПП ОТКРЫТА', `${id} открыта`, 'success');
   renderRwyContent();
 }
@@ -3272,14 +3470,14 @@ function closeApron(id) {
   const minutes = prompt(`Закрыть перрон ${id} на сколько минут?`, '20');
   if (minutes) {
     const mins = parseInt(minutes) || 20;
-    state.aprons[id] = { status: 'CLOSED', closeUntil: state.simTime + mins*60000, closeReason: 'Очистка' };
+    state.aprons[id] = { ...state.aprons[id], status: 'CLOSED', closeUntil: state.simTime + mins*60000, closeReason: 'Очистка' };
     showToast('🚫 ПЕРРОН ЗАКРЫТ', `Apron ${id} закрыт на ${mins} мин`, 'warn');
     renderRwyContent();
   }
 }
 
 function openApron(id) {
-  state.aprons[id] = { status: 'OPEN', closeUntil: 0, closeReason: '' };
+  state.aprons[id] = { ...state.aprons[id], status: 'OPEN', closeUntil: 0, closeReason: '' };
   showToast('✅ ПЕРРОН ОТКРЫТ', `Apron ${id} открыт`, 'success');
   renderRwyContent();
 }
@@ -3291,7 +3489,7 @@ function openModal() {
   document.getElementById('s-date').value = d.toISOString().slice(0,10);
   document.getElementById('s-time').value = d.toISOString().slice(11,16);
   ['del','gnd','twr','app','ctr'].forEach(m => document.getElementById('m-'+m).checked = state.modules[m]);
-  ['checkin','baggage','fuel','cleaning','catering','water','sewage','stairs','tow','tech','deice'].forEach(s => document.getElementById('s-'+s).checked = state.modules[s]);
+  ['checkin','baggage','cargo','fuel','cleaning','catering','water','sewage','stairs','tow','tech','deice'].forEach(s => document.getElementById('s-'+s).checked = state.modules[s]);
   renderRouteList();
 }
 function closeModal() { document.getElementById('modal-settings').classList.remove('show'); }
@@ -3299,7 +3497,7 @@ function renderRouteList() {
   const list = document.getElementById('route-list');
   list.innerHTML = '';
   state.routes.forEach((r,i) => {
-    list.innerHTML += `<div class="route-item"><div>${r.from_icao} ⇄ ${r.to_icao} · ${r.count}×/день · ${r.airline}</div><div class="del" onclick="delRoute(${i})">✕</div></div>`;
+    list.innerHTML += `<div class="route-item"><div>${r.from_icao} ⇄ ${r.to_icao} · ${r.count}×/день · ${r.airline}${r.cargo?' [ГРУЗ]':''}</div><div class="del" onclick="delRoute(${i})">✕</div></div>`;
   });
 }
 function addRoute() {
@@ -3322,14 +3520,14 @@ function applySettings() {
   const timeStr = document.getElementById('s-time').value;
   if (dateStr && timeStr) state.simTime = new Date(dateStr + 'T' + timeStr + ':00Z').getTime();
   ['del','gnd','twr','app','ctr'].forEach(m => state.modules[m] = document.getElementById('m-'+m).checked);
-  ['checkin','baggage','fuel','cleaning','catering','water','sewage','stairs','tow','tech','deice'].forEach(s => state.modules[s] = document.getElementById('s-'+s).checked);
+  ['checkin','baggage','cargo','fuel','cleaning','catering','water','sewage','stairs','tow','tech','deice'].forEach(s => state.modules[s] = document.getElementById('s-'+s).checked);
   if (!state.modules[controllers.find(c=>c.id===state.activeController).module]) {
     const firstEnabled = controllers.find(c => state.modules[c.module]);
     if (firstEnabled) switchController(firstEnabled.id);
   }
   state.nextFlightNum = 100; state.nextACReg = 1;
   state.aircraft = [];
-  airport.stands.forEach(s => s.occupied = false);
+  airport.stands.forEach(s => { s.occupied = false; s.occupiedBy = null; s.occupiedSince = 0; s.occupiedUntil = 0; s.history = []; });
   generateFlights();
   closeModal();
 }
@@ -3453,12 +3651,13 @@ function renderACModal() {
     const timeToDep = flight.schedDep - state.simTime;
     const countdown = fmtCountdown(timeToDep);
     const fuelPct = Math.round((flight.fuel.current / flight.fuel.capacity) * 100);
+    const stand = airport.stands.find(s => s.id === flight.stand);
     infoTab.innerHTML = `
       <div class="flight-card-banner">
         <div>
           <div class="fc-cs">${flight.callsign}</div>
           <div class="fc-route">${flight.dep_icao} → ${flight.arr_icao} · ${flight.dep_city} → ${flight.arr_city}</div>
-          <div class="fc-time">Стоянка: ${flight.stand||'—'}</div>
+          <div class="fc-time">Стоянка: ${flight.stand||'—'} (перрон ${stand?.apron||'—'})</div>
         </div>
         <div style="text-align:right;">
           <div class="fc-time">План. вылет: ${fmtHM(flight.schedDep)}</div>
@@ -3586,16 +3785,14 @@ function renderACModal() {
         const leftPct = ((s.start - minT) / duration) * 100;
         const widthPct = ((s.end - s.start) / duration) * 100;
         const stClass = s.status === 'DONE' ? 'done' : s.status === 'IN_PROGRESS' ? 'progress' : s.status === 'REJECTED' ? 'rejected' : 'pending';
-        const startMin = Math.round((s.start - (flight.schedDep - 3*3600000)) / 60000);
-        const durMin = Math.round(s.duration / 60000);
         svcHtml += `<div class="svc-timeline-row">
           <div class="svc-label">${s.icon} ${s.name}</div>
-          <div style="display:flex; gap:4px;">
-            <input type="number" value="${startMin}" min="0" max="300" style="width:50px; padding:2px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; font-family:inherit; font-size:10px;" onchange="updateSvcTimeModal('${cs}', ${idx}, 'start', this.value)">
-            <input type="number" value="${durMin}" min="1" max="300" style="width:50px; padding:2px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; font-family:inherit; font-size:10px;" onchange="updateSvcTimeModal('${cs}', ${idx}, 'dur', this.value)">
-          </div>
           <div class="svc-timeline-bar-wrap">
             <div class="svc-timeline-bar ${stClass}" style="left:${leftPct}%; width:${Math.max(widthPct, 2)}%;" title="${fmtDuration(s.duration)}">${s.name}</div>
+          </div>
+          <div class="svc-priority-controls">
+            <button onclick="moveServicePriority('${cs}', ${idx}, -1)">▲</button>
+            <button onclick="moveServicePriority('${cs}', ${idx}, 1)">▼</button>
           </div>
         </div>`;
       });
@@ -3674,29 +3871,33 @@ function renderACModal() {
 
   const cabinTab = document.getElementById('actab-cabin');
   const layout = cabinLayouts[flight.acType] || cabinLayouts.A320;
-  const occupiedSeats = new Set((flight.passengers||[]).map(p => p.seatNo));
-  let cabinHtml = `<div style="color:#fbbf24; font-size:11px; letter-spacing:1px; margin-bottom:8px;">▸ САЛОН · ${flight.acType} · ${flight.passengers?.length||0}/${layout.total}</div>`;
-  cabinHtml += `<div class="cabin-wrap"><div class="cabin-layout">`;
-  cabinHtml += `<div style="text-align:center; color:#6b7a8f; font-size:9px; margin-bottom:6px;">▲ NOSE</div>`;
-  for (let r=1; r<=layout.rows; r++) {
-    cabinHtml += `<div class="cabin-row"><div class="rnum">${r}</div>`;
-    for (const s of layout.config) {
-      if (s === 'aisle') cabinHtml += `<div class="seat aisle"></div>`;
-      else {
-        const seatNo = `${r}${s}`;
-        const isOcc = occupiedSeats.has(seatNo);
-        cabinHtml += `<div class="seat ${isOcc?'occupied':'empty'}" onclick="openSeat('${cs}','${seatNo}')">${s}</div>`;
+  if (layout.category !== 'passenger') {
+    cabinTab.innerHTML = `<div style="color:#6b7a8f; padding:30px; text-align:center;">Это ${layout.category === 'cargo' ? 'грузовой' : 'бизнес'} борт — схема салона недоступна</div>`;
+  } else {
+    const occupiedSeats = new Set((flight.passengers||[]).map(p => p.seatNo));
+    let cabinHtml = `<div style="color:#fbbf24; font-size:11px; letter-spacing:1px; margin-bottom:8px;">▸ САЛОН · ${flight.acType} · ${flight.passengers?.length||0}/${layout.total}</div>`;
+    cabinHtml += `<div class="cabin-wrap"><div class="cabin-layout">`;
+    cabinHtml += `<div style="text-align:center; color:#6b7a8f; font-size:9px; margin-bottom:6px;">▲ NOSE</div>`;
+    for (let r=1; r<=layout.rows; r++) {
+      cabinHtml += `<div class="cabin-row"><div class="rnum">${r}</div>`;
+      for (const s of layout.config) {
+        if (s === 'aisle') cabinHtml += `<div class="seat aisle"></div>`;
+        else {
+          const seatNo = `${r}${s}`;
+          const isOcc = occupiedSeats.has(seatNo);
+          cabinHtml += `<div class="seat ${isOcc?'occupied':'empty'}" onclick="openSeat('${cs}','${seatNo}')">${s}</div>`;
+        }
       }
+      cabinHtml += `</div>`;
     }
-    cabinHtml += `</div>`;
+    cabinHtml += `<div style="text-align:center; color:#6b7a8f; font-size:9px; margin-top:6px;">▼ TAIL</div></div>`;
+    cabinHtml += `<div class="cabin-legend">
+      <div style="color:#fbbf24; font-size:10px; margin-bottom:8px;">ЛЕГЕНДА</div>
+      <div class="leg-item"><div class="leg-box" style="background:#1f3a2a; border-color:#4ade80;"></div><div>Занято</div></div>
+      <div class="leg-item"><div class="leg-box" style="background:#1a2332;"></div><div>Свободно</div></div>
+    </div></div>`;
+    cabinTab.innerHTML = cabinHtml;
   }
-  cabinHtml += `<div style="text-align:center; color:#6b7a8f; font-size:9px; margin-top:6px;">▼ TAIL</div></div>`;
-  cabinHtml += `<div class="cabin-legend">
-    <div style="color:#fbbf24; font-size:10px; margin-bottom:8px;">ЛЕГЕНДА</div>
-    <div class="leg-item"><div class="leg-box" style="background:#1f3a2a; border-color:#4ade80;"></div><div>Занято</div></div>
-    <div class="leg-item"><div class="leg-box" style="background:#1a2332;"></div><div>Свободно</div></div>
-  </div></div>`;
-  cabinTab.innerHTML = cabinHtml;
 
   const editTab = document.getElementById('actab-edit');
   if (!ac) {
@@ -3738,17 +3939,11 @@ function updateSvcTimeModal(callsign, idx, field, value) {
   if (field === 'start') {
     const newStart = baseTime + val * 60000;
     const diff = newStart - s.start;
-    s.start = newStart;
-    s.end = s.start + s.duration;
-    for (let i=idx+1; i<all.length; i++) {
-      all[i].start += diff;
-      all[i].end += diff;
-    }
+    s.start = newStart; s.end = s.start + s.duration;
+    for (let i=idx+1; i<all.length; i++) { all[i].start += diff; all[i].end += diff; }
   } else if (field === 'dur') {
     const newDur = val * 60000;
-    s.duration = newDur;
-    s.originalDuration = newDur;
-    s.end = s.start + newDur;
+    s.duration = newDur; s.originalDuration = newDur; s.end = s.start + newDur;
   }
   renderACModal();
 }
@@ -3757,10 +3952,7 @@ function setFuelAmount(callsign) {
   const f = state.flights.find(x => x.callsign === callsign);
   if (!f) return;
   const amount = parseInt(document.getElementById('fuel_set_amount')?.value || 0);
-  if (amount < 0 || amount > f.fuel.capacity) {
-    alert(`Допустимый диапазон: 0 - ${f.fuel.capacity} кг`);
-    return;
-  }
+  if (amount < 0 || amount > f.fuel.capacity) { alert(`Допустимый диапазон: 0 - ${f.fuel.capacity} кг`); return; }
   f.fuel.current = amount;
   const ac = state.aircraft.find(a => a.callsign === callsign);
   if (ac) logEvent(ac, 'info', 'DISPATCHER', `Топливо установлено: ${amount} кг`);
@@ -3781,25 +3973,17 @@ function requestFuel(callsign) {
     const fuelReq = {
       id: 'fuel', name: 'Топливозаправщик', icon: '⛽',
       start: state.simTime + 60000, end: state.simTime + 60000 + 1800000, duration: 1800000, originalDuration: 1800000,
-      status: 'REQUESTED',
-      priority: 100 + f.additionalRequests.length,
-      assignedTo: 'Бригада ТЗ',
-      mandatory: false, category: 'apron',
-      requestedAt: state.simTime,
-      approvedByDel: null,
+      status: 'REQUESTED', priority: 100,
+      assignedTo: 'Бригада ТЗ', mandatory: false, category: 'apron',
+      requestedAt: state.simTime, approvedByDel: null,
       price: (state.economy.prices.fuel || 85) * amount,
-      stand: f.stand || '—',
-      fuelAmount: amount,
-      flightCallsign: f.callsign,
+      stand: f.stand || '—', fuelAmount: amount, flightCallsign: f.callsign,
     };
     f.additionalRequests.push(fuelReq);
     state.svcRequests.push(fuelReq);
   } else {
     const fuelReq = f.additionalRequests.find(r => r.id === 'fuel');
-    if (fuelReq) {
-      fuelReq.fuelAmount = amount;
-      fuelReq.price = (state.economy.prices.fuel || 85) * amount;
-    }
+    if (fuelReq) { fuelReq.fuelAmount = amount; fuelReq.price = (state.economy.prices.fuel || 85) * amount; }
   }
   showToast('⛽ ЗАПРОС ТОПЛИВА', `${callsign} запросил ${amount} л`, 'info');
   if (state.acModalCallsign === callsign) renderACModal();
@@ -3816,15 +4000,11 @@ function requestService(callsign, serviceId) {
   const svcReq = {
     id: st.id, name: st.name, icon: st.icon,
     start, end: start + st.duration, duration: st.duration, originalDuration: st.duration,
-    status: 'REQUESTED',
-    priority: 100 + f.additionalRequests.length,
+    status: 'REQUESTED', priority: 100 + f.additionalRequests.length,
     assignedTo: 'Бригада ' + randInt(1,8) + '-' + String.fromCharCode(65+randInt(0,3)),
     mandatory: false, category: st.category,
-    requestedAt: state.simTime,
-    approvedByDel: null,
-    price: st.price,
-    stand: f.stand || '—',
-    flightCallsign: f.callsign,
+    requestedAt: state.simTime, approvedByDel: null,
+    price: st.price, stand: f.stand || '—', flightCallsign: f.callsign,
   };
   f.additionalRequests.push(svcReq);
   state.svcRequests.push(svcReq);
@@ -3855,10 +4035,7 @@ function acSave() {
   const newCs = document.getElementById('ed-cs').value.trim().toUpperCase();
   const oldCs = ac.callsign;
   ac.callsign = newCs;
-  if (ac.flight) {
-    ac.flight.callsign = newCs;
-    ac.flight.acType = document.getElementById('ed-type').value.toUpperCase();
-  }
+  if (ac.flight) { ac.flight.callsign = newCs; ac.flight.acType = document.getElementById('ed-type').value.toUpperCase(); }
   ac.alt = parseFloat(document.getElementById('ed-alt').value) || ac.alt;
   ac.gs = parseFloat(document.getElementById('ed-gs').value) || ac.gs;
   ac.hdg = parseFloat(document.getElementById('ed-hdg').value) || ac.hdg;
@@ -3902,9 +4079,7 @@ function openSeat(callsign, seatNo) {
   `;
 }
 
-function closePaxModal() {
-  document.getElementById('modal-pax').classList.remove('show');
-}
+function closePaxModal() { document.getElementById('modal-pax').classList.remove('show'); }
 
 let lastT = performance.now();
 function loop(now) {
@@ -3919,15 +4094,13 @@ function loop(now) {
     
     Object.entries(state.runways).forEach(([id, rs]) => {
       if (rs.status === 'CLOSED' && state.simTime >= rs.closeUntil) {
-        rs.status = 'OPEN';
-        rs.closeUntil = 0;
+        rs.status = 'OPEN'; rs.closeUntil = 0;
         showToast('✅ ВПП ОТКРЫТА', `${id} — работы завершены`, 'success');
       }
     });
     Object.entries(state.aprons).forEach(([id, ap]) => {
       if (ap.status === 'CLOSED' && state.simTime >= ap.closeUntil) {
-        ap.status = 'OPEN';
-        ap.closeUntil = 0;
+        ap.status = 'OPEN'; ap.closeUntil = 0;
         showToast('✅ ПЕРРОН ОТКРЫТ', `Apron ${id} — работы завершены`, 'success');
       }
     });
@@ -3976,8 +4149,10 @@ function loop(now) {
     renderSvcTab();
     renderSvcRequestsTab();
     renderDocsTab();
+    renderStandsTab();
     if (state.selectedAC) renderCmdPanel();
     if (state.acModalCallsign) renderACModal();
+    if (state.selectedStand) openStandDetail(state.selectedStand);
   }
   requestAnimationFrame(loop);
 }
