@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ATC Simulator — ULLI / EUROSCOP</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Consolas', monospace; background: #0a0e14; color: #9fb8c9; overflow: hidden; height: 100vh; font-size: 12px; }
+  .app { display: grid; grid-template-rows: 40px 1fr; height: 100vh; }
+  .topbar { background: linear-gradient(180deg, #1a2332, #0f1620); border-bottom: 1px solid #2a3a4f; display: flex; align-items: center; padding: 0 12px; gap: 14px; }
+  .logo { color: #4ade80; font-weight: bold; letter-spacing: 2px; font-size: 14px; }
+  .logo span { color: #fbbf24; }
+  .topbar .sep { width: 1px; height: 22px; background: #2a3a4f; }
+  .clock { color: #fbbf24; font-size: 13px; }
+  .topbar button { background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; padding: 4px 10px; cursor: pointer; font-family: inherit; font-size: 11px; }
+  .topbar button:hover { color: #4ade80; border-color: #4ade80; }
+  .main { display: grid; grid-template-columns: 220px 1fr 360px; overflow: hidden; }
+  .left { background: #0f1620; border-right: 1px solid #2a3a4f; display: flex; flex-direction: column; }
+  .panel-title { padding: 8px 10px; background: #1a2332; border-bottom: 1px solid #2a3a4f; color: #fbbf24; font-size: 11px; letter-spacing: 1px; }
+  .controller-list { flex: 1; overflow-y: auto; }
+  .ctrl-item { padding: 10px; border-bottom: 1px solid #1a2332; cursor: pointer; position: relative; }
+  .ctrl-item:hover { background: #1a2332; }
+  .ctrl-item.active { background: #1f3a2a; border-left: 3px solid #4ade80; padding-left: 7px; }
+  .ctrl-item .freq { color: #4ade80; font-size: 13px; font-weight: bold; }
+  .ctrl-item .name { color: #9fb8c9; font-size: 11px; margin-top: 2px; }
+  .ctrl-item .status { position: absolute; right: 10px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; animation: pulse 2s infinite; }
+  .ctrl-item.ai-mode .status { background: #60a5fa; box-shadow: 0 0 6px #60a5fa; }
+  .ctrl-item.has-request .status { background: #fbbf24; animation: pulseReq 0.8s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  @keyframes pulseReq { 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.5; transform:scale(1.4)} }
+  .ctrl-item .count { font-size: 10px; color: #6b7a8f; margin-top: 4px; }
+  .ctrl-item.disabled { opacity: 0.35; pointer-events: none; }
+  .center { position: relative; background: #000; overflow: hidden; }
+  #radar { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  .radar-overlay { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.7); padding: 6px 10px; border: 1px solid #2a3a4f; font-size: 11px; }
+  .radar-overlay .pos { color: #4ade80; }
+  .view-switcher { position: absolute; bottom: 10px; left: 10px; display: flex; gap: 4px; }
+  .view-switcher button { background: rgba(0,0,0,0.7); border: 1px solid #2a3a4f; color: #9fb8c9; padding: 4px 10px; cursor: pointer; font-family: inherit; font-size: 11px; }
+  .view-switcher button.active { background: #1f3a2a; color: #4ade80; border-color: #4ade80; }
+  .right { background: #0f1620; border-left: 1px solid #2a3a4f; display: flex; flex-direction: column; overflow: hidden; }
+  .tabs { display: flex; border-bottom: 1px solid #2a3a4f; flex-wrap: wrap; }
+  .tab { flex: 1; padding: 8px 4px; text-align: center; cursor: pointer; background: #1a2332; border-right: 1px solid #2a3a4f; font-size: 10px; min-width: 55px; }
+  .tab:last-child { border-right: none; }
+  .tab.active { background: #0f1620; color: #4ade80; border-bottom: 2px solid #4ade80; }
+  .tab-content { flex: 1; overflow-y: auto; display: none; }
+  .tab-content.active { display: block; }
+  .fids-section { padding: 8px; }
+  .fids-section h4 { color: #fbbf24; font-size: 11px; margin-bottom: 6px; letter-spacing: 1px; }
+  .flight-row { display: grid; grid-template-columns: 60px 50px 70px 80px 50px; padding: 3px 4px; font-size: 10px; border-bottom: 1px solid #1a2332; gap: 4px; cursor: pointer; transition: all .1s; }
+  .flight-row:hover { background: #1a2332; color: #fff; }
+  .flight-row.header { color: #6b7a8f; background: #1a2332; font-weight: bold; cursor: default; }
+  .flight-row.header:hover { color: #6b7a8f; background: #1a2332; }
+  .flight-row.has-req { background: rgba(251,191,36,0.08); }
+  .flight-row .dep { color: #4ade80; }
+  .flight-row .arr { color: #f87171; }
+  .flight-row .sta { color: #fbbf24; }
+  .flight-row .open-hint { color: #6b7a8f; font-size: 8px; text-align: right; }
+  .selected-info { padding: 10px; }
+  .selected-info .callsign { color: #4ade80; font-size: 16px; font-weight: bold; cursor: pointer; }
+  .selected-info .callsign:hover { color: #fbbf24; text-decoration: underline; }
+  .selected-info .row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 11px; border-bottom: 1px dotted #1a2332; }
+  .selected-info .row span:first-child { color: #6b7a8f; }
+  .selected-info .row span:last-child { color: #fbbf24; }
+  .cmd-panel { padding: 10px; border-top: 1px solid #2a3a4f; background: #0a0e14; max-height: 45vh; overflow-y: auto; }
+  .cmd-panel .panel-head { color: #fbbf24; font-size: 10px; letter-spacing: 1px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px dashed #2a3a4f; }
+  .cmd-group { margin-bottom: 8px; }
+  .cmd-group-label { color: #6b7a8f; font-size: 9px; letter-spacing: 1px; margin-bottom: 4px; text-transform: uppercase; }
+  .cmd-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cmd-buttons button { flex: 1; min-width: 80px; padding: 6px 4px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; font-size: 10px; }
+  .cmd-buttons button:hover { color: #4ade80; border-color: #4ade80; }
+  .cmd-buttons button.danger:hover { color: #f87171; border-color: #f87171; }
+  .cmd-buttons button.warn:hover { color: #fbbf24; border-color: #fbbf24; }
+  .cmd-buttons button.granted { background: #1f3a2a; color: #4ade80; border-color: #4ade80; }
+  .cmd-buttons button.pending-req { background: #3a2a0a; color: #fbbf24; border-color: #fbbf24; animation: blinkReq 1s infinite; font-weight: bold; }
+  @keyframes blinkReq { 0%,100%{background:#3a2a0a} 50%{background:#5a3a0a; color:#fff} }
+  .inline-cmd { display: flex; gap: 4px; align-items: center; margin-bottom: 4px; }
+  .inline-cmd label { color: #6b7a8f; font-size: 10px; min-width: 60px; }
+  .inline-cmd input, .inline-cmd select { background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; font-family: inherit; font-size: 10px; padding: 4px; flex: 1; }
+  .inline-cmd button { padding: 4px 10px; background: #1f3a2a; border: 1px solid #4ade80; color: #4ade80; cursor: pointer; font-family: inherit; font-size: 10px; }
+  .req-queue { margin-top: 8px; padding: 6px; background: #0a0e14; border: 1px solid #2a3a4f; border-left: 3px solid #fbbf24; }
+  .req-queue-title { color: #fbbf24; font-size: 10px; letter-spacing: 1px; margin-bottom: 6px; }
+  .req-queue-item { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; padding: 4px 6px; background: #1a2332; border-left: 2px solid #fbbf24; margin-bottom: 3px; font-size: 10px; align-items: center; }
+  .req-queue-item .q-num { color: #fbbf24; font-weight: bold; }
+  .req-queue-item .q-info { color: #9fb8c9; }
+  .req-queue-item .q-time { color: #6b7a8f; font-size: 9px; text-align: right; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 100; }
+  .modal-bg.show { display: flex; }
+  .modal { background: #0f1620; border: 1px solid #2a3a4f; width: 800px; max-height: 88vh; overflow-y: auto; }
+  .modal.wide { width: 950px; }
+  .modal-header { padding: 12px; background: #1a2332; border-bottom: 1px solid #2a3a4f; display: flex; justify-content: space-between; align-items: center; }
+  .modal-header h3 { color: #fbbf24; letter-spacing: 2px; font-size: 14px; }
+  .modal-body { padding: 16px; }
+  .modal-body label { display: block; color: #6b7a8f; font-size: 10px; margin-bottom: 4px; letter-spacing: 1px; }
+  .modal-body input, .modal-body select { width: 100%; padding: 6px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; font-family: inherit; margin-bottom: 10px; }
+  .modal-body .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .modal-body .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .route-list { max-height: 200px; overflow-y: auto; border: 1px solid #2a3a4f; margin-top: 10px; }
+  .route-item { padding: 6px 10px; border-bottom: 1px solid #1a2332; display: flex; justify-content: space-between; font-size: 11px; }
+  .route-item .del { color: #f87171; cursor: pointer; padding: 0 6px; }
+  .modal-footer { padding: 12px; border-top: 1px solid #2a3a4f; display: flex; gap: 8px; justify-content: flex-end; }
+  .modal-footer button { padding: 6px 16px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; }
+  .modal-footer button.primary { background: #1f3a2a; color: #4ade80; border-color: #4ade80; }
+  .strip-bay { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 4px; flex-wrap: wrap; max-width: 400px; }
+  .strip { background: rgba(251,191,36,0.15); border: 1px solid #fbbf24; padding: 4px 8px; font-size: 10px; color: #fbbf24; cursor: pointer; }
+  .strip:hover { background: rgba(251,191,36,0.3); }
+  .strip.has-req { animation: blinkStrip 1s infinite; }
+  @keyframes blinkStrip { 0%,100%{background:rgba(251,191,36,0.15)} 50%{background:rgba(251,191,36,0.5)} }
+  .ac-modal { background: #0f1620; border: 1px solid #4ade80; width: 880px; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; }
+  .ac-modal-header { padding: 14px 18px; background: linear-gradient(180deg, #1a2332, #0f1620); border-bottom: 1px solid #2a3a4f; display: flex; justify-content: space-between; align-items: center; }
+  .ac-modal-header .cs { color: #4ade80; font-size: 20px; font-weight: bold; letter-spacing: 2px; }
+  .ac-modal-header .sub { color: #6b7a8f; font-size: 11px; margin-top: 2px; }
+  .ac-modal-header .close-btn { background: none; border: 1px solid #f87171; color: #f87171; width: 28px; height: 28px; cursor: pointer; font-family: inherit; }
+  .ac-tabs { display: flex; border-bottom: 1px solid #2a3a4f; background: #0a0e14; flex-wrap: wrap; }
+  .ac-tab { flex: 1; padding: 10px 4px; text-align: center; cursor: pointer; font-size: 10px; color: #6b7a8f; border-right: 1px solid #2a3a4f; min-width: 65px; }
+  .ac-tab:last-child { border-right: none; }
+  .ac-tab.active { color: #4ade80; background: #0f1620; border-bottom: 2px solid #4ade80; }
+  .ac-tab-content { flex: 1; overflow-y: auto; padding: 16px; display: none; }
+  .ac-tab-content.active { display: block; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .info-block { padding: 10px; background: #0a0e14; border: 1px solid #2a3a4f; border-left: 3px solid #4ade80; }
+  .info-block.warn { border-left-color: #fbbf24; }
+  .info-block .lbl { color: #6b7a8f; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+  .info-block .val { color: #4ade80; font-size: 14px; font-weight: bold; margin-top: 3px; }
+  .info-block .val.amber { color: #fbbf24; }
+  .clearance-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: #0a0e14; border: 1px solid #2a3a4f; margin-bottom: 4px; font-size: 11px; }
+  .clearance-item.req-pending { background: rgba(251,191,36,0.1); border-color: #fbbf24; animation: blinkReq 1s infinite; }
+  .clearance-item .st.ok { color: #4ade80; }
+  .clearance-item .st.no { color: #6b7a8f; }
+  .clearance-item .st.pending { color: #fbbf24; font-weight: bold; }
+  .history-item { display: grid; grid-template-columns: 80px 100px 1fr; gap: 10px; padding: 6px 8px; border-bottom: 1px solid #1a2332; font-size: 11px; }
+  .history-item .time { color: #6b7a8f; }
+  .history-item .from { color: #fbbf24; font-weight: bold; }
+  .history-item .msg { color: #9fb8c9; }
+  .history-item.evt-cmd .from { color: #4ade80; }
+  .history-item.evt-warn .from { color: #fbbf24; }
+  .history-item.evt-danger .from { color: #f87171; }
+  .history-item.evt-handoff .from { color: #f472b6; }
+  .edit-form .field { margin-bottom: 12px; }
+  .edit-form .field label { display: block; color: #6b7a8f; font-size: 10px; margin-bottom: 4px; }
+  .edit-form .field input, .edit-form .field select { width: 100%; padding: 6px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; font-family: inherit; }
+  .edit-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .edit-form .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .edit-actions { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+  .edit-actions button { padding: 8px 16px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; }
+  .edit-actions button.primary { background: #1f3a2a; color: #4ade80; border-color: #4ade80; }
+  .edit-actions button.danger { background: #3a1a1a; color: #f87171; border-color: #f87171; }
+  .svc-timeline { position: relative; background: #0a0e14; border: 1px solid #2a3a4f; padding: 10px; margin-bottom: 10px; }
+  .svc-timeline-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 10px; color: #6b7a8f; }
+  .svc-timeline-axis { position: relative; height: 20px; border-bottom: 1px solid #2a3a4f; margin-bottom: 6px; }
+  .svc-timeline-axis .tick { position: absolute; bottom: 0; font-size: 9px; color: #6b7a8f; transform: translateX(-50%); }
+  .svc-timeline-row { display: grid; grid-template-columns: 120px 1fr 60px; gap: 8px; align-items: center; padding: 3px 0; border-bottom: 1px dotted #1a2332; font-size: 10px; }
+  .svc-timeline-row .svc-label { color: #60a5fa; }
+  .svc-timeline-bar-wrap { position: relative; height: 16px; background: #1a2332; border-radius: 2px; }
+  .svc-timeline-bar { position: absolute; top: 0; bottom: 0; border-radius: 2px; font-size: 9px; color: #000; padding: 1px 4px; display: flex; align-items: center; overflow: hidden; }
+  .svc-timeline-bar.done { background: #4ade80; }
+  .svc-timeline-bar.progress { background: #fbbf24; }
+  .svc-timeline-bar.pending { background: #6b7a8f; }
+  .svc-timeline-row .svc-status { font-size: 9px; text-align: right; }
+  .svc-priority-controls { display: flex; gap: 2px; }
+  .svc-priority-controls button { background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; font-size: 10px; padding: 1px 5px; }
+  .svc-priority-controls button:hover { color: #4ade80; border-color: #4ade80; }
+  .svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .svc-item { padding: 10px; background: #0a0e14; border: 1px solid #2a3a4f; border-left: 3px solid #60a5fa; }
+  .svc-item .svc-name { color: #60a5fa; font-size: 12px; font-weight: bold; }
+  .svc-item .svc-status { font-size: 10px; margin-top: 4px; }
+  .svc-item .svc-status.done { color: #4ade80; }
+  .svc-item .svc-status.progress { color: #fbbf24; }
+  .svc-item .svc-status.pending { color: #6b7a8f; }
+  .svc-item .svc-status.requested { color: #f472b6; }
+  .cabin-wrap { display: flex; gap: 16px; }
+  .cabin-layout { flex: 1; background: #0a0e14; border: 1px solid #2a3a4f; padding: 10px; overflow-y: auto; max-height: 500px; }
+  .cabin-row { display: flex; align-items: center; gap: 2px; margin-bottom: 3px; font-size: 9px; }
+  .cabin-row .rnum { width: 22px; color: #6b7a8f; text-align: right; padding-right: 4px; }
+  .seat { width: 18px; height: 18px; background: #1a2332; border: 1px solid #2a3a4f; color: #6b7a8f; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 8px; }
+  .seat.occupied { background: #1f3a2a; border-color: #4ade80; color: #4ade80; }
+  .seat.aisle { background: transparent; border: none; width: 8px; cursor: default; }
+  .seat:hover:not(.aisle) { background: #243347; border-color: #fbbf24; color: #fbbf24; }
+  .cabin-legend { width: 200px; font-size: 10px; }
+  .cabin-legend .leg-item { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .cabin-legend .leg-box { width: 14px; height: 14px; border: 1px solid #2a3a4f; }
+  .pax-modal { background: #0f1620; border: 1px solid #fbbf24; width: 500px; max-height: 80vh; overflow-y: auto; }
+  .pax-header { padding: 12px; background: #1a2332; border-bottom: 1px solid #2a3a4f; display: flex; justify-content: space-between; align-items: center; }
+  .pax-header .name { color: #fbbf24; font-size: 14px; font-weight: bold; }
+  .pax-body { padding: 14px; }
+  .pax-field { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dotted #1a2332; font-size: 11px; }
+  .pax-field .lbl { color: #6b7a8f; }
+  .pax-field .val { color: #9fb8c9; }
+  .check-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .check-row input[type=checkbox] { width: 14px; height: 14px; accent-color: #4ade80; }
+  .check-row label { color: #9fb8c9; font-size: 11px; cursor: pointer; }
+  .section-head { color: #fbbf24; font-size: 11px; letter-spacing: 1px; margin: 14px 0 8px 0; padding-bottom: 4px; border-bottom: 1px dashed #2a3a4f; }
+  .service-request-item { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; padding: 8px; background: #0a0e14; border: 1px solid #2a3a4f; margin-bottom: 4px; font-size: 11px; align-items: center; }
+  .service-request-item.mandatory { border-left: 3px solid #f87171; }
+  .service-request-item.optional { border-left: 3px solid #60a5fa; }
+  .service-request-item .sr-name { color: #9fb8c9; }
+  .service-request-item .sr-status { font-size: 10px; }
+  .service-request-item button { padding: 3px 8px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; font-size: 10px; }
+  .service-request-item button:hover { color: #4ade80; border-color: #4ade80; }
+  .flight-card-banner {
+    background: linear-gradient(90deg, rgba(74,222,128,0.15), rgba(251,191,36,0.15));
+    border: 1px solid #4ade80;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+  }
+  .flight-card-banner .fc-cs { color: #4ade80; font-size: 16px; font-weight: bold; }
+  .flight-card-banner .fc-route { color: #fbbf24; font-size: 12px; }
+  .flight-card-banner .fc-time { color: #6b7a8f; font-size: 10px; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0e14; }
+  ::-webkit-scrollbar-thumb { background: #2a3a4f; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="logo">EUROSCOP<span>·</span>ULLI ATC</div>
+    <div class="sep"></div>
+    <div class="clock" id="clock">--:--:--Z</div>
+    <div class="sep"></div>
+    <button id="btn-settings">⚙ НАСТРОЙКИ</button>
+    <button id="btn-pause">⏸ ПАУЗА</button>
+    <div style="flex:1"></div>
+    <div style="color:#6b7a8f">SIM ×<span id="simrate">60</span></div>
+  </div>
+  <div class="main">
+    <div class="left">
+      <div class="panel-title">ДИСПЕТЧЕРЫ / POSITIONS</div>
+      <div class="controller-list" id="ctrl-list"></div>
+      <div style="padding:8px; border-top:1px solid #2a3a4f; font-size:10px; color:#6b7a8f;">
+        <div>Всего ВС: <span id="total-ac" style="color:#4ade80">0</span></div>
+        <div>В воздухе: <span id="air-ac" style="color:#fbbf24">0</span></div>
+        <div>На земле: <span id="gnd-ac" style="color:#9fb8c9">0</span></div>
+        <div style="margin-top:4px; color:#60a5fa;">🤖 AI-диспетчеры активны</div>
+      </div>
+    </div>
+    <div class="center">
+      <canvas id="radar"></canvas>
+      <div class="radar-overlay">
+        <div>POS: <span id="cur-pos">ULLI_TWR</span> · <span id="cur-freq">124.50</span></div>
+        <div class="pos" id="mouse-pos">---.-/-.-</div>
+      </div>
+      <div class="view-switcher" id="view-switcher"></div>
+      <div class="strip-bay" id="strip-bay"></div>
+    </div>
+    <div class="right">
+      <div class="tabs">
+        <div class="tab active" data-tab="selected">БОРТ</div>
+        <div class="tab" data-tab="fids">ТАБЛО</div>
+        <div class="tab" data-tab="requests">ЗАПРОСЫ</div>
+        <div class="tab" data-tab="svc">СЛУЖБЫ</div>
+        <div class="tab" data-tab="maint">ТО</div>
+      </div>
+      <div class="tab-content active" id="tab-selected">
+        <div class="selected-info" id="selected-info">
+          <div style="color:#6b7a8f; text-align:center; padding:30px 0;">Выберите ВС на радаре</div>
+        </div>
+        <div class="cmd-panel" id="cmd-panel" style="display:none;"></div>
+      </div>
+      <div class="tab-content" id="tab-fids">
+        <div class="fids-section">
+          <h4>▸ ВЫЛЕТЫ / DEPARTURES</h4>
+          <div class="flight-row header"><div>РЕЙС</div><div>НАПР</div><div>ВРЕМЯ</div><div>СТАТУС</div><div>ВС</div></div>
+          <div id="fids-dep"></div>
+          <h4 style="margin-top:14px">▸ ПРИЛЁТЫ / ARRIVALS</h4>
+          <div class="flight-row header"><div>РЕЙС</div><div>ОТК</div><div>ВРЕМЯ</div><div>СТАТУС</div><div>ВС</div></div>
+          <div id="fids-arr"></div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-requests">
+        <div class="fids-section" id="requests-list-section"></div>
+      </div>
+      <div class="tab-content" id="tab-svc">
+        <div class="fids-section" id="svc-list-section"></div>
+      </div>
+      <div class="tab-content" id="tab-maint">
+        <div class="fids-section">
+          <h4>▸ РАСПИСАНИЕ ТО / MAINTENANCE</h4>
+          <div id="maint-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-settings">
+  <div class="modal wide">
+    <div class="modal-header">
+      <h3>НАСТРОЙКИ СИМУЛЯЦИИ</h3>
+      <button onclick="closeModal()" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:18px">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-head">▸ РЕЖИМ СИМУЛЯЦИИ</div>
+      <div class="row3">
+        <div><label>СКОРОСТЬ</label><select id="s-rate"><option value="1">×1</option><option value="10">×10</option><option value="60" selected>×60</option><option value="300">×300</option><option value="1000">×1000</option></select></div>
+        <div><label>ДАТА (UTC)</label><input type="date" id="s-date" value="2026-12-02"></div>
+        <div><label>ВРЕМЯ (UTC)</label><input type="time" id="s-time" value="08:00"></div>
+      </div>
+      <div class="section-head">▸ МАРШРУТНАЯ СЕТЬ</div>
+      <div class="row3">
+        <div><label>ОТПР. ГОРОД</label><input id="r-from-city" value="Москва"><label>ОТПР. ICAO</label><input id="r-from-icao" value="UUEE"></div>
+        <div><label>НАЗН. ГОРОД</label><input id="r-to-city" value="Стамбул"><label>НАЗН. ICAO</label><input id="r-to-icao" value="LTFM"></div>
+        <div><label>РЕЙСОВ/ДЕНЬ</label><input id="r-count" type="number" value="3"><label>А/К</label><input id="r-airline" value="SU"></div>
+      </div>
+      <button onclick="addRoute()" style="width:100%;padding:8px;background:#1f3a2a;border:1px solid #4ade80;color:#4ade80;cursor:pointer;font-family:inherit;margin-top:6px;">+ ДОБАВИТЬ МАРШРУТ</button>
+      <div class="route-list" id="route-list"></div>
+      <div class="section-head">▸ МОДУЛИ</div>
+      <div class="row2">
+        <div>
+          <div style="color:#4ade80; font-size:10px; margin-bottom:6px;">ДИСПЕТЧЕРЫ</div>
+          <div class="check-row"><input type="checkbox" id="m-gnd" checked><label for="m-gnd">GND · 121.70</label></div>
+          <div class="check-row"><input type="checkbox" id="m-twr" checked><label for="m-twr">TWR · 124.50</label></div>
+          <div class="check-row"><input type="checkbox" id="m-app" checked><label for="m-app">APP · 119.70</label></div>
+          <div class="check-row"><input type="checkbox" id="m-ctr" checked><label for="m-ctr">CTR · 136.40</label></div>
+        </div>
+        <div>
+          <div style="color:#60a5fa; font-size:10px; margin-bottom:6px;">СЛУЖБЫ</div>
+          <div class="check-row"><input type="checkbox" id="s-checkin" checked><label for="s-checkin">Регистрация</label></div>
+          <div class="check-row"><input type="checkbox" id="s-baggage" checked><label for="s-baggage">Багаж</label></div>
+          <div class="check-row"><input type="checkbox" id="s-fuel" checked><label for="s-fuel">Топливо</label></div>
+          <div class="check-row"><input type="checkbox" id="s-cleaning" checked><label for="s-cleaning">Клининг</label></div>
+          <div class="check-row"><input type="checkbox" id="s-catering" checked><label for="s-catering">Кейтеринг</label></div>
+          <div class="check-row"><input type="checkbox" id="s-water" checked><label for="s-water">Вода</label></div>
+          <div class="check-row"><input type="checkbox" id="s-tech" checked><label for="s-tech">Тех. персонал</label></div>
+          <div class="check-row"><input type="checkbox" id="s-deice" checked><label for="s-deice">Антиобледенитель</label></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="resetRoutes()">СБРОС</button>
+      <button class="primary" onclick="applySettings()">ПРИМЕНИТЬ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-ac">
+  <div class="ac-modal">
+    <div class="ac-modal-header">
+      <div><div class="cs" id="acm-callsign">—</div><div class="sub" id="acm-sub">—</div></div>
+      <button class="close-btn" onclick="closeACModal()">×</button>
+    </div>
+    <div class="ac-tabs">
+      <div class="ac-tab active" data-actab="info">ИНФО</div>
+      <div class="ac-tab" data-actab="history">ИСТОРИЯ</div>
+      <div class="ac-tab" data-actab="requests">ЗАПРОСЫ</div>
+      <div class="ac-tab" data-actab="services">СЛУЖБЫ</div>
+      <div class="ac-tab" data-actab="cabin">САЛОН</div>
+      <div class="ac-tab" data-actab="edit">РЕДАКТ.</div>
+    </div>
+    <div class="ac-tab-content active" id="actab-info"></div>
+    <div class="ac-tab-content" id="actab-history"></div>
+    <div class="ac-tab-content" id="actab-requests"></div>
+    <div class="ac-tab-content" id="actab-services"></div>
+    <div class="ac-tab-content" id="actab-cabin"></div>
+    <div class="ac-tab-content" id="actab-edit"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-pax">
+  <div class="pax-modal">
+    <div class="pax-header"><div class="name" id="pax-name">—</div><button onclick="closePaxModal()" style="background:none;border:1px solid #f87171;color:#f87171;width:24px;height:24px;cursor:pointer;font-family:inherit;">×</button></div>
+    <div class="pax-body" id="pax-body"></div>
+  </div>
+</div>
+
+<script>
+const state = {
+  paused: false,
+  simTime: new Date('2026-12-02T08:00:00Z').getTime(),
+  simRate: 60,
+  activeController: 'TWR',
+  activeView: null,
+  selectedAC: null,
+  acModalCallsign: null,
+  aircraft: [],
+  flights: [],
+  routes: [],
+  maintenance: [],
+  nextFlightNum: 100,
+  nextACReg: 1,
+  activeRunway: '10L',
+  modules: { gnd:true, twr:true, app:true, ctr:true, checkin:true, baggage:true, fuel:true, cleaning:true, catering:true, water:true, tech:true, deice:true },
+  draggingDB: null, dragStartX:0, dragStartY:0, dragOffsetStartX:0, dragOffsetStartY:0,
+  cmdPanelSignature: '',
+  cmdPanelInteracting: false,
+  requestCounter: 0,
+};
+
+const controllers = [
+  { id:'GND', name:'ULLI GND · РУЛЕНИЕ', freq:'121.70', color:'#4ade80', module:'gnd' },
+  { id:'TWR', name:'ULLI TWR · БАШНЯ', freq:'124.50', color:'#fbbf24', module:'twr' },
+  { id:'APP', name:'ULLI APP · ПОДХОД', freq:'119.70', color:'#60a5fa', module:'app' },
+  { id:'CTR', name:'ULLI CTR · РАЙОН', freq:'136.40', color:'#f472b6', module:'ctr' },
+];
+const views = {
+  GND: ['GND_SMR','GND_APRON','GND_STANDS'],
+  TWR: ['TWR_TMA','TWR_RUNWAY'],
+  APP: ['APP_STAR','APP_SID','APP_HOLD'],
+  CTR: ['CTR_ENR','CTR_LOW'],
+};
+const viewLabels = {
+  GND_SMR:'SMR РУЛЁЖ', GND_APRON:'ПЕРРОН', GND_STANDS:'СТОЯНКИ',
+  TWR_TMA:'АЭРОДРОМ', TWR_RUNWAY:'ВПП',
+  APP_STAR:'STAR', APP_SID:'SID', APP_HOLD:'ЗОНЫ ОЖИДАНИЯ',
+  CTR_ENR:'МАРШРУТНЫЙ', CTR_LOW:'НИЖНИЙ',
+};
+
+const airport = {
+  icao: 'ULLI', name: 'Пулково',
+  rwys: [
+    { id:'10L', fullId:'10L/28R', x1:0.22, y1:0.52, x2:0.78, y2:0.52, hdg:100 },
+    { id:'10R', fullId:'10R/28L', x1:0.28, y1:0.64, x2:0.82, y2:0.64, hdg:100 },
+  ],
+  stands: [],
+  taxiNodes: {
+    'A1': {x:0.42, y:0.38}, 'A2': {x:0.45, y:0.38}, 'A3': {x:0.48, y:0.38}, 'A4': {x:0.51, y:0.38}, 'A5': {x:0.54, y:0.38}, 'A6': {x:0.57, y:0.38},
+    'B1': {x:0.42, y:0.42}, 'B2': {x:0.45, y:0.42}, 'B3': {x:0.48, y:0.42}, 'B4': {x:0.51, y:0.42}, 'B5': {x:0.54, y:0.42}, 'B6': {x:0.57, y:0.42},
+    'T1': {x:0.40, y:0.46}, 'T2': {x:0.50, y:0.46}, 'T3': {x:0.60, y:0.46},
+    'E1': {x:0.40, y:0.50}, 'E2': {x:0.50, y:0.50}, 'E3': {x:0.60, y:0.50},
+    'E4': {x:0.40, y:0.62}, 'E5': {x:0.50, y:0.62}, 'E6': {x:0.60, y:0.62},
+    'HS10L_W': {x:0.40, y:0.515}, 'HS10L_E': {x:0.60, y:0.515},
+    'HS10R_W': {x:0.40, y:0.635}, 'HS10R_E': {x:0.60, y:0.635},
+    'RWY10L_THR': {x:0.25, y:0.52}, 'RWY10R_THR': {x:0.31, y:0.64},
+  },
+  taxiEdges: [
+    ['A1','B1'],['A2','B2'],['A3','B3'],['A4','B4'],['A5','B5'],['A6','B6'],
+    ['B1','T1'],['B2','T1'],['B3','T2'],['B4','T2'],['B5','T3'],['B6','T3'],
+    ['T1','E1'],['T2','E2'],['T3','E3'],
+    ['T1','E4'],['T2','E5'],['T3','E6'],
+    ['E1','HS10L_W'],['E2','HS10L_W'],['E2','HS10L_E'],['E3','HS10L_E'],
+    ['E4','HS10R_W'],['E5','HS10R_W'],['E5','HS10R_E'],['E6','HS10R_E'],
+    ['HS10L_W','RWY10L_THR'],['HS10L_E','RWY10L_THR'],
+    ['HS10R_W','RWY10R_THR'],['HS10R_E','RWY10R_THR'],
+  ],
+};
+
+for (let i=0;i<12;i++) {
+  const row = i<6 ? 'A' : 'B';
+  const col = (i%6)+1;
+  const node = airport.taxiNodes[row+col];
+  airport.stands.push({ id: row+col, x: node.x, y: node.y, node: row+col });
+}
+
+function findTaxiPath(fromNode, toNode) {
+  const nodes = airport.taxiNodes;
+  const adj = {};
+  Object.keys(nodes).forEach(n => adj[n] = []);
+  airport.taxiEdges.forEach(([a,b]) => { adj[a].push(b); adj[b].push(a); });
+  const dist = {}, prev = {};
+  Object.keys(nodes).forEach(n => { dist[n] = Infinity; prev[n] = null; });
+  dist[fromNode] = 0;
+  const unvisited = new Set(Object.keys(nodes));
+  while (unvisited.size > 0) {
+    let u = null;
+    for (const n of unvisited) { if (u === null || dist[n] < dist[u]) u = n; }
+    if (dist[u] === Infinity) break;
+    if (u === toNode) break;
+    unvisited.delete(u);
+    for (const v of adj[u]) {
+      if (!unvisited.has(v)) continue;
+      const d = Math.hypot(nodes[u].x-nodes[v].x, nodes[u].y-nodes[v].y) + dist[u];
+      if (d < dist[v]) { dist[v] = d; prev[v] = u; }
+    }
+  }
+  const path = [];
+  let cur = toNode;
+  while (cur) { path.unshift(cur); cur = prev[cur]; }
+  if (path[0] !== fromNode) return null;
+  return path.map(n => ({ name: n, x: nodes[n].x, y: nodes[n].y }));
+}
+
+function buildTaxiRouteFromStand(standId, rwyId) {
+  const hsNode = (rwyId === '10L') ? 'HS10L_W' : 'HS10R_W';
+  return findTaxiPath(standId, hsNode) || [];
+}
+
+function buildTaxiRouteToStand(rwyId, standId) {
+  const exitNode = (rwyId === '10L') ? 'E2' : 'E5';
+  return findTaxiPath(exitNode, standId) || [];
+}
+
+const defaultRoutes = [
+  { from_city:'Москва', from_ctry:'RU', from_icao:'UUEE', to_city:'СПб', to_ctry:'RU', to_icao:'ULLI', count:6, airline:'SU' },
+  { from_city:'Стамбул', from_ctry:'TR', from_icao:'LTFM', to_city:'СПб', to_ctry:'RU', to_icao:'ULLI', count:2, airline:'TK' },
+  { from_city:'СПб', from_ctry:'RU', from_icao:'ULLI', to_city:'Сочи', to_ctry:'RU', to_icao:'URSS', count:3, airline:'SU' },
+  { from_city:'СПб', from_ctry:'RU', from_icao:'ULLI', to_city:'Москва', to_ctry:'RU', to_icao:'UUEE', count:6, airline:'SU' },
+  { from_city:'СПб', from_ctry:'RU', from_icao:'ULLI', to_city:'Екатеринбург', to_ctry:'RU', to_icao:'USSS', count:2, airline:'U6' },
+  { from_city:'Минск', from_ctry:'BY', from_icao:'UMMS', to_city:'СПб', to_ctry:'RU', to_icao:'ULLI', count:2, airline:'B2' },
+];
+state.routes = JSON.parse(JSON.stringify(defaultRoutes));
+
+const cabinLayouts = {
+  A320: { rows: 30, config: ['A','B','C','aisle','D','E','F'], total: 180 },
+  B738: { rows: 30, config: ['A','B','C','aisle','D','E','F'], total: 180 },
+  E190: { rows: 25, config: ['A','C','aisle','D','F'], total: 100 },
+  A321: { rows: 35, config: ['A','B','C','aisle','D','E','F'], total: 210 },
+  B763: { rows: 28, config: ['A','B','C','aisle','D','E','F','G'], total: 210 },
+};
+
+const maleNames = ['Иванов','Петров','Сидоров','Кузнецов','Попов','Соколов','Лебедев','Козлов'];
+const maleFirst = ['Александр','Дмитрий','Максим','Сергей','Андрей','Алексей','Артём','Илья'];
+const femaleNames = ['Иванова','Петрова','Сидорова','Кузнецова','Попова','Соколова','Лебедева','Козлова'];
+const femaleFirst = ['Анастасия','Мария','Анна','Виктория','Екатерина','Дарья','Софья','Полина'];
+
+function rand(a,b){return a+Math.random()*(b-a);}
+function randInt(a,b){return Math.floor(rand(a,b+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function generatePassenger(id, seatNo) {
+  const isFemale = Math.random() > 0.5;
+  const firstName = isFemale ? pick(femaleFirst) : pick(maleFirst);
+  const lastName = isFemale ? pick(femaleNames) : pick(maleNames);
+  const middleName = isFemale ? pick(['Ивановна','Петровна','Сергеевна']) : pick(['Иванович','Петрович','Сергеевич']);
+  const yob = randInt(1955, 2010);
+  const mob = randInt(1,12);
+  const dob = randInt(1,28);
+  const passportSer = String(randInt(10,99)) + ' ' + String(randInt(10,99));
+  const passportNum = String(randInt(100000,999999));
+  return {
+    id, seatNo,
+    fullName: `${lastName} ${firstName} ${middleName}`,
+    gender: isFemale ? 'Ж' : 'М',
+    dob: `${String(dob).padStart(2,'0')}.${String(mob).padStart(2,'0')}.${yob}`,
+    passport: `${passportSer} ${passportNum}`,
+    ticketNo: '749' + String(randInt(1000000000,9999999999)),
+    bpNo: 'BP' + String(randInt(100000,999999)),
+    checkedIn: Math.random() > 0.1,
+    baggage: Math.random() > 0.3 ? `${randInt(5,23)}.${randInt(1,9)} кг` : 'нет',
+  };
+}
+
+function generatePassengersForFlight(flight) {
+  const layout = cabinLayouts[flight.acType] || cabinLayouts.A320;
+  const paxCount = Math.floor(layout.total * rand(0.7, 0.98));
+  const passengers = [];
+  const seats = [];
+  for (let r=1; r<=layout.rows; r++) {
+    for (const s of layout.config) {
+      if (s === 'aisle') continue;
+      seats.push(`${r}${s}`);
+    }
+  }
+  for (let i=seats.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [seats[i],seats[j]]=[seats[j],seats[i]]; }
+  for (let i=0;i<paxCount && i<seats.length;i++) passengers.push(generatePassenger(i+1, seats[i]));
+  return passengers;
+}
+
+const serviceTypes = [
+  { id:'checkin', name:'Регистрация', icon:'🎫', duration: 3600000, module:'checkin', mandatory: true },
+  { id:'baggage_load', name:'Загрузка багажа', icon:'🧳↓', duration: 1500000, module:'baggage', mandatory: true },
+  { id:'baggage_unload', name:'Выгрузка багажа', icon:'🧳↑', duration: 1200000, module:'baggage', mandatory: true },
+  { id:'cleaning', name:'Клининг салона', icon:'🧹', duration: 1500000, module:'cleaning', mandatory: true },
+  { id:'catering', name:'Кейтеринг', icon:'🍽', duration: 1800000, module:'catering', mandatory: true },
+  { id:'fuel', name:'Топливозаправщик', icon:'⛽', duration: 1800000, module:'fuel', mandatory: false },
+  { id:'water', name:'Заправка водой', icon:'💧', duration: 900000, module:'water', mandatory: false },
+  { id:'tech', name:'Тех. осмотр', icon:'🔧', duration: 2700000, module:'tech', mandatory: false },
+  { id:'deice', name:'Антиобледенитель', icon:'❄️', duration: 1200000, module:'deice', mandatory: false },
+];
+
+function generateServicesForFlight(flight) {
+  const services = [];
+  const baseTime = flight.schedDep - 3*3600000;
+  let t = baseTime;
+  serviceTypes.filter(s => s.mandatory && state.modules[s.module]).forEach((st, idx) => {
+    const start = t;
+    services.push({
+      id: st.id, name: st.name, icon: st.icon,
+      start, end: start + st.duration, duration: st.duration,
+      status: 'PENDING', priority: idx,
+      assignedTo: 'Бригада ' + randInt(1,8) + '-' + String.fromCharCode(65+randInt(0,3)),
+      mandatory: true,
+    });
+    t += st.duration * 0.5;
+  });
+  return services;
+}
+
+function fmtTime(t) {
+  const d = new Date(t);
+  return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+':'+String(d.getUTCSeconds()).padStart(2,'0')+'Z';
+}
+function fmtHM(t) {
+  const d = new Date(t);
+  return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');
+}
+function fmtHMS(t) {
+  const d = new Date(t);
+  return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+':'+String(d.getUTCSeconds()).padStart(2,'0');
+}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+
+function logEvent(ac, type, from, msg) {
+  if (!ac.history) ac.history = [];
+  ac.history.push({ time: state.simTime, type, from, msg });
+  if (ac.history.length > 200) ac.history.shift();
+}
+
+function createRequest(ac, type, pos, label) {
+  state.requestCounter++;
+  const req = {
+    id: state.requestCounter, type, pos, label,
+    callsign: ac.callsign,
+    requestedAt: state.simTime,
+    grantedAt: null,
+    status: 'PENDING',
+  };
+  if (!ac.requestQueue) ac.requestQueue = [];
+  if (ac.requestQueue.some(r => r.type === type && r.status === 'PENDING')) return null;
+  ac.requestQueue.push(req);
+  if (ac.requestQueue.length > 100) ac.requestQueue.shift();
+  logEvent(ac, 'warn', ac.callsign, `⚠ Запрос: ${label}`);
+  return req;
+}
+
+function grantRequest(ac, type) {
+  if (!ac.requestQueue) return;
+  const req = ac.requestQueue.find(r => r.type === type && r.status === 'PENDING');
+  if (req) {
+    req.status = 'GRANTED';
+    req.grantedAt = state.simTime;
+    const waitMin = ((req.grantedAt - req.requestedAt) / 60000).toFixed(1);
+    logEvent(ac, 'cmd', ac.callsign, `✓ Разрешение: ${req.label} (ожидание ${waitMin} мин)`);
+  }
+}
+
+function getPendingRequests(ac) {
+  const reqs = [];
+  const st = ac.state;
+  const isDep = ac.flight?.isDeparture;
+
+  if (isDep) {
+    if (st === 'PUSH' && !ac.releaseCleared) {
+      if (!ac.requestQueue?.some(r => r.type === 'gnd_release' && r.status === 'PENDING'))
+        createRequest(ac, 'gnd_release', 'GND', 'СОГЛАСОВАНИЕ ВЫЛЕТА');
+      reqs.push({ pos: 'GND', cmd: 'gnd_release', label: '⚠ СОГЛАСОВАНИЕ ВЫЛЕТА' });
+    }
+    if (st === 'PUSH' && ac.releaseCleared && !ac.pushbackCleared) {
+      if (!ac.requestQueue?.some(r => r.type === 'gnd_pushback' && r.status === 'PENDING'))
+        createRequest(ac, 'gnd_pushback', 'GND', 'ВЫТАЛКИВАНИЕ');
+      reqs.push({ pos: 'GND', cmd: 'gnd_pushback', label: '⚠ ВЫТАЛКИВАНИЕ' });
+    }
+    if (st === 'TAXI' && !ac.taxiCleared) {
+      if (!ac.requestQueue?.some(r => r.type === 'gnd_taxi' && r.status === 'PENDING'))
+        createRequest(ac, 'gnd_taxi', 'GND', 'РУЛЕНИЕ К ВПП');
+      reqs.push({ pos: 'GND', cmd: 'gnd_taxi', label: '⚠ РУЛЕНИЕ К ВПП' });
+    }
+  } else {
+    if (st === 'TAXI_IN' && !ac.taxiCleared) {
+      if (!ac.requestQueue?.some(r => r.type === 'gnd_taxi_in' && r.status === 'PENDING'))
+        createRequest(ac, 'gnd_taxi_in', 'GND', 'РУЛЕНИЕ НА ПЕРРОН');
+      reqs.push({ pos: 'GND', cmd: 'gnd_taxi_in', label: '⚠ РУЛЕНИЕ НА ПЕРРОН' });
+    }
+  }
+
+  if (isDep) {
+    if (st === 'WAIT' && !ac.lineupCleared) {
+      if (!ac.requestQueue?.some(r => r.type === 'twr_lineup' && r.status === 'PENDING'))
+        createRequest(ac, 'twr_lineup', 'TWR', 'ЗАНЯТИЕ ИСПОЛНИТЕЛЬНОГО');
+      reqs.push({ pos: 'TWR', cmd: 'twr_lineup', label: '⚠ ЗАНЯТИЕ ВПП' });
+    }
+    if (st === 'LINEUP' && !ac.takeoffCleared) {
+      if (!ac.requestQueue?.some(r => r.type === 'twr_cleared_takeoff' && r.status === 'PENDING'))
+        createRequest(ac, 'twr_cleared_takeoff', 'TWR', 'ВЗЛЁТ');
+      reqs.push({ pos: 'TWR', cmd: 'twr_cleared_takeoff', label: '⚠ ВЗЛЁТ' });
+    }
+  } else {
+    if (st === 'APPROACH' && !ac.landingCleared) {
+      if (!ac.requestQueue?.some(r => r.type === 'twr_cleared_land' && r.status === 'PENDING'))
+        createRequest(ac, 'twr_cleared_land', 'TWR', 'ПОСАДКА');
+      reqs.push({ pos: 'TWR', cmd: 'twr_cleared_land', label: '⚠ ПОСАДКА' });
+    }
+  }
+  return reqs;
+}
+
+function getRequestsForController(controllerId) {
+  const result = [];
+  state.aircraft.forEach(ac => {
+    if (!isRelevantToController(ac, controllerId)) return;
+    const reqs = getPendingRequests(ac).filter(r => r.pos === controllerId);
+    if (reqs.length > 0) result.push({ ac, reqs });
+  });
+  return result;
+}
+
+function processAIDispatchers(dt) {
+  controllers.forEach(ctrl => {
+    if (ctrl.id === state.activeController) return;
+    if (!state.modules[ctrl.module]) return;
+    const reqsForCtrl = getRequestsForController(ctrl.id);
+    reqsForCtrl.forEach(({ac, reqs}) => {
+      reqs.forEach(r => {
+        const req = ac.requestQueue.find(x => x.type === r.cmd && x.status === 'PENDING');
+        if (!req) return;
+        if (!req._aiScheduled) req._aiScheduled = state.simTime + randInt(3000, 8000);
+        if (state.simTime >= req._aiScheduled) {
+          execCmdInternal(ac, r.cmd);
+          logEvent(ac, 'cmd', '🤖 AI-' + ctrl.id, `Авто-разрешение: ${r.label}`);
+        }
+      });
+    });
+  });
+}
+
+function generateFlights() {
+  state.flights = [];
+  const baseTime = new Date('2026-12-02T00:00:00Z').getTime();
+  state.routes.forEach(r => {
+    for (let i=0;i<r.count;i++) {
+      const depH = randInt(4,22);
+      const depM = randInt(0,59);
+      const depT = baseTime + depH*3600000 + depM*60000;
+      const flightTime = randInt(60,300)*60000;
+      const num = state.nextFlightNum++;
+      const callsign = r.airline + num;
+      const isDep = r.from_icao === 'ULLI';
+      const acType = pick(['A320','B738','E190','A321','B763']);
+      state.flights.push({
+        callsign, airline: r.airline, number: num,
+        dep_icao: r.from_icao, dep_city: r.from_city, dep_ctry: r.from_ctry,
+        arr_icao: r.to_icao, arr_city: r.to_city, arr_ctry: r.to_ctry,
+        schedDep: depT, schedArr: depT + flightTime,
+        isDeparture: isDep,
+        acReg: 'RA-' + String(state.nextACReg++).padStart(4,'0'),
+        acType,
+        passengers: generatePassengersForFlight({acType}),
+        services: generateServicesForFlight({schedDep: depT}),
+        additionalRequests: [],
+      });
+    }
+  });
+  state.flights.sort((a,b)=>a.schedDep-b.schedDep);
+  generateMaintenance();
+}
+
+function generateMaintenance() {
+  state.maintenance = [];
+  const types = ['A-Check','B-Check','C-Check','Daily Service','Tire Replace'];
+  const baseTime = new Date('2026-12-02T00:00:00Z').getTime();
+  const regs = [...new Set(state.flights.map(f=>f.acReg))];
+  regs.forEach((reg,i) => {
+    const t = types[i % types.length];
+    const duration = t.includes('C')?14*3600000 : t.includes('B')?6*3600000 : randInt(2,8)*3600000;
+    const start = baseTime + randInt(10,20)*3600000 + i*1800000;
+    state.maintenance.push({ acReg: reg, type: t, stand: airport.stands[i%airport.stands.length].id, start, end: start+duration, duration });
+  });
+}
+
+function spawnAircraft() {
+  state.flights.forEach(f => {
+    if (f._spawned) return;
+    if (f.isDeparture && state.simTime >= f.schedDep - 25*60000 && state.simTime < f.schedDep + 30*60000) {
+      spawnDeparture(f);
+      f._spawned = true;
+    }
+    if (!f.isDeparture && state.simTime >= f.schedArr - 60*60000 && state.simTime < f.schedArr + 10*60000) {
+      spawnArrival(f);
+      f._spawned = true;
+    }
+  });
+}
+
+function spawnDeparture(f) {
+  const standIdx = randInt(0, airport.stands.length-1);
+  const stand = airport.stands[standIdx];
+  const rwyId = state.activeRunway;
+  const taxiPath = buildTaxiRouteFromStand(stand.node, rwyId);
+  const ac = {
+    callsign: f.callsign, flight: f,
+    x: stand.x, y: stand.y,
+    alt: 0, gs: 0, hdg: 100,
+    sq: randInt(1000,7777),
+    state: 'PUSH', stateTime: state.simTime,
+    stand: stand.id, standNode: stand.node,
+    assignedRunway: rwyId,
+    taxiPath: taxiPath, taxiPathIdx: 0,
+    route: buildDepartureRoute(f),
+    releaseCleared: false, pushbackCleared: false, taxiCleared: false,
+    lineupCleared: false, takeoffCleared: false,
+    approachCleared: false, landingCleared: false,
+    assignedFL: null, assignedHdg: null, assignedSpd: null,
+    directTo: null, handedOff: null,
+    currentPos: 'GND',
+    history: [], requestQueue: [],
+    dbOffsetX: 14, dbOffsetY: -6,
+  };
+  logEvent(ac, 'info', 'SYSTEM', `Создан ${f.acType} ${f.acReg} на ${stand.id}`);
+  logEvent(ac, 'info', 'SYSTEM', `${f.dep_icao} → ${f.arr_icao}, план. ${fmtHM(f.schedDep)}`);
+  logEvent(ac, 'info', 'SYSTEM', `Пассажиров: ${f.passengers.length}`);
+  logEvent(ac, 'info', 'SYSTEM', `ВПП: ${rwyId}, маршрут руления: ${taxiPath.length} точек`);
+  state.aircraft.push(ac);
+}
+
+function spawnArrival(f) {
+  const angle = rand(0, Math.PI*2);
+  const r = 0.45;
+  const ac = {
+    callsign: f.callsign, flight: f,
+    x: 0.5 + Math.cos(angle)*r, y: 0.5 + Math.sin(angle)*r,
+    alt: 32000, gs: 450, hdg: ((angle*180/Math.PI) + 180) % 360,
+    sq: randInt(1000,7777),
+    state: 'CRUISE', stateTime: state.simTime,
+    route: buildArrivalRoute(f),
+    stand: null, standNode: null,
+    assignedRunway: state.activeRunway,
+    taxiPath: null, taxiPathIdx: 0,
+    releaseCleared:false, pushbackCleared:false, taxiCleared:false,
+    lineupCleared:false, takeoffCleared:false,
+    approachCleared:false, landingCleared:false,
+    assignedFL:null, assignedHdg:null, assignedSpd:null, directTo:null, handedOff:null,
+    currentPos: 'CTR',
+    history: [], requestQueue: [],
+    dbOffsetX: 14, dbOffsetY: -6,
+  };
+  logEvent(ac, 'info', 'SYSTEM', `Прилёт ${f.acType} из ${f.dep_icao}`);
+  state.aircraft.push(ac);
+}
+
+function buildDepartureRoute() {
+  return [
+    {x:0.6, y:0.5, name:'CLIMB', alt:5000, spd:250},
+    {x:0.75, y:0.4, name:'ULLI2', alt:15000, spd:320},
+    {x:0.95, y:0.25, name:'EXIT', alt:34000, spd:450},
+  ];
+}
+function buildArrivalRoute() {
+  return [
+    {x:0.2, y:0.6, name:'ULLI1', alt:15000, spd:320},
+    {x:0.35, y:0.55, name:'STAR1', alt:8000, spd:250},
+    {x:0.5, y:0.5, name:'IF', alt:3000, spd:200},
+    {x:0.5, y:0.52, name:'RWY', alt:0, spd:150},
+  ];
+}
+
+function updateServices() {
+  state.flights.forEach(f => {
+    if (!f.services) return;
+    f.services.forEach(s => {
+      if (s.status === 'PENDING' && state.simTime >= s.start) s.status = 'IN_PROGRESS';
+      else if (s.status === 'IN_PROGRESS' && state.simTime >= s.end) s.status = 'DONE';
+    });
+    if (f.additionalRequests) {
+      f.additionalRequests.forEach(r => {
+        if (r.status === 'REQUESTED' && state.simTime >= r.start) r.status = 'IN_PROGRESS';
+        else if (r.status === 'IN_PROGRESS' && state.simTime >= r.end) r.status = 'DONE';
+      });
+    }
+  });
+}
+
+const METERS_PER_UNIT = 40000;
+
+function hdgToVector(hdg) {
+  return {
+    dx: Math.sin(hdg * Math.PI / 180),
+    dy: -Math.cos(hdg * Math.PI / 180),
+  };
+}
+
+function vectorToHdg(dx, dy) {
+  const hdg = Math.atan2(dx, -dy) * 180 / Math.PI;
+  return (hdg + 360) % 360;
+}
+
+function moveToward(ac, target, gsKt, dtSimSec) {
+  const dx = target.x - ac.x, dy = target.y - ac.y;
+  const d = Math.hypot(dx,dy);
+  if (d < 0.00001) return true;
+  const targetHdg = vectorToHdg(dx, dy);
+  turnToward(ac, targetHdg, dtSimSec);
+  const distMeters = gsKt * 0.5144 * dtSimSec;
+  const distUnits = distMeters / METERS_PER_UNIT;
+  const step = Math.min(distUnits, d);
+  ac.x += (dx/d) * step;
+  ac.y += (dy/d) * step;
+  return d < 0.003;
+}
+
+function turnToward(ac, targetHdg, dtSimSec) {
+  let diff = targetHdg - ac.hdg;
+  while (diff > 180) diff -= 360;
+  while (diff < -180) diff += 360;
+  const turnRate = ac.alt < 100 ? 1.5 : 3;
+  ac.hdg = (ac.hdg + Math.max(-turnRate, Math.min(turnRate, diff)) + 360) % 360;
+}
+
+function moveAlongHdg(ac, hdg, gsKt, dtSimSec) {
+  const v = hdgToVector(hdg);
+  const distMeters = gsKt * 0.5144 * dtSimSec;
+  const distUnits = distMeters / METERS_PER_UNIT;
+  ac.x += v.dx * distUnits;
+  ac.y += v.dy * distUnits;
+  ac.hdg = hdg;
+}
+
+function updateAircraft(dt) {
+  state.aircraft.forEach(ac => {
+    const dtSim = dt * state.simRate;
+    const prevState = ac.state;
+    const newPos = computeCurrentPosition(ac);
+    if (newPos !== ac.currentPos) {
+      if (ac.handedOff && ac.handedOff !== newPos) {
+        logEvent(ac, 'handoff', ac.currentPos + '→' + newPos, `Передача: ${ac.currentPos} → ${newPos}`);
+      }
+      ac.currentPos = newPos;
+    }
+
+    switch(ac.state) {
+      case 'PUSH':
+        if (ac.pushbackCleared && state.simTime - ac.stateTime > 2000) {
+          ac.state='TAXI'; ac.stateTime=state.simTime; ac.gs=0;
+          ac.taxiPathIdx = 0;
+          logEvent(ac, 'info', ac.callsign, 'Начало руления');
+        }
+        break;
+      case 'TAXI':
+        if (ac.taxiCleared && ac.taxiPath && ac.taxiPathIdx < ac.taxiPath.length) {
+          const target = ac.taxiPath[ac.taxiPathIdx];
+          const reached = moveToward(ac, target, 20, dtSim);
+          if (reached) {
+            ac.taxiPathIdx++;
+            if (ac.taxiPathIdx >= ac.taxiPath.length) {
+              ac.state='WAIT'; ac.stateTime=state.simTime; ac.gs=0;
+              logEvent(ac, 'info', ac.callsign, 'Прибыл к точке ожидания ВПП');
+            }
+          }
+        } else { ac.gs = 0; }
+        break;
+      case 'WAIT':
+        if (ac.lineupCleared) { ac.state='LINEUP'; ac.stateTime=state.simTime; logEvent(ac, 'info', ac.callsign, 'Занятие исполнительного'); }
+        break;
+      case 'LINEUP':
+        if (ac.takeoffCleared) { ac.state='TAKEOFF'; ac.stateTime=state.simTime; ac.gs=10; logEvent(ac, 'info', ac.callsign, 'Начало разбега'); }
+        else {
+          const rwy = airport.rwys.find(r => r.id === ac.assignedRunway);
+          const thr = { x: rwy.x1, y: rwy.y1 };
+          if (dist(ac, thr) > 0.003) moveToward(ac, thr, 15, dtSim);
+        }
+        break;
+      case 'TAKEOFF':
+        ac.gs = Math.min(180, ac.gs + dtSim*0.08);
+        const rwyHdg = airport.rwys.find(r => r.id === ac.assignedRunway)?.hdg || 100;
+        moveAlongHdg(ac, rwyHdg, ac.gs, dtSim);
+        if (ac.gs > 140) { ac.alt += dtSim*5; ac.state='CLIMB'; ac.stateTime=state.simTime; logEvent(ac, 'info', ac.callsign, 'Отрыв, набор'); }
+        break;
+      case 'CLIMB':
+        ac.gs = Math.min(320, ac.gs + dtSim*0.05);
+        const tgtAlt = ac.assignedFL || ac.route[1]?.alt || 15000;
+        ac.alt = Math.min(tgtAlt, ac.alt + dtSim*8);
+        if (ac.assignedHdg !== null) turnToward(ac, ac.assignedHdg, dtSim);
+        else if (ac.route[1]) moveToward(ac, ac.route[1], ac.gs, dtSim);
+        if (ac.alt >= tgtAlt-100) { ac.state='CRUISE'; ac.stateTime=state.simTime; }
+        break;
+      case 'CRUISE':
+        ac.gs = ac.assignedSpd || 440;
+        if (ac.assignedHdg !== null) turnToward(ac, ac.assignedHdg, dtSim);
+        if (ac.flight?.isDeparture) {
+          if (ac.directTo) moveToward(ac, ac.directTo, ac.gs, dtSim);
+          else { const exitP = ac.route[ac.route.length-1]; if (exitP) moveToward(ac, exitP, ac.gs, dtSim); }
+          if (ac.x < -0.15 || ac.x > 1.15 || ac.y < -0.15 || ac.y > 1.15) ac.state='DONE';
+        } else {
+          const nextWp = ac.directTo || ac.route.find(w => dist(ac,w) > 0.02);
+          if (nextWp) {
+            moveToward(ac, nextWp, ac.gs, dtSim);
+            const tgt = ac.assignedFL || 3000;
+            ac.alt = Math.max(tgt, ac.alt - dtSim*5);
+          } else { ac.state='APPROACH'; ac.stateTime=state.simTime; }
+        }
+        break;
+      case 'APPROACH':
+        ac.gs = Math.max(140, (ac.assignedSpd || ac.gs) - dtSim*0.05);
+        ac.alt = Math.max(0, ac.alt - dtSim*6);
+        if (ac.assignedHdg !== null) turnToward(ac, ac.assignedHdg, dtSim);
+        const rwy = {x:0.5, y:0.52};
+        moveToward(ac, rwy, ac.gs, dtSim);
+        if (ac.alt < 50 && ac.landingCleared) { ac.state='LANDING'; ac.stateTime=state.simTime; logEvent(ac, 'info', ac.callsign, 'Касание ВПП'); }
+        else if (ac.alt < 50) { ac.alt = 3000; ac.gs = 250; ac.state='CRUISE'; ac.stateTime=state.simTime; logEvent(ac, 'warn', ac.callsign, 'Уход на 2-й круг'); }
+        break;
+      case 'LANDING':
+        ac.gs = Math.max(0, ac.gs - dtSim*0.1);
+        const rwyHdgL = airport.rwys.find(r => r.id === ac.assignedRunway)?.hdg || 100;
+        moveAlongHdg(ac, rwyHdgL, ac.gs, dtSim);
+        if (ac.gs < 40) {
+          ac.state='TAXI_IN'; ac.stateTime=state.simTime;
+          const standIdx = Math.abs(ac.callsign.charCodeAt(2)) % airport.stands.length;
+          const stand = airport.stands[standIdx];
+          ac.stand = stand.id;
+          ac.standNode = stand.node;
+          ac.taxiPath = buildTaxiRouteToStand(ac.assignedRunway, stand.node);
+          ac.taxiPathIdx = 0;
+          logEvent(ac, 'info', ac.callsign, `Освобождение ВПП, руление на ${stand.id}`);
+        }
+        break;
+      case 'TAXI_IN':
+        if (ac.taxiCleared && ac.taxiPath && ac.taxiPathIdx < ac.taxiPath.length) {
+          const target = ac.taxiPath[ac.taxiPathIdx];
+          const reached = moveToward(ac, target, 20, dtSim);
+          if (reached) {
+            ac.taxiPathIdx++;
+            if (ac.taxiPathIdx >= ac.taxiPath.length) {
+              ac.state='PARKED'; ac.stateTime=state.simTime; ac.gs=0;
+              const stand = airport.stands.find(s => s.id === ac.stand);
+              if (stand) { ac.x = stand.x; ac.y = stand.y; }
+              logEvent(ac, 'info', ac.callsign, `Прибыл на стоянку ${ac.stand}`);
+            }
+          }
+        } else { ac.gs = 0; }
+        break;
+      case 'PARKED':
+        if (state.simTime - ac.stateTime > 30000) ac.state='DONE';
+        break;
+    }
+    if (prevState !== ac.state) logEvent(ac, 'state', 'SYSTEM', `${prevState} → ${ac.state}`);
+  });
+  state.aircraft = state.aircraft.filter(a => a.state !== 'DONE');
+}
+
+function computeCurrentPosition(ac) {
+  const st = ac.state;
+  if (['PUSH','TAXI','TAXI_IN','PARKED'].includes(st)) return 'GND';
+  if (['WAIT','LINEUP','TAKEOFF','LANDING'].includes(st)) return 'TWR';
+  if (st === 'CLIMB' && ac.alt < 5000) return 'TWR';
+  if (['CLIMB','APPROACH'].includes(st) && ac.alt < 20000) return 'APP';
+  if (['CRUISE','CLIMB'].includes(st)) return 'CTR';
+  return ac.currentPos || 'GND';
+}
+
+function isRelevantToController(ac, ctrl) {
+  if (ac.handedOff && ac.handedOff !== ctrl && ac.handedOff !== ac.currentPos) return false;
+  if (ctrl === 'GND') return ['PUSH','TAXI','WAIT','LINEUP','TAXI_IN','PARKED'].includes(ac.state);
+  if (ctrl === 'TWR') return ['WAIT','LINEUP','TAKEOFF','LANDING'].includes(ac.state) || (ac.state==='CLIMB' && ac.alt < 5000);
+  if (ctrl === 'APP') return ['CLIMB','CRUISE','APPROACH'].includes(ac.state) && ac.alt < 20000;
+  if (ctrl === 'CTR') return ['CRUISE','CLIMB'].includes(ac.state);
+  return true;
+}
+
+// ============ RENDER ============
+const canvas = document.getElementById('radar');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight; }
+window.addEventListener('resize', resize);
+
+function render() {
+  const W = canvas.width, H = canvas.height;
+  ctx.fillStyle = '#000'; ctx.fillRect(0,0,W,H);
+  const ctrl = state.activeController;
+  const view = state.activeView || views[ctrl][0];
+  const cx = W/2, cy = H/2;
+  let rangeKm = 40;
+  if (ctrl === 'APP') rangeKm = 60;
+  if (ctrl === 'CTR') rangeKm = 200;
+  if (ctrl === 'GND') rangeKm = 3;
+  if (view.startsWith('GND_')) rangeKm = 2;
+  if (view === 'TWR_RUNWAY') rangeKm = 15;
+
+  ctx.strokeStyle = '#0f3a1f'; ctx.lineWidth = 1;
+  for (let i=1;i<=5;i++) {
+    const r = (i/5) * Math.min(W,H)/2 * 0.95;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = '#1a4a2f'; ctx.font = '10px Consolas';
+    ctx.fillText(Math.round(rangeKm*i/5)+'km', cx+r-30, cy-4);
+  }
+  ctx.strokeStyle = '#1a4a2f';
+  for (let a=0;a<360;a+=10) {
+    const r1 = Math.min(W,H)/2 * 0.95;
+    const r2 = a%30===0 ? r1-10 : r1-4;
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a*Math.PI/180- Math.PI/2)*r2, cy+Math.sin(a*Math.PI/180- Math.PI/2)*r2);
+    ctx.lineTo(cx+Math.cos(a*Math.PI/180- Math.PI/2)*r1, cy+Math.sin(a*Math.PI/180- Math.PI/2)*r1);
+    ctx.stroke();
+    if (a%30===0) {
+      ctx.fillStyle = '#4ade80'; ctx.font = '11px Consolas';
+      ctx.fillText(String(a).padStart(3,'0'), cx+Math.cos(a*Math.PI/180- Math.PI/2)*(r1+12)-10, cy+Math.sin(a*Math.PI/180- Math.PI/2)*(r1+12)+4);
+    }
+  }
+  drawAirportFeatures(view, cx, cy, W, H, rangeKm);
+  state.aircraft.forEach(ac => {
+    if (!isRelevantToController(ac, ctrl)) return;
+    const acScreen = acToScreen(ac.x, ac.y, cx, cy, W, H, rangeKm);
+    if (acScreen.x < -50 || acScreen.x > W+50 || acScreen.y < -50 || acScreen.y > H+50) return;
+    drawAircraft(ac, acScreen.x, acScreen.y, rangeKm, cx, cy, W, H);
+  });
+  const sweepAngle = (Date.now()/4000 * Math.PI*2) % (Math.PI*2);
+  const grad = ctx.createLinearGradient(cx, cy, cx+Math.cos(sweepAngle)*Math.min(W,H)/2, cy+Math.sin(sweepAngle)*Math.min(W,H)/2);
+  grad.addColorStop(0, 'rgba(74,222,128,0.3)');
+  grad.addColorStop(1, 'rgba(74,222,128,0)');
+  ctx.strokeStyle = grad; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx+Math.cos(sweepAngle)*Math.min(W,H)/2*0.95, cy+Math.sin(sweepAngle)*Math.min(W,H)/2*0.95);
+  ctx.stroke();
+  ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px Consolas';
+  ctx.fillText('ULLI / ' + ctrl + ' · ' + viewLabels[view], 14, H-14);
+}
+
+function acToScreen(x, y, cx, cy, W, H, rangeKm) {
+  const kmX = (x - 0.5) * rangeKm * 2;
+  const kmY = (y - 0.5) * rangeKm * 2;
+  const pxPerKm = Math.min(W,H) / (rangeKm*2) * 0.95;
+  return { x: cx + kmX * pxPerKm, y: cy + kmY * pxPerKm };
+}
+
+function drawAirportFeatures(view, cx, cy, W, H, rangeKm) {
+  if (view.startsWith('GND_') || view.startsWith('TWR_')) {
+    airport.rwys.forEach(rwy => {
+      const p1 = acToScreen(rwy.x1, rwy.y1, cx, cy, W, H, rangeKm);
+      const p2 = acToScreen(rwy.x2, rwy.y2, cx, cy, W, H, rangeKm);
+      const isActive = rwy.id === state.activeRunway;
+      ctx.strokeStyle = isActive ? '#fbbf24' : '#4ade80';
+      ctx.lineWidth = view.startsWith('GND_') ? 6 : 4;
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      ctx.fillStyle = isActive ? '#fbbf24' : '#4ade80';
+      ctx.font = '10px Consolas';
+      ctx.fillText(rwy.fullId + (isActive?' ●':''), p1.x-10, p1.y-8);
+    });
+    ctx.strokeStyle = '#2a5a3f'; ctx.lineWidth = 1.5;
+    airport.taxiEdges.forEach(([a,b]) => {
+      const na = airport.taxiNodes[a], nb = airport.taxiNodes[b];
+      const pa = acToScreen(na.x, na.y, cx, cy, W, H, rangeKm);
+      const pb = acToScreen(nb.x, nb.y, cx, cy, W, H, rangeKm);
+      ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+    });
+  }
+  if (view === 'GND_STANDS' || view === 'GND_APRON' || view.startsWith('GND_')) {
+    airport.stands.forEach(s => {
+      const p = acToScreen(s.x, s.y, cx, cy, W, H, rangeKm);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1;
+      ctx.strokeRect(p.x-6, p.y-4, 12, 8);
+      ctx.fillStyle = '#fbbf24'; ctx.font = '8px Consolas';
+      ctx.fillText(s.id, p.x-6, p.y-6);
+    });
+    ['HS10L_W','HS10L_E','HS10R_W','HS10R_E'].forEach(n => {
+      const node = airport.taxiNodes[n];
+      const p = acToScreen(node.x, node.y, cx, cy, W, H, rangeKm);
+      ctx.fillStyle = '#f87171';
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI*2); ctx.fill();
+    });
+  }
+  if (view === 'APP_STAR' || view === 'APP_SID' || view === 'APP_HOLD') {
+    const fixes = [{n:'ULLI1', x:0.2, y:0.6}, {n:'ULLI2', x:0.75, y:0.4}, {n:'STAR1', x:0.35, y:0.55}, {n:'HLD', x:0.45, y:0.5}, {n:'IF', x:0.55, y:0.5}];
+    fixes.forEach(f => {
+      const p = acToScreen(f.x, f.y, cx, cy, W, H, rangeKm);
+      ctx.strokeStyle = '#60a5fa';
+      ctx.beginPath();
+      ctx.moveTo(p.x-4, p.y-4); ctx.lineTo(p.x+4, p.y+4);
+      ctx.moveTo(p.x+4, p.y-4); ctx.lineTo(p.x-4, p.y+4);
+      ctx.stroke();
+      ctx.fillStyle = '#60a5fa'; ctx.font = '10px Consolas';
+      ctx.fillText(f.n, p.x+6, p.y+3);
+    });
+  }
+  if (view === 'CTR_ENR' || view === 'CTR_LOW') {
+    ctx.strokeStyle = '#2a5a3f'; ctx.setLineDash([6,4]);
+    const airways = [[[0.1,0.3],[0.5,0.5],[0.9,0.7]], [[0.2,0.8],[0.5,0.5],[0.8,0.2]], [[0.1,0.5],[0.5,0.5],[0.9,0.5]]];
+    airways.forEach(aw => {
+      ctx.beginPath();
+      aw.forEach((p,i) => {
+        const sp = acToScreen(p[0], p[1], cx, cy, W, H, rangeKm);
+        if (i===0) ctx.moveTo(sp.x, sp.y); else ctx.lineTo(sp.x, sp.y);
+      });
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    const others = [{n:'UUEE', x:0.1, y:0.3}, {n:'UNNT', x:0.85, y:0.7}, {n:'USSS', x:0.8, y:0.25}, {n:'URSS', x:0.15, y:0.75}];
+    others.forEach(a => {
+      const p = acToScreen(a.x, a.y, cx, cy, W, H, rangeKm);
+      ctx.fillStyle = '#f472b6';
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI*2); ctx.fill();
+      ctx.font = '10px Consolas';
+      ctx.fillText(a.n, p.x+5, p.y+3);
+    });
+  }
+}
+
+function drawAircraft(ac, sx, sy, rangeKm, cx, cy, W, H) {
+  const selected = state.selectedAC === ac.callsign;
+  const pendingReqs = getPendingRequests(ac).filter(r => r.pos === state.activeController);
+  const hasReq = pendingReqs.length > 0;
+  const blinkPhase = hasReq ? (Math.sin(Date.now()/200) + 1) / 2 : 0;
+  const color = selected ? '#fbbf24' : hasReq ? `rgb(${Math.round(251*blinkPhase + 96*(1-blinkPhase))},${Math.round(191*blinkPhase + 165*(1-blinkPhase))},${Math.round(36*blinkPhase + 250*(1-blinkPhase))})` : '#4ade80';
+
+  const noseLen = 12;
+  const nv = hdgToVector(ac.hdg);
+  const nx = sx + nv.dx * noseLen;
+  const ny = sy + nv.dy * noseLen;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = selected ? 2.5 : 2;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(nx, ny); ctx.stroke();
+
+  ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI*2);
+  ctx.fillStyle = color; ctx.fill();
+  if (selected) { ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI*2); ctx.stroke(); }
+  if (hasReq) {
+    ctx.strokeStyle = color; ctx.lineWidth = 1;
+    ctx.globalAlpha = blinkPhase * 0.8;
+    ctx.beginPath(); ctx.arc(sx, sy, 10 + blinkPhase*3, 0, Math.PI*2); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  if (ac.flight?.isDeparture && (ac.state === 'CRUISE' || ac.state === 'CLIMB')) {
+    const exitP = ac.route[ac.route.length-1];
+    if (exitP) {
+      const ep = acToScreen(exitP.x, exitP.y, cx, cy, W, H, rangeKm);
+      ctx.strokeStyle = color; ctx.lineWidth = 1;
+      ctx.setLineDash([4,4]); ctx.globalAlpha = 0.6;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ep.x, ep.y); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.fillStyle = color; ctx.font = '9px Consolas';
+      ctx.fillText('→' + ac.flight.arr_icao, ep.x+4, ep.y);
+    }
+  }
+
+  const dbx = sx + ac.dbOffsetX;
+  const dby = sy + ac.dbOffsetY;
+  ctx.strokeStyle = color; ctx.lineWidth = 0.8;
+  ctx.setLineDash([2,2]);
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(dbx, dby); ctx.stroke();
+  ctx.setLineDash([]);
+
+  const dbW = 115, dbH = 38;
+  ctx.fillStyle = hasReq ? `rgba(60,40,0,${0.7 + blinkPhase*0.2})` : 'rgba(0,0,0,0.75)';
+  ctx.fillRect(dbx, dby, dbW, dbH);
+  ctx.strokeStyle = color; ctx.lineWidth = selected ? 1.5 : 1;
+  ctx.strokeRect(dbx, dby, dbW, dbH);
+
+  ctx.fillStyle = color; ctx.font = 'bold 10px Consolas';
+  let csText = ac.callsign;
+  if (hasReq) csText = '⚠ ' + csText;
+  ctx.fillText(csText, dbx+4, dby+10);
+  ctx.font = '9px Consolas'; ctx.fillStyle = '#9fb8c9';
+  const altStr = ac.alt < 100 ? 'GND' : 'A'+Math.floor(ac.alt/100).toString().padStart(3,'0');
+  const spdStr = Math.floor(ac.gs).toString().padStart(3,' ');
+  ctx.fillText(altStr + ' ' + spdStr + 'kt ' + Math.floor(ac.hdg).toString().padStart(3,'0') + '°', dbx+4, dby+22);
+  ctx.fillStyle = '#6b7a8f';
+  let statusLine = ac.state;
+  if (ac.assignedRunway) statusLine += ' · ' + ac.assignedRunway;
+  ctx.fillText(statusLine, dbx+4, dby+32);
+
+  if (!ac._hist) ac._hist = [];
+  ac._hist.push({x:sx, y:sy, t: Date.now()});
+  const maxHist = (ac.alt < 100) ? 40 : 8;
+  while (ac._hist.length > maxHist) ac._hist.shift();
+  ac._hist.forEach((h,i) => {
+    const age = (Date.now() - h.t) / 1000;
+    const alpha = Math.max(0, 1 - age / 12) * ((i+1)/ac._hist.length);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha * 0.7;
+    const size = (ac.alt < 100) ? 2.5 : 1.5;
+    ctx.fillRect(h.x-size/2, h.y-size/2, size, size);
+  });
+  ctx.globalAlpha = 1;
+}
+
+// ============ UI ============
+function renderControllers() {
+  const list = document.getElementById('ctrl-list');
+  list.innerHTML = '';
+  controllers.forEach(c => {
+    const enabled = state.modules[c.module];
+    const count = state.aircraft.filter(a => isRelevantToController(a, c.id)).length;
+    const reqs = getRequestsForController(c.id);
+    const hasReqs = reqs.length > 0;
+    const isAI = c.id !== state.activeController && enabled;
+    const div = document.createElement('div');
+    div.className = 'ctrl-item' + (state.activeController === c.id ? ' active' : '') + (!enabled?' disabled':'') + (hasReqs?' has-request':'') + (isAI?' ai-mode':'');
+    let reqInfo = '';
+    if (hasReqs) reqInfo = `<div style="color:#fbbf24; font-size:9px; margin-top:2px;">⚠ ${reqs.length} запрос(ов)</div>`;
+    const aiMark = isAI ? '<div style="color:#60a5fa; font-size:9px;">🤖 AI</div>' : '<div style="color:#4ade80; font-size:9px;">● ACTIVE</div>';
+    div.innerHTML = `<div class="status"></div><div class="freq">${c.freq}</div><div class="name">${c.name}</div><div class="count">ВС: ${count}</div>${aiMark}${reqInfo}`;
+    if (enabled) div.onclick = () => switchController(c.id);
+    list.appendChild(div);
+  });
+}
+
+function switchController(id) {
+  if (!state.modules[controllers.find(c=>c.id===id).module]) return;
+  state.activeController = id;
+  state.activeView = views[id][0];
+  document.getElementById('cur-pos').textContent = 'ULLI_' + id;
+  const c = controllers.find(x=>x.id===id);
+  document.getElementById('cur-freq').textContent = c.freq;
+  state.cmdPanelSignature = '';
+  renderViewSwitcher();
+  renderControllers();
+  renderCmdPanel();
+}
+
+function renderViewSwitcher() {
+  const vs = document.getElementById('view-switcher');
+  vs.innerHTML = '';
+  views[state.activeController].forEach(v => {
+    const b = document.createElement('button');
+    b.textContent = viewLabels[v];
+    b.className = state.activeView === v ? 'active' : '';
+    b.onclick = () => { state.activeView = v; renderViewSwitcher(); };
+    vs.appendChild(b);
+  });
+}
+
+// ====== ИСПРАВЛЕНИЕ: клик на рейс открывает карточку ======
+function openFlightCard(callsign) {
+  // Выделяем ВС
+  state.selectedAC = callsign;
+  renderSelected();
+  // Открываем модальную карточку с полной информацией
+  openACModal(callsign);
+}
+
+function renderFIDS() {
+  const dep = document.getElementById('fids-dep');
+  const arr = document.getElementById('fids-arr');
+  dep.innerHTML = ''; arr.innerHTML = '';
+  state.flights.forEach(f => {
+    const ac = state.aircraft.find(a => a.callsign === f.callsign);
+    let status = 'SCHED';
+    let hasReq = false;
+    if (ac) {
+      status = {PUSH:'PUSH',TAXI:'TAXI',WAIT:'HOLD SHORT',LINEUP:'LINE UP',TAKEOFF:'DEPARTED',CLIMB:'AIRBORNE',CRUISE:'ENROUTE',APPROACH:'FINAL',LANDING:'LANDING',TAXI_IN:'TAXI IN',PARKED:'ARRIVED'}[ac.state] || 'ACTIVE';
+      if (ac.state==='PUSH' && !ac.releaseCleared) status='⚠ RELEASE';
+      else if (ac.state==='PUSH' && !ac.pushbackCleared) status='⚠ PUSHBACK';
+      else if (ac.state==='TAXI' && !ac.taxiCleared) status='⚠ TAXI';
+      else if (ac.state==='WAIT' && !ac.lineupCleared) status='⚠ LINEUP';
+      else if (ac.state==='LINEUP' && !ac.takeoffCleared) status='⚠ TAKEOFF';
+      else if (ac.state==='APPROACH' && !ac.landingCleared) status='⚠ LAND';
+      else if (ac.state==='TAXI_IN' && !ac.taxiCleared) status='⚠ TAXI-IN';
+      const reqs = getPendingRequests(ac).filter(r => r.pos === state.activeController);
+      hasReq = reqs.length > 0;
+    } else if (state.simTime > f.schedDep + 60*60000) status = 'FLOWN';
+    else if (state.simTime < f.schedDep - 30*60000) status = 'PLANNED';
+
+    const row = document.createElement('div');
+    row.className = 'flight-row' + (hasReq ? ' has-req' : '');
+    if (f.isDeparture) {
+      row.innerHTML = `<div>${f.callsign}</div><div class="dep">${f.arr_icao}</div><div>${fmtHM(f.schedDep)}</div><div class="sta">${status}</div><div>${f.acType}</div>`;
+      dep.appendChild(row);
+    } else {
+      row.innerHTML = `<div>${f.callsign}</div><div class="arr">${f.dep_icao}</div><div>${fmtHM(f.schedArr)}</div><div class="sta">${status}</div><div>${f.acType}</div>`;
+      arr.appendChild(row);
+    }
+    // ОДИНАРНЫЙ КЛИК — открывает карточку рейса с полной информацией
+    row.onclick = () => openFlightCard(f.callsign);
+    // Двойной клик — тоже открывает карточку (на всякий случай)
+    row.ondblclick = () => openFlightCard(f.callsign);
+  });
+}
+
+function renderMaint() {
+  const list = document.getElementById('maint-list');
+  list.innerHTML = '';
+  state.maintenance.forEach(m => {
+    const progress = Math.max(0, Math.min(1, (state.simTime - m.start) / m.duration));
+    const active = state.simTime >= m.start && state.simTime <= m.end;
+    const done = state.simTime > m.end;
+    list.innerHTML += `<div style="padding:8px; border-bottom:1px solid #1a2332;">
+      <div><span style="color:#4ade80; font-weight:bold;">${m.acReg}</span> · <span style="color:#fbbf24; font-size:10px;">${m.type}</span> ${active?'<span style="color:#4ade80">●</span>':done?'<span style="color:#6b7a8f">✓</span>':'<span style="color:#fbbf24">◔</span>'}</div>
+      <div style="font-size:10px; color:#6b7a8f; margin-top:3px;">STAND ${m.stand} · ${fmtHM(m.start)} → ${fmtHM(m.end)}</div>
+      <div style="height:4px; background:#1a2332; margin-top:4px;"><div style="height:100%; background:linear-gradient(90deg,#4ade80,#fbbf24,#f87171); width:${progress*100}%;"></div></div>
+    </div>`;
+  });
+}
+
+function renderSelected() {
+  const info = document.getElementById('selected-info');
+  if (!state.selectedAC) {
+    info.innerHTML = '<div style="color:#6b7a8f; text-align:center; padding:30px 0;">Выберите ВС на радаре</div>';
+    document.getElementById('cmd-panel').style.display = 'none';
+    state.cmdPanelSignature = '';
+    return;
+  }
+  const ac = state.aircraft.find(a => a.callsign === state.selectedAC);
+  if (!ac) { state.selectedAC = null; renderSelected(); return; }
+  const f = ac.flight;
+  info.innerHTML = `
+    <div class="callsign" onclick="openFlightCard('${ac.callsign}')">${ac.callsign} ↗</div>
+    <div class="row"><span>Тип ВС</span><span>${f?.acType||'-'}</span></div>
+    <div class="row"><span>Регистрация</span><span>${f?.acReg||'-'}</span></div>
+    <div class="row"><span>Маршрут</span><span>${f?.dep_icao}→${f?.arr_icao}</span></div>
+    <div class="row"><span>Пассажиров</span><span>${f?.passengers?.length||0}</span></div>
+    <div class="row"><span>Состояние</span><span>${ac.state}</span></div>
+    <div class="row"><span>Диспетчер</span><span>${ac.currentPos}</span></div>
+    <div class="row"><span>Высота</span><span>${Math.floor(ac.alt)} ft</span></div>
+    <div class="row"><span>Скорость</span><span>${Math.floor(ac.gs)} kt</span></div>
+    <div class="row"><span>Курс</span><span>${Math.floor(ac.hdg)}°</span></div>
+    <div class="row"><span>ВПП</span><span>${ac.assignedRunway||'—'}</span></div>
+  `;
+  renderCmdPanel();
+}
+
+function getCmdPanelSignature(ac) {
+  if (!ac) return '';
+  const reqs = getPendingRequests(ac).map(r => r.cmd).join(',');
+  return `${ac.callsign}|${state.activeController}|${ac.state}|${ac.releaseCleared?1:0}|${ac.pushbackCleared?1:0}|${ac.taxiCleared?1:0}|${ac.lineupCleared?1:0}|${ac.takeoffCleared?1:0}|${ac.landingCleared?1:0}|${ac.assignedRunway||''}|${ac.currentPos}|REQS:${reqs}`;
+}
+
+function renderCmdPanel(force) {
+  const panel = document.getElementById('cmd-panel');
+  if (!state.selectedAC) { panel.style.display = 'none'; state.cmdPanelSignature = ''; return; }
+  const ac = state.aircraft.find(a => a.callsign === state.selectedAC);
+  if (!ac) { panel.style.display = 'none'; state.cmdPanelSignature = ''; return; }
+  const newSig = getCmdPanelSignature(ac);
+  if (!force && state.cmdPanelInteracting) return;
+  if (!force && newSig === state.cmdPanelSignature && panel.style.display === 'block') return;
+  panel.style.display = 'block';
+  const ctrl = state.activeController;
+  if (ctrl === 'GND') panel.innerHTML = buildGNDPanel(ac);
+  else if (ctrl === 'TWR') panel.innerHTML = buildTWRPanel(ac);
+  else if (ctrl === 'APP') panel.innerHTML = buildAPPPanel(ac);
+  else if (ctrl === 'CTR') panel.innerHTML = buildCTRPanel(ac);
+  state.cmdPanelSignature = newSig;
+  panel.querySelectorAll('[data-cmd]').forEach(btn => { btn.onclick = () => execCmd(btn.dataset.cmd, btn.dataset.val); });
+  panel.querySelectorAll('[data-action]').forEach(sel => {
+    sel.onfocus = () => { state.cmdPanelInteracting = true; };
+    sel.onblur = () => { setTimeout(() => { state.cmdPanelInteracting = false; }, 200); };
+    sel.onchange = () => { execCmd(sel.dataset.action, sel.value); state.cmdPanelInteracting = false; };
+  });
+  panel.querySelectorAll('input[type=number]').forEach(inp => {
+    inp.onfocus = () => { state.cmdPanelInteracting = true; };
+    inp.onblur = () => { setTimeout(() => { state.cmdPanelInteracting = false; }, 200); };
+  });
+}
+
+function renderRequestQueue(ac, pos) {
+  if (!ac.requestQueue || ac.requestQueue.length === 0) return '';
+  const pending = ac.requestQueue.filter(r => r.pos === pos && r.status === 'PENDING');
+  const recent = ac.requestQueue.filter(r => r.pos === pos && r.status === 'GRANTED').slice(-3);
+  if (pending.length === 0 && recent.length === 0) return '';
+  let html = `<div class="req-queue"><div class="req-queue-title">▸ ОЧЕРЕДЬ · ${pos}</div>`;
+  pending.forEach(r => {
+    const waitMin = ((state.simTime - r.requestedAt) / 60000).toFixed(1);
+    html += `<div class="req-queue-item"><div class="q-num">#${r.id}</div><div class="q-info">⚠ ${r.label} · ${waitMin} мин</div><div class="q-time">${fmtHMS(r.requestedAt)}</div></div>`;
+  });
+  recent.slice().reverse().forEach(r => {
+    const waitMin = ((r.grantedAt - r.requestedAt) / 60000).toFixed(1);
+    html += `<div class="req-queue-item" style="border-left-color:#4ade80; opacity:0.7;"><div class="q-num">#${r.id}</div><div class="q-info">✓ ${r.label}</div><div class="q-time">ожид. ${waitMin} мин</div></div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function buildGNDPanel(ac) {
+  const isDep = ac.flight?.isDeparture;
+  const standOpts = airport.stands.map(s => `<option value="${s.id}">${s.id}</option>`).join('');
+  const reqs = getPendingRequests(ac);
+  const reqCmds = new Set(reqs.filter(r => r.pos === 'GND').map(r => r.cmd));
+  let html = `<div class="panel-head">▸ GND · РУЛЕНИЕ / ПЕРРОН</div>`;
+  html += renderRequestQueue(ac, 'GND');
+  if (isDep) {
+    const relCls = ac.releaseCleared ? 'granted' : (reqCmds.has('gnd_release') ? 'pending-req' : '');
+    html += `<div class="cmd-group"><div class="cmd-group-label">1. Согласование вылета</div><div class="cmd-buttons"><button data-cmd="gnd_release" class="${relCls}">${ac.releaseCleared?'✓ ВЫЛЕТ СОГЛАСОВАН':'⚠ ЗАПРОС ВЫЛЕТА'}</button></div></div>`;
+    const pushCls = ac.pushbackCleared ? 'granted' : (reqCmds.has('gnd_pushback') ? 'pending-req' : '');
+    html += `<div class="cmd-group"><div class="cmd-group-label">2. Выталкивание</div><div class="cmd-buttons"><button data-cmd="gnd_pushback" class="${pushCls}">${ac.pushbackCleared?'✓ PUSHBACK':'⚠ PUSHBACK'}</button></div></div>`;
+    html += `<div class="cmd-group"><div class="cmd-group-label">3. ВПП вылета</div><div class="inline-cmd"><label>ВПП:</label><select data-action="gnd_assign_rwy"><option value="">—</option>${airport.rwys.map(r => `<option value="${r.id}" ${ac.assignedRunway===r.id?'selected':''}>${r.fullId}</option>`).join('')}</select></div></div>`;
+    const taxiCls = ac.taxiCleared ? 'granted' : (reqCmds.has('gnd_taxi') ? 'pending-req' : '');
+    html += `<div class="cmd-group"><div class="cmd-group-label">4. Руление</div><div class="cmd-buttons"><button data-cmd="gnd_taxi" class="${taxiCls}">${ac.taxiCleared?'✓ TAXI':'⚠ TAXI TO RWY'}</button></div></div>`;
+    html += `<div class="cmd-group"><div class="cmd-group-label">5. Команды</div><div class="cmd-buttons"><button data-cmd="gnd_hold">HOLD POS</button><button data-cmd="gnd_give_way">GIVE WAY</button></div></div>`;
+    html += `<div class="cmd-group"><div class="cmd-group-label">6. Передача TWR</div><div class="cmd-buttons"><button data-cmd="gnd_contact_twr" class="warn">CONTACT TWR</button></div></div>`;
+  } else {
+    html += `<div class="cmd-group"><div class="cmd-group-label">1. Стоянка</div><div class="inline-cmd"><label>STAND:</label><select data-action="gnd_assign_stand"><option value="">—</option>${standOpts}</select></div></div>`;
+    const taxiInCls = ac.taxiCleared ? 'granted' : (reqCmds.has('gnd_taxi_in') ? 'pending-req' : '');
+    html += `<div class="cmd-group"><div class="cmd-group-label">2. Руление на перрон</div><div class="cmd-buttons"><button data-cmd="gnd_taxi_in" class="${taxiInCls}">${ac.taxiCleared?'✓ TAXI':'⚠ TAXI TO STAND'}</button></div></div>`;
+    html += `<div class="cmd-group"><div class="cmd-group-label">Команды</div><div class="cmd-buttons"><button data-cmd="gnd_hold">HOLD POS</button><button data-cmd="gnd_give_way">GIVE WAY</button></div></div>`;
+  }
+  return html;
+}
+
+function buildTWRPanel(ac) {
+  const isDep = ac.flight?.isDeparture;
+  const reqs = getPendingRequests(ac);
+  const reqCmds = new Set(reqs.filter(r => r.pos === 'TWR').map(r => r.cmd));
+  let html = `<div class="panel-head">▸ TWR · БАШНЯ / ВПП</div>`;
+  html += renderRequestQueue(ac, 'TWR');
+  html += `<div class="cmd-group"><div class="cmd-group-label">Активная ВПП</div><div class="inline-cmd"><label>ВПП:</label><select data-action="twr_set_active_rwy">${airport.rwys.map(r => `<option value="${r.id}" ${state.activeRunway===r.id?'selected':''}>${r.fullId}</option>`).join('')}</select></div></div>`;
+  if (isDep) {
+    html += `<div class="cmd-group"><div class="cmd-group-label">1. Приём от GND</div><div class="cmd-buttons"><button data-cmd="twr_release_accept" class="${ac.handedOff==='TWR'?'granted':''}">${ac.handedOff==='TWR'?'✓ ПРИНЯТ':'ПРИНЯТЬ ВЫЛЕТ'}</button></div></div>`;
+    const lineupCls = ac.lineupCleared ? 'granted' : (reqCmds.has('twr_lineup') ? 'pending-req' : '');
+    html += `<div class="cmd-group"><div class="cmd-group-label">2. Исполнительный</div><div class="cmd-buttons"><button data-cmd="twr_lineup" class="${lineupCls}">${ac.lineupCleared?'✓ LINE UP':'⚠ LINE UP RWY'}</button><button data-cmd="twr_lineup_wait">LINE UP & WAIT</button></div></div>`;
+    const tofCls = ac.takeoffCleared ? 'granted' : (reqCmds.has('twr_cleared_takeoff') ? 'pending-req' : '');
+    html += `<div class="cmd-group"><div class="cmd-group-label">3. Взлёт</div><div class="cmd-buttons"><button data-cmd="twr_cleared_takeoff" class="${tofCls}">${ac.takeoffCleared?'✓ CLEARED TOF':'⚠ CLEARED TAKEOFF'}</button><button data-cmd="twr_cancel_takeoff" class="danger">CANCEL TOF</button></div></div>`;
+    html += `<div class="cmd-group"><div class="cmd-group-label">4. Передача APP</div><div class="cmd-buttons"><button data-cmd="twr_contact_app" class="warn">CONTACT APP</button></div></div>`;
+  } else {
+    const landCls = ac.landingCleared ? 'granted' : (reqCmds.has('twr_cleared_land') ? 'pending-req' : '');
+    html += `<div class="cmd-group"><div class="cmd-group-label">1. Посадка</div><div class="cmd-buttons"><button data-cmd="twr_cleared_land" class="${landCls}">${ac.landingCleared?'✓ CLEARED LAND':'⚠ CLEARED LAND'}</button><button data-cmd="twr_go_around" class="danger">GO AROUND</button></div></div>`;
+    html += `<div class="cmd-group"><div class="cmd-group-label">2. ВПП</div><div class="cmd-buttons"><button data-cmd="twr_vacate">VACATE RWY</button></div></div>`;
+    html += `<div class="cmd-group"><div class="cmd-group-label">3. Передача GND</div><div class="cmd-buttons"><button data-cmd="twr_contact_gnd" class="warn">CONTACT GND</button></div></div>`;
+  }
+  return html;
+}
+
+function buildAPPPanel(ac) {
+  let html = `<div class="panel-head">▸ APP · ПОДХОД</div>`;
+  html += renderRequestQueue(ac, 'APP');
+  html += `<div class="cmd-group"><div class="cmd-group-label">1. ВПП</div><div class="inline-cmd"><label>ВПП:</label><select data-action="app_assign_rwy"><option value="">—</option>${airport.rwys.map(r => `<option value="${r.id}" ${ac.assignedRunway===r.id?'selected':''}>${r.fullId}</option>`).join('')}</select></div></div>`;
+  html += `<div class="cmd-group"><div class="cmd-group-label">2. Схема</div><div class="cmd-buttons"><button data-cmd="app_ils" class="${ac.approachCleared?'granted':''}">ILS</button><button data-cmd="app_visual">VISUAL</button><button data-cmd="app_hold">HOLD</button></div></div>`;
+  html += `<div class="cmd-group"><div class="cmd-group-label">3. Эшелон</div><div class="inline-cmd"><label>FL:</label><input type="number" id="app_fl_input" value="${Math.floor((ac.assignedFL||ac.alt)/100)}" step="10"><button data-cmd="app_descend">DES</button><button data-cmd="app_climb">CLB</button></div></div>`;
+  html += `<div class="cmd-group"><div class="cmd-group-label">4. Векторение</div><div class="inline-cmd"><label>HDG:</label><input type="number" id="app_hdg_input" value="${Math.floor(ac.assignedHdg||ac.hdg)}"><button data-cmd="app_turn_l">← L</button><button data-cmd="app_turn_r">R →</button></div></div>`;
+  html += `<div class="cmd-group"><div class="cmd-group-label">5. Передача TWR</div><div class="cmd-buttons"><button data-cmd="app_contact_twr" class="warn">CONTACT TWR</button></div></div>`;
+  return html;
+}
+
+function buildCTRPanel(ac) {
+  let html = `<div class="panel-head">▸ CTR · РАЙОН</div>`;
+  html += renderRequestQueue(ac, 'CTR');
+  html += `<div class="cmd-group"><div class="cmd-group-label">1. Эшелон</div><div class="inline-cmd"><label>FL:</label><input type="number" id="ctr_fl_input" value="${Math.floor((ac.assignedFL||ac.alt)/100)}" step="10"><button data-cmd="ctr_climb">CLB</button><button data-cmd="ctr_descend">DES</button></div></div>`;
+  html += `<div class="cmd-group"><div class="cmd-group-label">2. Курс</div><div class="inline-cmd"><label>HDG:</label><input type="number" id="ctr_hdg_input" value="${Math.floor(ac.assignedHdg||ac.hdg)}"><button data-cmd="ctr_turn_l">← L</button><button data-cmd="ctr_turn_r">R →</button></div></div>`;
+  html += `<div class="cmd-group"><div class="cmd-group-label">3. Передача</div><div class="cmd-buttons"><button data-cmd="ctr_contact_app" class="warn">CONTACT APP</button></div></div>`;
+  return html;
+}
+
+function execCmdInternal(ac, cmd) {
+  switch(cmd) {
+    case 'gnd_release': ac.releaseCleared = true; grantRequest(ac, 'gnd_release'); break;
+    case 'gnd_pushback': ac.pushbackCleared = true; grantRequest(ac, 'gnd_pushback'); break;
+    case 'gnd_taxi': ac.taxiCleared = true; grantRequest(ac, 'gnd_taxi'); break;
+    case 'gnd_taxi_in': ac.taxiCleared = true; grantRequest(ac, 'gnd_taxi_in'); break;
+    case 'twr_lineup': ac.lineupCleared = true; grantRequest(ac, 'twr_lineup'); break;
+    case 'twr_lineup_wait': ac.lineupCleared = true; grantRequest(ac, 'twr_lineup'); break;
+    case 'twr_cleared_takeoff': ac.takeoffCleared = true; grantRequest(ac, 'twr_cleared_takeoff'); break;
+    case 'twr_cleared_land': ac.landingCleared = true; grantRequest(ac, 'twr_cleared_land'); break;
+  }
+}
+
+function execCmd(cmd, val) {
+  const ac = state.aircraft.find(a => a.callsign === state.selectedAC);
+  if (!ac) return;
+  switch(cmd) {
+    case 'gnd_release': ac.releaseCleared = true; ac.handedOff = 'GND'; grantRequest(ac, 'gnd_release'); logEvent(ac, 'cmd', 'GND', '✓ Вылет согласован'); break;
+    case 'gnd_pushback': ac.pushbackCleared = true; grantRequest(ac, 'gnd_pushback'); logEvent(ac, 'cmd', 'GND', '✓ PUSHBACK'); break;
+    case 'gnd_assign_rwy': if (val) { ac.assignedRunway = val; ac.taxiPath = buildTaxiRouteFromStand(ac.standNode, val); ac.taxiPathIdx = 0; logEvent(ac, 'cmd', 'GND', `ВПП ${val}`); } break;
+    case 'gnd_taxi': ac.taxiCleared = true; grantRequest(ac, 'gnd_taxi'); logEvent(ac, 'cmd', 'GND', '✓ TAXI'); break;
+    case 'gnd_taxi_in': ac.taxiCleared = true; grantRequest(ac, 'gnd_taxi_in'); logEvent(ac, 'cmd', 'GND', '✓ TAXI IN'); break;
+    case 'gnd_assign_stand': if (val) { const s = airport.stands.find(x=>x.id===val); if (s) { ac.stand = val; ac.standNode = s.node; ac.taxiPath = buildTaxiRouteToStand(ac.assignedRunway, s.node); ac.taxiPathIdx = 0; } logEvent(ac, 'cmd', 'GND', `Стойка ${val}`); } break;
+    case 'gnd_hold': ac.gs = 0; logEvent(ac, 'cmd', 'GND', 'HOLD'); break;
+    case 'gnd_give_way': logEvent(ac, 'cmd', 'GND', 'GIVE WAY'); break;
+    case 'gnd_contact_twr': ac.handedOff = 'TWR'; logEvent(ac, 'handoff', 'GND→TWR', 'Передача TWR'); break;
+    case 'twr_set_active_rwy': if (val) state.activeRunway = val; break;
+    case 'twr_release_accept': ac.handedOff = 'TWR'; logEvent(ac, 'cmd', 'TWR', 'Принят от GND'); break;
+    case 'twr_lineup': ac.lineupCleared = true; grantRequest(ac, 'twr_lineup'); logEvent(ac, 'cmd', 'TWR', '✓ LINE UP'); break;
+    case 'twr_lineup_wait': ac.lineupCleared = true; grantRequest(ac, 'twr_lineup'); logEvent(ac, 'cmd', 'TWR', '✓ LINE UP & WAIT'); break;
+    case 'twr_cleared_takeoff': ac.takeoffCleared = true; grantRequest(ac, 'twr_cleared_takeoff'); logEvent(ac, 'cmd', 'TWR', '✓ CLEARED TOF'); break;
+    case 'twr_cancel_takeoff': ac.takeoffCleared = false; if (ac.state === 'TAKEOFF') ac.gs = Math.max(80, ac.gs - 40); logEvent(ac, 'danger', 'TWR', 'CANCEL TOF'); break;
+    case 'twr_contact_app': ac.handedOff = 'APP'; logEvent(ac, 'handoff', 'TWR→APP', 'Передача APP'); break;
+    case 'twr_cleared_land': ac.landingCleared = true; grantRequest(ac, 'twr_cleared_land'); logEvent(ac, 'cmd', 'TWR', '✓ CLEARED LAND'); break;
+    case 'twr_go_around': ac.landingCleared = false; ac.alt = 3000; ac.gs = 250; ac.state = 'CRUISE'; ac.stateTime = state.simTime; logEvent(ac, 'danger', 'TWR', 'GO AROUND'); break;
+    case 'twr_vacate': if (ac.state === 'LANDING') { ac.state = 'TAXI_IN'; ac.stateTime = state.simTime; } logEvent(ac, 'cmd', 'TWR', 'VACATE'); break;
+    case 'twr_contact_gnd': ac.handedOff = 'GND'; logEvent(ac, 'handoff', 'TWR→GND', 'Передача GND'); break;
+    case 'app_assign_rwy': if (val) { ac.assignedRunway = val; logEvent(ac, 'cmd', 'APP', `ВПП ${val}`); } break;
+    case 'app_ils': ac.approachCleared = true; logEvent(ac, 'cmd', 'APP', 'ILS'); break;
+    case 'app_visual': ac.approachCleared = true; logEvent(ac, 'cmd', 'APP', 'VISUAL'); break;
+    case 'app_hold': ac.assignedHdg = (ac.hdg + 180) % 360; logEvent(ac, 'cmd', 'APP', 'HOLD'); break;
+    case 'app_descend': { const fl = parseInt(document.getElementById('app_fl_input')?.value || 100); ac.assignedFL = fl * 100; logEvent(ac, 'cmd', 'APP', `DES FL${fl}`); break; }
+    case 'app_climb': { const fl = parseInt(document.getElementById('app_fl_input')?.value || 100); ac.assignedFL = fl * 100; logEvent(ac, 'cmd', 'APP', `CLB FL${fl}`); break; }
+    case 'app_turn_l': { const hdg = parseInt(document.getElementById('app_hdg_input')?.value || ac.hdg); ac.assignedHdg = hdg; logEvent(ac, 'cmd', 'APP', `L HDG ${hdg}`); break; }
+    case 'app_turn_r': { const hdg = parseInt(document.getElementById('app_hdg_input')?.value || ac.hdg); ac.assignedHdg = hdg; logEvent(ac, 'cmd', 'APP', `R HDG ${hdg}`); break; }
+    case 'app_contact_twr': ac.handedOff = 'TWR'; logEvent(ac, 'handoff', 'APP→TWR', 'Передача TWR'); break;
+    case 'ctr_climb': { const fl = parseInt(document.getElementById('ctr_fl_input')?.value || 300); ac.assignedFL = fl * 100; logEvent(ac, 'cmd', 'CTR', `CLB FL${fl}`); break; }
+    case 'ctr_descend': { const fl = parseInt(document.getElementById('ctr_fl_input')?.value || 100); ac.assignedFL = fl * 100; logEvent(ac, 'cmd', 'CTR', `DES FL${fl}`); break; }
+    case 'ctr_turn_l': { const hdg = parseInt(document.getElementById('ctr_hdg_input')?.value || ac.hdg); ac.assignedHdg = hdg; logEvent(ac, 'cmd', 'CTR', `L HDG ${hdg}`); break; }
+    case 'ctr_turn_r': { const hdg = parseInt(document.getElementById('ctr_hdg_input')?.value || ac.hdg); ac.assignedHdg = hdg; logEvent(ac, 'cmd', 'CTR', `R HDG ${hdg}`); break; }
+    case 'ctr_contact_app': ac.handedOff = 'APP'; logEvent(ac, 'handoff', 'CTR→APP', 'Передача APP'); break;
+  }
+  state.cmdPanelSignature = '';
+  renderCmdPanel(true);
+  renderSelected();
+  if (state.acModalCallsign === ac.callsign) renderACModal();
+}
+
+function renderRequestsTab() {
+  const section = document.getElementById('requests-list-section');
+  let html = `<h4>▸ ЗАПРОСЫ НА ОБСЛУЖИВАНИЕ</h4>`;
+  html += `<div style="color:#6b7a8f; font-size:10px; margin-bottom:10px;">Обязательные (🔴) выполняются автоматически. Опциональные (🔵) — по запросу рейса.</div>`;
+  state.flights.forEach(f => {
+    const allServices = [...(f.services||[]), ...(f.additionalRequests||[])];
+    if (allServices.length === 0) return;
+    html += `<div style="padding:8px; border-bottom:1px solid #1a2332; cursor:pointer;" onclick="openFlightCard('${f.callsign}');">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <div><span style="color:#4ade80; font-weight:bold;">${f.callsign}</span> · ${f.dep_icao}→${f.arr_icao} · ${f.acType}</div>
+        <div style="color:#6b7a8f; font-size:9px;">${fmtHM(f.schedDep)}</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">`;
+    allServices.forEach(s => {
+      const isMandatory = s.mandatory;
+      const stColor = s.status === 'DONE' ? '#4ade80' : s.status === 'IN_PROGRESS' ? '#fbbf24' : s.status === 'REQUESTED' ? '#f472b6' : '#6b7a8f';
+      const stText = s.status === 'DONE' ? '✓' : s.status === 'IN_PROGRESS' ? '●' : s.status === 'REQUESTED' ? '⏳' : '◔';
+      html += `<div style="padding:4px 6px; background:#0a0e14; border-left:2px solid ${isMandatory?'#f87171':'#60a5fa'}; font-size:10px;">
+        <div style="color:#9fb8c9;">${s.icon} ${s.name}</div>
+        <div style="color:${stColor}; font-size:9px;">${stText} ${s.status}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  section.innerHTML = html;
+}
+
+function renderSvcTab() {
+  const section = document.getElementById('svc-list-section');
+  let html = `<h4>▸ СЛУЖБЫ АЭРОПОРТА · РАСПИСАНИЕ</h4>`;
+  const flightsWithSvc = state.flights.filter(f => f.services && f.services.length > 0).slice(0, 5);
+  if (flightsWithSvc.length === 0) {
+    html += `<div style="color:#6b7a8f; padding:20px; text-align:center;">Нет активных служб</div>`;
+    section.innerHTML = html;
+    return;
+  }
+  flightsWithSvc.forEach(f => {
+    const allServices = [...(f.services||[]), ...(f.additionalRequests||[])];
+    let minT = Infinity, maxT = -Infinity;
+    allServices.forEach(s => { minT = Math.min(minT, s.start); maxT = Math.max(maxT, s.end); });
+    if (minT === Infinity) return;
+    const duration = maxT - minT;
+    if (duration <= 0) return;
+    html += `<div style="padding:10px; border:1px solid #2a3a4f; margin-bottom:12px; background:#0a0e14;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+        <div style="color:#4ade80; font-weight:bold;">${f.callsign} · ${f.dep_icao}→${f.arr_icao}</div>
+        <div style="color:#6b7a8f; font-size:10px;">Вылет: ${fmtHM(f.schedDep)}</div>
+      </div>
+      <div class="svc-timeline">
+        <div class="svc-timeline-header"><span>${fmtHM(minT)}</span><span>ВРЕМЕННАЯ ШКАЛА</span><span>${fmtHM(maxT)}</span></div>
+        <div class="svc-timeline-axis">`;
+    const ticks = 6;
+    for (let i=0; i<=ticks; i++) {
+      const t = minT + (duration * i / ticks);
+      const pct = (i / ticks) * 100;
+      html += `<div class="tick" style="left:${pct}%;">${fmtHM(t)}</div>`;
+    }
+    html += `</div>`;
+    allServices.forEach(s => {
+      const leftPct = ((s.start - minT) / duration) * 100;
+      const widthPct = ((s.end - s.start) / duration) * 100;
+      const stClass = s.status === 'DONE' ? 'done' : s.status === 'IN_PROGRESS' ? 'progress' : s.status === 'REQUESTED' ? 'progress' : 'pending';
+      const stText = s.status === 'DONE' ? '✓' : s.status === 'IN_PROGRESS' ? '●' : s.status === 'REQUESTED' ? '⏳' : '◔';
+      html += `<div class="svc-timeline-row">
+        <div class="svc-label">${s.icon} ${s.name}</div>
+        <div class="svc-timeline-bar-wrap">
+          <div class="svc-timeline-bar ${stClass}" style="left:${leftPct}%; width:${Math.max(widthPct, 2)}%;" title="${s.name}: ${fmtHM(s.start)}-${fmtHM(s.end)}">${s.name}</div>
+        </div>
+        <div class="svc-status" style="color:${s.status==='DONE'?'#4ade80':s.status==='IN_PROGRESS'?'#fbbf24':'#6b7a8f'};">${stText}</div>
+      </div>`;
+    });
+    html += `</div>
+      <div style="margin-top:8px; display:flex; gap:4px; flex-wrap:wrap;">`;
+    allServices.forEach((s, idx) => {
+      html += `<div style="display:flex; align-items:center; gap:2px; font-size:9px; background:#1a2332; padding:2px 4px;">
+        <span style="color:#9fb8c9;">${s.icon}</span>
+        <div class="svc-priority-controls">
+          <button onclick="moveServicePriority('${f.callsign}', ${idx}, -1)" title="Выше">▲</button>
+          <span style="color:#fbbf24;">${idx+1}</span>
+          <button onclick="moveServicePriority('${f.callsign}', ${idx}, 1)" title="Ниже">▼</button>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  section.innerHTML = html;
+}
+
+function moveServicePriority(callsign, idx, delta) {
+  const f = state.flights.find(x => x.callsign === callsign);
+  if (!f) return;
+  const all = [...(f.services||[]), ...(f.additionalRequests||[])];
+  const newIdx = idx + delta;
+  if (newIdx < 0 || newIdx >= all.length) return;
+  const tmp = all[idx].priority;
+  all[idx].priority = all[newIdx].priority;
+  all[newIdx].priority = tmp;
+  const baseTime = f.schedDep - 3*3600000;
+  const sorted = [...all].sort((a,b) => a.priority - b.priority);
+  let t = baseTime;
+  sorted.forEach(s => { s.start = t; s.end = t + s.duration; t += s.duration * 0.5; });
+  renderSvcTab();
+}
+
+function renderStrips() {
+  const bay = document.getElementById('strip-bay');
+  bay.innerHTML = '';
+  state.aircraft.filter(a => isRelevantToController(a, state.activeController)).slice(0,8).forEach(ac => {
+    const s = document.createElement('div');
+    s.className = 'strip';
+    let info = ac.callsign + ' · ' + ac.state;
+    if (ac.assignedRunway) info += ' · ' + ac.assignedRunway;
+    const reqs = getPendingRequests(ac).filter(r => r.pos === state.activeController);
+    if (reqs.length > 0) { s.classList.add('has-req'); info = '⚠ ' + info; }
+    s.textContent = info;
+    s.onclick = () => openFlightCard(ac.callsign);
+    s.ondblclick = () => openFlightCard(ac.callsign);
+    bay.appendChild(s);
+  });
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab===name));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.toggle('active', t.id==='tab-'+name));
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+
+function openModal() {
+  document.getElementById('modal-settings').classList.add('show');
+  document.getElementById('s-rate').value = state.simRate;
+  const d = new Date(state.simTime);
+  document.getElementById('s-date').value = d.toISOString().slice(0,10);
+  document.getElementById('s-time').value = d.toISOString().slice(11,16);
+  ['gnd','twr','app','ctr'].forEach(m => document.getElementById('m-'+m).checked = state.modules[m]);
+  ['checkin','baggage','fuel','cleaning','catering','water','tech','deice'].forEach(s => document.getElementById('s-'+s).checked = state.modules[s]);
+  renderRouteList();
+}
+function closeModal() { document.getElementById('modal-settings').classList.remove('show'); }
+function renderRouteList() {
+  const list = document.getElementById('route-list');
+  list.innerHTML = '';
+  state.routes.forEach((r,i) => {
+    list.innerHTML += `<div class="route-item"><div>${r.from_icao} ⇄ ${r.to_icao} · ${r.count}×/день · ${r.airline}</div><div class="del" onclick="delRoute(${i})">✕</div></div>`;
+  });
+}
+function addRoute() {
+  state.routes.push({
+    from_city: document.getElementById('r-from-city').value, from_ctry: 'XX',
+    from_icao: document.getElementById('r-from-icao').value.toUpperCase(),
+    to_city: document.getElementById('r-to-city').value, to_ctry: 'XX',
+    to_icao: document.getElementById('r-to-icao').value.toUpperCase(),
+    count: parseInt(document.getElementById('r-count').value)||1,
+    airline: document.getElementById('r-airline').value.toUpperCase(),
+  });
+  renderRouteList();
+}
+function delRoute(i) { state.routes.splice(i,1); renderRouteList(); }
+function resetRoutes() { state.routes = JSON.parse(JSON.stringify(defaultRoutes)); renderRouteList(); }
+function applySettings() {
+  state.simRate = parseInt(document.getElementById('s-rate').value) || 60;
+  document.getElementById('simrate').textContent = state.simRate;
+  const dateStr = document.getElementById('s-date').value;
+  const timeStr = document.getElementById('s-time').value;
+  if (dateStr && timeStr) state.simTime = new Date(dateStr + 'T' + timeStr + ':00Z').getTime();
+  ['gnd','twr','app','ctr'].forEach(m => state.modules[m] = document.getElementById('m-'+m).checked);
+  ['checkin','baggage','fuel','cleaning','catering','water','tech','deice'].forEach(s => state.modules[s] = document.getElementById('s-'+s).checked);
+  if (!state.modules[controllers.find(c=>c.id===state.activeController).module]) {
+    const firstEnabled = controllers.find(c => state.modules[c.module]);
+    if (firstEnabled) switchController(firstEnabled.id);
+  }
+  state.nextFlightNum = 100; state.nextACReg = 1;
+  state.aircraft = [];
+  generateFlights();
+  closeModal();
+}
+document.getElementById('btn-settings').onclick = openModal;
+document.getElementById('btn-pause').onclick = () => {
+  state.paused = !state.paused;
+  document.getElementById('btn-pause').textContent = state.paused ? '▶ СТАРТ' : '⏸ ПАУЗА';
+};
+
+canvas.addEventListener('mousemove', e => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const rangeKm = state.activeController === 'CTR' ? 200 : state.activeController === 'APP' ? 60 : state.activeController === 'GND' ? 3 : 40;
+  const cx = canvas.width/2, cy = canvas.height/2;
+  const pxPerKm = Math.min(canvas.width,canvas.height) / (rangeKm*2) * 0.95;
+  document.getElementById('mouse-pos').textContent = ((mx-cx)/pxPerKm).toFixed(1)+'/'+((my-cy)/pxPerKm).toFixed(1)+' km';
+  if (state.draggingDB) {
+    state.draggingDB.dbOffsetX = state.dragOffsetStartX + (mx - state.dragStartX);
+    state.draggingDB.dbOffsetY = state.dragOffsetStartY + (my - state.dragStartY);
+  }
+});
+
+function findACAtScreen(mx, my, maxDist) {
+  let closest = null, minD = maxDist;
+  state.aircraft.forEach(ac => {
+    if (!isRelevantToController(ac, state.activeController)) return;
+    const rangeKm = state.activeController === 'CTR' ? 200 : state.activeController === 'APP' ? 60 : state.activeController === 'GND' ? 3 : 40;
+    const sp = acToScreen(ac.x, ac.y, canvas.width/2, canvas.height/2, canvas.width, canvas.height, rangeKm);
+    const d = Math.hypot(sp.x-mx, sp.y-my);
+    if (d < minD) { minD = d; closest = ac; }
+  });
+  return closest;
+}
+
+function findDBAtScreen(mx, my) {
+  for (const ac of state.aircraft) {
+    if (!isRelevantToController(ac, state.activeController)) continue;
+    const rangeKm = state.activeController === 'CTR' ? 200 : state.activeController === 'APP' ? 60 : state.activeController === 'GND' ? 3 : 40;
+    const sp = acToScreen(ac.x, ac.y, canvas.width/2, canvas.height/2, canvas.width, canvas.height, rangeKm);
+    const dbx = sp.x + ac.dbOffsetX;
+    const dby = sp.y + ac.dbOffsetY;
+    if (mx >= dbx && mx <= dbx + 115 && my >= dby && my <= dby + 38) return ac;
+  }
+  return null;
+}
+
+canvas.addEventListener('mousedown', e => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const ac = findDBAtScreen(mx, my);
+  if (ac) {
+    state.draggingDB = ac;
+    state.dragStartX = mx; state.dragStartY = my;
+    state.dragOffsetStartX = ac.dbOffsetX; state.dragOffsetStartY = ac.dbOffsetY;
+    e.stopPropagation();
+  }
+});
+canvas.addEventListener('mouseup', () => { state.draggingDB = null; });
+
+canvas.addEventListener('click', e => {
+  if (state.draggingDB) return;
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const dbAC = findDBAtScreen(mx, my);
+  if (dbAC) { openFlightCard(dbAC.callsign); return; }
+  const ac = findACAtScreen(mx, my, 20);
+  if (ac) { openFlightCard(ac.callsign); }
+  else { state.selectedAC = null; renderSelected(); }
+});
+
+canvas.addEventListener('dblclick', e => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const ac = findACAtScreen(mx, my, 25) || findDBAtScreen(mx, my);
+  if (ac) openFlightCard(ac.callsign);
+});
+
+function openACModal(callsign) {
+  state.acModalCallsign = callsign;
+  document.getElementById('modal-ac').classList.add('show');
+  renderACModal();
+  document.querySelectorAll('.ac-tab').forEach(t => t.classList.toggle('active', t.dataset.actab==='info'));
+  document.querySelectorAll('.ac-tab-content').forEach(t => t.classList.toggle('active', t.id==='actab-'+t.dataset.actab));
+}
+function closeACModal() {
+  state.acModalCallsign = null;
+  document.getElementById('modal-ac').classList.remove('show');
+}
+function switchACTab(name) {
+  document.querySelectorAll('.ac-tab').forEach(t => t.classList.toggle('active', t.dataset.actab===name));
+  document.querySelectorAll('.ac-tab-content').forEach(t => t.classList.toggle('active', t.id==='actab-'+name));
+}
+document.querySelectorAll('.ac-tab').forEach(t => t.onclick = () => switchACTab(t.dataset.actab));
+
+function renderACModal() {
+  const cs = state.acModalCallsign;
+  if (!cs) return;
+  const ac = state.aircraft.find(a => a.callsign === cs);
+  const flight = ac ? ac.flight : state.flights.find(f => f.callsign === cs);
+  if (!flight) { closeACModal(); return; }
+
+  document.getElementById('acm-callsign').textContent = cs;
+  document.getElementById('acm-sub').textContent = `${flight.acType} · ${flight.acReg} · ${flight.dep_icao} → ${flight.arr_icao}`;
+
+  // ====== INFO TAB — с баннером карточки рейса ======
+  const infoTab = document.getElementById('actab-info');
+  if (ac) {
+    const stateLabels = {PUSH:'Отталкивание',TAXI:'Руление',WAIT:'Ожидание ВПП',LINEUP:'Занятие исп.',TAKEOFF:'Разбег',CLIMB:'Набор',CRUISE:'Крейсерский',APPROACH:'Заход',LANDING:'Посадка',TAXI_IN:'Руление на перрон',PARKED:'На стоянке'};
+    const pendingReqs = getPendingRequests(ac);
+    const clearances = [
+      { label:'СОГЛАСОВАНИЕ ВЫЛЕТА', ok: ac.releaseCleared, pending: pendingReqs.some(r=>r.cmd==='gnd_release') },
+      { label:'ВЫТАЛКИВАНИЕ', ok: ac.pushbackCleared, pending: pendingReqs.some(r=>r.cmd==='gnd_pushback') },
+      { label:'РУЛЕНИЕ', ok: ac.taxiCleared, pending: pendingReqs.some(r=>r.cmd==='gnd_taxi' || r.cmd==='gnd_taxi_in') },
+      { label:'ЗАНЯТИЕ ВПП', ok: ac.lineupCleared, pending: pendingReqs.some(r=>r.cmd==='twr_lineup') },
+      { label:'ВЗЛЁТ', ok: ac.takeoffCleared, pending: pendingReqs.some(r=>r.cmd==='twr_cleared_takeoff') },
+      { label:'ПОСАДКА', ok: ac.landingCleared, pending: pendingReqs.some(r=>r.cmd==='twr_cleared_land') },
+    ];
+    infoTab.innerHTML = `
+      <div class="flight-card-banner">
+        <div>
+          <div class="fc-cs">${flight.callsign}</div>
+          <div class="fc-route">${flight.dep_icao} → ${flight.arr_icao} · ${flight.dep_city} → ${flight.arr_city}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="fc-time">План. вылет: ${fmtHM(flight.schedDep)}</div>
+          <div class="fc-time">План. прибытие: ${fmtHM(flight.schedArr)}</div>
+          <div class="fc-time">${flight.acType} · ${flight.acReg}</div>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-block"><div class="lbl">ПОЗЫВНОЙ</div><div class="val">${ac.callsign}</div></div>
+        <div class="info-block"><div class="lbl">ТИП ВС</div><div class="val">${flight.acType}</div></div>
+        <div class="info-block"><div class="lbl">РЕГИСТРАЦИЯ</div><div class="val">${flight.acReg}</div></div>
+        <div class="info-block"><div class="lbl">КВАД-КОД</div><div class="val">${ac.sq}</div></div>
+        <div class="info-block"><div class="lbl">ОТПРАВЛЕНИЕ</div><div class="val">${flight.dep_icao} · ${flight.dep_city}</div></div>
+        <div class="info-block"><div class="lbl">НАЗНАЧЕНИЕ</div><div class="val">${flight.arr_icao} · ${flight.arr_city}</div></div>
+        <div class="info-block"><div class="lbl">СОСТОЯНИЕ</div><div class="val amber">${stateLabels[ac.state] || ac.state}</div></div>
+        <div class="info-block"><div class="lbl">ТЕКУЩИЙ ДИСПЕТЧЕР</div><div class="val amber">${ac.currentPos}</div></div>
+        <div class="info-block"><div class="lbl">ВЫСОТА</div><div class="val">${Math.floor(ac.alt)} ft</div></div>
+        <div class="info-block"><div class="lbl">СКОРОСТЬ</div><div class="val">${Math.floor(ac.gs)} kt</div></div>
+        <div class="info-block"><div class="lbl">КУРС</div><div class="val">${Math.floor(ac.hdg)}°</div></div>
+        <div class="info-block"><div class="lbl">ПАССАЖИРОВ</div><div class="val">${flight.passengers?.length||0}</div></div>
+        <div class="info-block"><div class="lbl">ПЛАН. ВЫЛЕТ</div><div class="val amber">${fmtHM(flight.schedDep)}</div></div>
+        <div class="info-block"><div class="lbl">ПЛАН. ПРИБЫТИЕ</div><div class="val amber">${fmtHM(flight.schedArr)}</div></div>
+      </div>
+      <div style="margin-top:14px;">
+        <div style="color:#fbbf24; font-size:11px; letter-spacing:1px; margin-bottom:6px;">▸ СОГЛАСОВАНИЯ</div>
+        ${clearances.map(c => {
+          let cls = '', stCls = '', stText = '';
+          if (c.ok) { cls = ''; stCls = 'ok'; stText = '✓ ПОЛУЧЕНО'; }
+          else if (c.pending) { cls = 'req-pending'; stCls = 'pending'; stText = '⚠ ОЖИДАЕТ'; }
+          else { cls = ''; stCls = 'no'; stText = '— НЕ ПОЛУЧЕНО'; }
+          return `<div class="clearance-item ${cls}"><span>${c.label}</span><span class="st ${stCls}">${stText}</span></div>`;
+        }).join('')}
+      </div>
+    `;
+  } else {
+    // Рейс не в воздухе — показываем только информацию о рейсе
+    infoTab.innerHTML = `
+      <div class="flight-card-banner">
+        <div>
+          <div class="fc-cs">${flight.callsign}</div>
+          <div class="fc-route">${flight.dep_icao} → ${flight.arr_icao} · ${flight.dep_city} → ${flight.arr_city}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="fc-time">План. вылет: ${fmtHM(flight.schedDep)}</div>
+          <div class="fc-time">План. прибытие: ${fmtHM(flight.schedArr)}</div>
+          <div class="fc-time">${flight.acType} · ${flight.acReg}</div>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-block"><div class="lbl">ПОЗЫВНОЙ</div><div class="val">${flight.callsign}</div></div>
+        <div class="info-block"><div class="lbl">ТИП ВС</div><div class="val">${flight.acType}</div></div>
+        <div class="info-block"><div class="lbl">РЕГИСТРАЦИЯ</div><div class="val">${flight.acReg}</div></div>
+        <div class="info-block"><div class="lbl">ОТПРАВЛЕНИЕ</div><div class="val">${flight.dep_icao} · ${flight.dep_city}</div></div>
+        <div class="info-block"><div class="lbl">НАЗНАЧЕНИЕ</div><div class="val">${flight.arr_icao} · ${flight.arr_city}</div></div>
+        <div class="info-block"><div class="lbl">ПЛАН. ВЫЛЕТ</div><div class="val amber">${fmtHM(flight.schedDep)}</div></div>
+        <div class="info-block"><div class="lbl">ПЛАН. ПРИБЫТИЕ</div><div class="val amber">${fmtHM(flight.schedArr)}</div></div>
+        <div class="info-block"><div class="lbl">ПАССАЖИРОВ</div><div class="val">${flight.passengers?.length||0}</div></div>
+      </div>
+      <div style="color:#6b7a8f; padding:20px; text-align:center; margin-top:10px;">ВС не в активном секторе</div>
+    `;
+  }
+
+  // HISTORY
+  const histTab = document.getElementById('actab-history');
+  if (ac && ac.history && ac.history.length > 0) {
+    const items = [...ac.history].reverse().map(h => {
+      const cls = 'evt-' + (h.type || 'info');
+      return `<div class="history-item ${cls}"><div class="time">${fmtTime(h.time)}</div><div class="from">${h.from}</div><div class="msg">${h.msg}</div></div>`;
+    }).join('');
+    histTab.innerHTML = `<div style="color:#fbbf24; font-size:11px; letter-spacing:1px; margin-bottom:8px;">▸ ЖУРНАЛ · ${ac.history.length} записей</div><div>${items}</div>`;
+  } else {
+    histTab.innerHTML = `<div style="color:#6b7a8f; padding:30px; text-align:center;">История пуста</div>`;
+  }
+
+  // REQUESTS TAB
+  const reqTab = document.getElementById('actab-requests');
+  let reqHtml = `<div style="color:#fbbf24; font-size:11px; letter-spacing:1px; margin-bottom:8px;">▸ ЗАПРОСЫ К ДИСПЕТЧЕРАМ</div>`;
+  if (ac && ac.requestQueue && ac.requestQueue.length > 0) {
+    const all = [...ac.requestQueue].reverse();
+    reqHtml += `<div style="color:#6b7a8f; font-size:9px; margin-bottom:8px;">Время ожидания в минутах.</div>`;
+    all.forEach(r => {
+      const waitMin = r.grantedAt ? ((r.grantedAt - r.requestedAt) / 60000).toFixed(1) : ((state.simTime - r.requestedAt) / 60000).toFixed(1);
+      const statusColor = r.status === 'GRANTED' ? '#4ade80' : '#fbbf24';
+      const statusText = r.status === 'GRANTED' ? '✓ ПОЛУЧЕНО' : '⚠ ОЖИДАНИЕ';
+      reqHtml += `<div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f; border-left:3px solid ${statusColor}; margin-bottom:4px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div><span style="color:#fbbf24; font-weight:bold;">#${r.id}</span><span style="color:#9fb8c9; margin-left:8px;">${r.label}</span><span style="color:#6b7a8f; margin-left:8px; font-size:9px;">[${r.pos}]</span></div>
+          <div style="color:${statusColor}; font-weight:bold; font-size:10px;">${statusText}</div>
+        </div>
+        <div style="display:flex; gap:20px; margin-top:6px; font-size:10px; color:#6b7a8f;">
+          <div>📤 Запрос: <span style="color:#9fb8c9;">${fmtHMS(r.requestedAt)}</span></div>
+          ${r.grantedAt ? `<div>📥 Разрешение: <span style="color:#4ade80;">${fmtHMS(r.grantedAt)}</span></div>` : ''}
+          <div>⏱ Ожидание: <span style="color:${parseFloat(waitMin)>1?'#f87171':'#fbbf24'};">${waitMin} мин</span></div>
+        </div>
+      </div>`;
+    });
+  } else {
+    reqHtml += `<div style="color:#6b7a8f; padding:20px; text-align:center;">Нет запросов</div>`;
+  }
+  reqHtml += `<div style="color:#fbbf24; font-size:11px; letter-spacing:1px; margin:14px 0 8px 0; padding-bottom:4px; border-bottom:1px dashed #2a3a4f;">▸ ЗАПРОСЫ НА ОБСЛУЖИВАНИЕ</div>`;
+  if (flight) {
+    const mandatory = serviceTypes.filter(s => s.mandatory);
+    const optional = serviceTypes.filter(s => !s.mandatory && state.modules[s.module]);
+    reqHtml += `<div style="color:#f87171; font-size:10px; margin-bottom:6px;">ОБЯЗАТЕЛЬНЫЕ (авто):</div>`;
+    mandatory.forEach(s => {
+      const existing = (flight.services||[]).find(x => x.id === s.id) || (flight.additionalRequests||[]).find(x => x.id === s.id);
+      const stText = existing ? existing.status : '—';
+      const stColor = !existing ? '#6b7a8f' : existing.status === 'DONE' ? '#4ade80' : existing.status === 'IN_PROGRESS' ? '#fbbf24' : '#6b7a8f';
+      reqHtml += `<div class="service-request-item mandatory"><div class="sr-name">${s.icon} ${s.name}</div><div class="sr-status" style="color:${stColor};">${stText}</div><div style="color:#6b7a8f; font-size:9px;">АВТО</div></div>`;
+    });
+    reqHtml += `<div style="color:#60a5fa; font-size:10px; margin:10px 0 6px 0;">ОПЦИОНАЛЬНЫЕ (по запросу):</div>`;
+    optional.forEach(s => {
+      const existing = (flight.additionalRequests||[]).find(x => x.id === s.id);
+      const stText = existing ? existing.status : 'НЕ ЗАПРОШЕНО';
+      const stColor = !existing ? '#6b7a8f' : existing.status === 'DONE' ? '#4ade80' : existing.status === 'IN_PROGRESS' ? '#fbbf24' : existing.status === 'REQUESTED' ? '#f472b6' : '#6b7a8f';
+      reqHtml += `<div class="service-request-item optional"><div class="sr-name">${s.icon} ${s.name}</div><div class="sr-status" style="color:${stColor};">${stText}</div><div>${existing ? '' : `<button onclick="requestService('${cs}','${s.id}')">+ ЗАПРОСИТЬ</button>`}</div></div>`;
+    });
+  }
+  reqTab.innerHTML = reqHtml;
+
+  // SERVICES TAB
+  const svcTab = document.getElementById('actab-services');
+  if (flight) {
+    const allServices = [...(flight.services||[]), ...(flight.additionalRequests||[])];
+    let minT = Infinity, maxT = -Infinity;
+    allServices.forEach(s => { minT = Math.min(minT, s.start); maxT = Math.max(maxT, s.end); });
+    const duration = maxT - minT;
+    let svcHtml = `<div style="color:#fbbf24; font-size:11px; letter-spacing:1px; margin-bottom:8px;">▸ ГРАФИК СЛУЖБ · ${cs}</div>`;
+    if (duration > 0) {
+      svcHtml += `<div class="svc-timeline">
+        <div class="svc-timeline-header"><span>${fmtHM(minT)}</span><span>ВРЕМЕННАЯ ШКАЛА</span><span>${fmtHM(maxT)}</span></div>
+        <div class="svc-timeline-axis">`;
+      for (let i=0; i<=5; i++) {
+        const t = minT + (duration * i / 5);
+        svcHtml += `<div class="tick" style="left:${i*20}%;">${fmtHM(t)}</div>`;
+      }
+      svcHtml += `</div>`;
+      allServices.forEach((s, idx) => {
+        const leftPct = ((s.start - minT) / duration) * 100;
+        const widthPct = ((s.end - s.start) / duration) * 100;
+        const stClass = s.status === 'DONE' ? 'done' : s.status === 'IN_PROGRESS' ? 'progress' : 'pending';
+        svcHtml += `<div class="svc-timeline-row">
+          <div class="svc-label">${s.icon} ${s.name}</div>
+          <div class="svc-timeline-bar-wrap">
+            <div class="svc-timeline-bar ${stClass}" style="left:${leftPct}%; width:${Math.max(widthPct, 2)}%;">${s.name}</div>
+          </div>
+          <div class="svc-priority-controls">
+            <button onclick="moveServicePriority('${cs}', ${idx}, -1)">▲</button>
+            <button onclick="moveServicePriority('${cs}', ${idx}, 1)">▼</button>
+          </div>
+        </div>`;
+      });
+      svcHtml += `</div>`;
+    }
+    svcTab.innerHTML = svcHtml;
+  }
+
+  // CABIN
+  const cabinTab = document.getElementById('actab-cabin');
+  const layout = cabinLayouts[flight.acType] || cabinLayouts.A320;
+  const occupiedSeats = new Set((flight.passengers||[]).map(p => p.seatNo));
+  let cabinHtml = `<div style="color:#fbbf24; font-size:11px; letter-spacing:1px; margin-bottom:8px;">▸ САЛОН · ${flight.acType} · ${flight.passengers?.length||0}/${layout.total}</div>`;
+  cabinHtml += `<div class="cabin-wrap"><div class="cabin-layout">`;
+  cabinHtml += `<div style="text-align:center; color:#6b7a8f; font-size:9px; margin-bottom:6px;">▲ NOSE</div>`;
+  for (let r=1; r<=layout.rows; r++) {
+    cabinHtml += `<div class="cabin-row"><div class="rnum">${r}</div>`;
+    for (const s of layout.config) {
+      if (s === 'aisle') cabinHtml += `<div class="seat aisle"></div>`;
+      else {
+        const seatNo = `${r}${s}`;
+        const isOcc = occupiedSeats.has(seatNo);
+        cabinHtml += `<div class="seat ${isOcc?'occupied':'empty'}" onclick="openSeat('${cs}','${seatNo}')">${s}</div>`;
+      }
+    }
+    cabinHtml += `</div>`;
+  }
+  cabinHtml += `<div style="text-align:center; color:#6b7a8f; font-size:9px; margin-top:6px;">▼ TAIL</div></div>`;
+  cabinHtml += `<div class="cabin-legend">
+    <div style="color:#fbbf24; font-size:10px; margin-bottom:8px;">ЛЕГЕНДА</div>
+    <div class="leg-item"><div class="leg-box" style="background:#1f3a2a; border-color:#4ade80;"></div><div>Занято</div></div>
+    <div class="leg-item"><div class="leg-box" style="background:#1a2332;"></div><div>Свободно</div></div>
+  </div></div>`;
+  cabinTab.innerHTML = cabinHtml;
+
+  // EDIT
+  const editTab = document.getElementById('actab-edit');
+  if (!ac) {
+    editTab.innerHTML = `<div style="color:#6b7a8f; padding:30px; text-align:center;">Только для активных ВС</div>`;
+    return;
+  }
+  editTab.innerHTML = `
+    <div class="edit-form">
+      <div class="row2">
+        <div class="field"><label>ПОЗЫВНОЙ</label><input id="ed-cs" value="${ac.callsign}"></div>
+        <div class="field"><label>ТИП</label><input id="ed-type" value="${flight.acType}"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>ВЫСОТА</label><input id="ed-alt" type="number" value="${Math.floor(ac.alt)}"></div>
+        <div class="field"><label>СКОРОСТЬ</label><input id="ed-gs" type="number" value="${Math.floor(ac.gs)}"></div>
+        <div class="field"><label>КУРС</label><input id="ed-hdg" type="number" value="${Math.floor(ac.hdg)}"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>СОСТОЯНИЕ</label><select id="ed-state">${['PUSH','TAXI','WAIT','LINEUP','TAKEOFF','CLIMB','CRUISE','APPROACH','LANDING','TAXI_IN','PARKED'].map(s => `<option value="${s}" ${ac.state===s?'selected':''}>${s}</option>`).join('')}</select></div>
+        <div class="field"><label>ВПП</label><select id="ed-rwy"><option value="">—</option>${airport.rwys.map(r => `<option value="${r.id}" ${ac.assignedRunway===r.id?'selected':''}>${r.fullId}</option>`).join('')}</select></div>
+      </div>
+      <div class="edit-actions">
+        <button class="danger" onclick="acDelete()">УДАЛИТЬ</button>
+        <button onclick="closeACModal()">ОТМЕНА</button>
+        <button class="primary" onclick="acSave()">СОХРАНИТЬ</button>
+      </div>
+    </div>
+  `;
+}
+
+function requestService(callsign, serviceId) {
+  const f = state.flights.find(x => x.callsign === callsign);
+  if (!f) return;
+  const st = serviceTypes.find(s => s.id === serviceId);
+  if (!st) return;
+  if (!f.additionalRequests) f.additionalRequests = [];
+  if (f.additionalRequests.some(r => r.id === serviceId)) return;
+  const start = state.simTime + 60000;
+  f.additionalRequests.push({
+    id: st.id, name: st.name, icon: st.icon,
+    start, end: start + st.duration, duration: st.duration,
+    status: 'REQUESTED',
+    priority: (f.services?.length || 0) + f.additionalRequests.length,
+    assignedTo: 'Бригада ' + randInt(1,8) + '-' + String.fromCharCode(65+randInt(0,3)),
+    mandatory: false,
+  });
+  if (state.acModalCallsign === callsign) renderACModal();
+}
+
+function acSave() {
+  const cs = state.acModalCallsign;
+  const ac = state.aircraft.find(a => a.callsign === cs);
+  if (!ac) return;
+  const newCs = document.getElementById('ed-cs').value.trim().toUpperCase();
+  const oldCs = ac.callsign;
+  ac.callsign = newCs;
+  if (ac.flight) {
+    ac.flight.callsign = newCs;
+    ac.flight.acType = document.getElementById('ed-type').value.toUpperCase();
+  }
+  ac.alt = parseFloat(document.getElementById('ed-alt').value) || ac.alt;
+  ac.gs = parseFloat(document.getElementById('ed-gs').value) || ac.gs;
+  ac.hdg = parseFloat(document.getElementById('ed-hdg').value) || ac.hdg;
+  const newState = document.getElementById('ed-state').value;
+  if (newState !== ac.state) { ac.state = newState; ac.stateTime = state.simTime; }
+  ac.assignedRunway = document.getElementById('ed-rwy').value || null;
+  if (oldCs !== newCs) {
+    if (state.selectedAC === oldCs) state.selectedAC = newCs;
+    state.acModalCallsign = newCs;
+  }
+  renderACModal();
+  renderSelected();
+  renderCmdPanel(true);
+}
+
+function acDelete() {
+  const cs = state.acModalCallsign;
+  if (!confirm(`Удалить ВС ${cs}?`)) return;
+  state.aircraft = state.aircraft.filter(a => a.callsign !== cs);
+  if (state.selectedAC === cs) state.selectedAC = null;
+  closeACModal();
+  renderSelected();
+}
+
+function openSeat(callsign, seatNo) {
+  const flight = state.flights.find(f => f.callsign === callsign);
+  if (!flight) return;
+  const pax = flight.passengers.find(p => p.seatNo === seatNo);
+  if (!pax) { alert(`Место ${seatNo} свободно`); return; }
+  document.getElementById('modal-pax').classList.add('show');
+  document.getElementById('pax-name').textContent = pax.fullName;
+  document.getElementById('pax-body').innerHTML = `
+    <div class="pax-field"><span class="lbl">Место:</span><span class="val" style="color:#4ade80; font-weight:bold;">${pax.seatNo}</span></div>
+    <div class="pax-field"><span class="lbl">Пол:</span><span class="val">${pax.gender === 'Ж' ? 'Женский' : 'Мужской'}</span></div>
+    <div class="pax-field"><span class="lbl">Дата рождения:</span><span class="val">${pax.dob}</span></div>
+    <div class="pax-field"><span class="lbl">Паспорт:</span><span class="val">${pax.passport}</span></div>
+    <div class="pax-field"><span class="lbl">№ билета:</span><span class="val">${pax.ticketNo}</span></div>
+    <div class="pax-field"><span class="lbl">Посадочный:</span><span class="val">${pax.bpNo}</span></div>
+    <div class="pax-field"><span class="lbl">Багаж:</span><span class="val">${pax.baggage}</span></div>
+    <div class="pax-field"><span class="lbl">Регистрация:</span><span class="val" style="color:${pax.checkedIn?'#4ade80':'#f87171'};">${pax.checkedIn?'✓ ДА':'✗ НЕТ'}</span></div>
+  `;
+}
+
+function closePaxModal() {
+  document.getElementById('modal-pax').classList.remove('show');
+}
+
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(0.1, (now - lastT)/1000);
+  lastT = now;
+  if (!state.paused) {
+    state.simTime += dt * state.simRate * 1000;
+    spawnAircraft();
+    updateAircraft(dt);
+    updateServices();
+    processAIDispatchers(dt);
+  }
+  render();
+  document.getElementById('clock').textContent = fmtTime(state.simTime);
+  document.getElementById('total-ac').textContent = state.aircraft.length;
+  document.getElementById('air-ac').textContent = state.aircraft.filter(a=>a.alt>100).length;
+  document.getElementById('gnd-ac').textContent = state.aircraft.filter(a=>a.alt<=100).length;
+  document.getElementById('simrate').textContent = state.simRate;
+
+  if (Math.floor(now/1000) !== loop._lastSec) {
+    loop._lastSec = Math.floor(now/1000);
+    renderControllers();
+    renderFIDS();
+    renderMaint();
+    renderStrips();
+    renderRequestsTab();
+    renderSvcTab();
+    if (state.selectedAC) renderCmdPanel();
+    if (state.acModalCallsign) renderACModal();
+  }
+  requestAnimationFrame(loop);
+}
+
+resize();
+generateFlights();
+switchController('TWR');
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
