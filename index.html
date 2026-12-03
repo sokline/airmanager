@@ -17,7 +17,7 @@
   .topbar button.active { background: #1f3a2a; color: #4ade80; border-color: #4ade80; }
   .view-mode-btns { display: flex; gap: 4px; }
   .main { display: grid; grid-template-columns: 220px 1fr 380px; overflow: hidden; }
-  .left { background: #0f1620; border-right: 1px solid #2a3a4f; display: flex; flex-direction: column; }
+  .left { background: #0f1620; border-right: 1px solid #2a3a4f; display: flex; flex-direction: column; resize: horizontal; overflow: auto; min-width: 180px; max-width: 400px; }
   .panel-title { padding: 8px 10px; background: #1a2332; border-bottom: 1px solid #2a3a4f; color: #fbbf24; font-size: 11px; letter-spacing: 1px; }
   .controller-list { flex: 1; overflow-y: auto; }
   .ctrl-item { padding: 10px; border-bottom: 1px solid #1a2332; cursor: pointer; position: relative; }
@@ -43,7 +43,7 @@
   .view-switcher { position: absolute; bottom: 10px; left: 10px; display: flex; gap: 4px; }
   .view-switcher button { background: rgba(0,0,0,0.7); border: 1px solid #2a3a4f; color: #9fb8c9; padding: 4px 10px; cursor: pointer; font-family: inherit; font-size: 11px; }
   .view-switcher button.active { background: #1f3a2a; color: #4ade80; border-color: #4ade80; }
-  .right { background: #0f1620; border-left: 1px solid #2a3a4f; display: flex; flex-direction: column; overflow: hidden; }
+  .right { background: #0f1620; border-left: 1px solid #2a3a4f; display: flex; flex-direction: column; overflow: hidden; resize: horizontal; overflow: auto; min-width: 300px; max-width: 600px; }
   .tabs { display: flex; border-bottom: 1px solid #2a3a4f; flex-wrap: wrap; }
   .tab { flex: 1; padding: 8px 4px; text-align: center; cursor: pointer; background: #1a2332; border-right: 1px solid #2a3a4f; font-size: 10px; min-width: 55px; }
   .tab:last-child { border-right: none; }
@@ -92,6 +92,7 @@
   .modal-bg.show { display: flex; }
   .modal { background: #0f1620; border: 1px solid #2a3a4f; width: 800px; max-height: 88vh; overflow-y: auto; }
   .modal.wide { width: 950px; }
+  .modal.xwide { width: 1100px; }
   .modal-header { padding: 12px; background: #1a2332; border-bottom: 1px solid #2a3a4f; display: flex; justify-content: space-between; align-items: center; }
   .modal-header h3 { color: #fbbf24; letter-spacing: 2px; font-size: 14px; }
   .modal-body { padding: 16px; }
@@ -99,6 +100,7 @@
   .modal-body input, .modal-body select { width: 100%; padding: 6px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; font-family: inherit; margin-bottom: 10px; }
   .modal-body .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .modal-body .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .modal-body .row4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
   .route-list { max-height: 200px; overflow-y: auto; border: 1px solid #2a3a4f; margin-top: 10px; }
   .route-item { padding: 6px 10px; border-bottom: 1px solid #1a2332; display: flex; justify-content: space-between; font-size: 11px; }
   .route-item .del { color: #f87171; cursor: pointer; padding: 0 6px; }
@@ -304,7 +306,7 @@
   .role-start-btn:hover { background: #2a4a3a; }
   .role-start-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .doc-list { display: grid; gap: 6px; }
-  .doc-item { padding: 8px; background: #0a0e14; border: 1px solid #2a3a4f; border-left: 3px solid #60a5fa; font-size: 10px; cursor: pointer; }
+  .doc-item { padding: 8px; background: #0a0e14; border: 1px solid #2a3a4f; border-left: 3px solid #60a5fa; font-size: 10px; cursor: pointer; transition: all .15s; }
   .doc-item:hover { background: #1a2332; border-color: #4ade80; }
   .doc-item .doc-name { color: #60a5fa; font-weight: bold; }
   .doc-item .doc-desc { color: #6b7a8f; margin-top: 2px; }
@@ -376,7 +378,6 @@
   .stand-history-item .sh-time { color: #6b7a8f; }
   .stand-history-item .sh-ac { color: #4ade80; font-weight: bold; }
   .stand-history-item .sh-msg { color: #9fb8c9; }
-  /* HR */
   .hr-stats { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .hr-stat { background: #0a0e14; border: 1px solid #2a3a4f; padding: 10px; text-align: center; }
   .hr-stat .hr-val { color: #4ade80; font-size: 18px; font-weight: bold; }
@@ -396,14 +397,12 @@
   .employee-card .emp-status.active { background: #1f3a2a; color: #4ade80; }
   .employee-card .emp-status.vacation { background: #3a2a0a; color: #fbbf24; }
   .employee-card .emp-status.fired { background: #3a1a1a; color: #f87171; }
-  /* Sound settings */
   .sound-item { display: flex; justify-content: space-between; align-items: center; padding: 6px; background: #0a0e14; border: 1px solid #2a3a4f; margin-bottom: 4px; }
   .sound-item label { color: #9fb8c9; font-size: 11px; flex: 1; }
   .sound-item input[type=range] { width: 120px; accent-color: #4ade80; }
   .sound-item input[type=checkbox] { width: 14px; height: 14px; accent-color: #4ade80; }
   .sound-item button { padding: 3px 8px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; font-size: 10px; }
   .sound-item button:hover { color: #4ade80; border-color: #4ade80; }
-  /* Document viewer */
   .doc-viewer { background: #0a0e14; border: 1px solid #4ade80; padding: 16px; font-size: 11px; line-height: 1.6; max-height: 60vh; overflow-y: auto; }
   .doc-viewer h4 { color: #fbbf24; margin-bottom: 10px; }
   .doc-viewer .doc-field { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted #2a3a4f; }
@@ -413,6 +412,49 @@
   .doc-viewer .doc-stamp { margin-top: 16px; padding: 8px; border: 2px solid #4ade80; color: #4ade80; text-align: center; font-weight: bold; letter-spacing: 2px; }
   .doc-viewer .doc-stamp.pending { border-color: #fbbf24; color: #fbbf24; }
   .doc-viewer .doc-stamp.rejected { border-color: #f87171; color: #f87171; }
+  /* GPS Panel */
+  .gps-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gps-section { background: #0a0e14; border: 1px solid #2a3a4f; padding: 10px; }
+  .gps-section h4 { color: #fbbf24; font-size: 11px; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px dashed #2a3a4f; }
+  .gps-service-item { display: grid; grid-template-columns: 80px 1fr 80px 60px; gap: 6px; align-items: center; padding: 6px; background: #1a2332; margin-bottom: 4px; font-size: 10px; }
+  .gps-service-item .gs-name { color: #9fb8c9; }
+  .gps-service-item .gs-status { color: #6b7a8f; font-size: 9px; }
+  .gps-service-item .gs-status.active { color: #4ade80; }
+  .gps-service-item .gs-status.busy { color: #fbbf24; }
+  .gps-service-item .gs-status.idle { color: #6b7a8f; }
+  .gps-service-item button { padding: 3px 6px; background: #0a0e14; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; font-size: 9px; }
+  .gps-service-item button:hover { color: #4ade80; border-color: #4ade80; }
+  .gps-service-item button.dispatch { background: #1f3a2a; border-color: #4ade80; color: #4ade80; }
+  .gps-service-item button.recall { background: #3a2a0a; border-color: #fbbf24; color: #fbbf24; }
+  .gps-stand-queue { background: #1a2332; border: 1px solid #2a3a4f; padding: 8px; margin-bottom: 6px; }
+  .gps-stand-queue .gsq-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .gps-stand-queue .gsq-callsign { color: #4ade80; font-weight: bold; }
+  .gps-stand-queue .gsq-status { font-size: 10px; }
+  .gps-stand-queue .gsq-services { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .gps-stand-queue .gsq-svc { padding: 2px 6px; background: #0a0e14; border: 1px solid #2a3a4f; font-size: 9px; border-radius: 2px; }
+  .gps-stand-queue .gsq-svc.pending { border-color: #fbbf24; color: #fbbf24; }
+  .gps-stand-queue .gsq-svc.active { border-color: #4ade80; color: #4ade80; }
+  .gps-stand-queue .gsq-svc.done { border-color: #6b7a8f; color: #6b7a8f; text-decoration: line-through; }
+  .gps-stand-queue .gsq-actions { display: flex; gap: 4px; margin-top: 6px; }
+  .gps-stand-queue .gsq-actions button { padding: 3px 8px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; font-size: 9px; }
+  .gps-stand-queue .gsq-actions button:hover { color: #4ade80; border-color: #4ade80; }
+  .gps-stand-queue .gsq-actions button.approve { background: #1f3a2a; border-color: #4ade80; color: #4ade80; }
+  .gps-stand-queue .gsq-actions button.reject { background: #3a1a1a; border-color: #f87171; color: #f87171; }
+  .gps-cycle-editor { display: grid; grid-template-columns: 100px 1fr 60px; gap: 6px; align-items: center; padding: 4px; background: #1a2332; margin-bottom: 4px; font-size: 10px; }
+  .gps-cycle-editor input { width: 60px; padding: 2px 4px; background: #0a0e14; border: 1px solid #2a3a4f; color: #9fb8c9; font-family: inherit; font-size: 10px; }
+  .gps-cycle-editor button { padding: 2px 6px; background: #1f3a2a; border: 1px solid #4ade80; color: #4ade80; cursor: pointer; font-family: inherit; font-size: 10px; }
+  .hire-candidate { background: #0a0e14; border: 1px solid #2a3a4f; padding: 10px; margin-bottom: 6px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+  .hire-candidate .hc-info { }
+  .hire-candidate .hc-name { color: #4ade80; font-weight: bold; font-size: 12px; }
+  .hire-candidate .hc-details { color: #6b7a8f; font-size: 10px; margin-top: 2px; }
+  .hire-candidate .hc-actions { display: flex; gap: 4px; }
+  .hire-candidate .hc-actions button { padding: 4px 10px; background: #1a2332; border: 1px solid #2a3a4f; color: #9fb8c9; cursor: pointer; font-family: inherit; font-size: 10px; }
+  .hire-candidate .hc-actions button.hire { background: #1f3a2a; border-color: #4ade80; color: #4ade80; }
+  .hire-candidate .hc-actions button.reject { background: #3a1a1a; border-color: #f87171; color: #f87171; }
+  .resizable-handle { position: absolute; top: 0; bottom: 0; width: 6px; cursor: col-resize; background: transparent; z-index: 50; }
+  .resizable-handle:hover { background: #4ade80; }
+  .resizable-handle.left-handle { left: 0; }
+  .resizable-handle.right-handle { right: 0; }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: #0a0e14; }
   ::-webkit-scrollbar-thumb { background: #2a3a4f; }
@@ -467,6 +509,7 @@
       <button id="mode-radar" class="active" onclick="setViewMode('radar')">📡 РАДАР</button>
       <button id="mode-del" onclick="setViewMode('del')">📋 DEL</button>
       <button id="mode-ops" onclick="setViewMode('ops')">🔧 OPS</button>
+      <button id="mode-gps" onclick="setViewMode('gps')">🚗 GPS</button>
       <button id="mode-split" onclick="setViewMode('split')">⬌ SPLIT</button>
     </div>
     <div class="sep"></div>
@@ -509,6 +552,7 @@
       </div>
       <div class="center-panel" id="del-panel"></div>
       <div class="center-panel" id="ops-panel"></div>
+      <div class="center-panel" id="gps-panel"></div>
     </div>
     <div class="right">
       <div class="tabs">
@@ -598,7 +642,7 @@
 
 <!-- HR MODAL -->
 <div class="modal-bg" id="modal-hr">
-  <div class="modal wide" style="width:1100px;">
+  <div class="modal xwide">
     <div class="modal-header">
       <h3>👥 ОТДЕЛ КАДРОВ · СОТРУДНИКИ АЭРОПОРТА ULLI</h3>
       <button onclick="closeHRModal()" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:18px">×</button>
@@ -708,6 +752,7 @@
           <div class="check-row"><input type="checkbox" id="s-tow" checked><label for="s-tow">Буксировщик</label></div>
           <div class="check-row"><input type="checkbox" id="s-tech" checked><label for="s-tech">Тех. персонал</label></div>
           <div class="check-row"><input type="checkbox" id="s-deice" checked><label for="s-deice">Антиобледенитель</label></div>
+          <div class="check-row"><input type="checkbox" id="s-security" checked><label for="s-security">Безопасность</label></div>
         </div>
       </div>
     </div>
@@ -754,7 +799,6 @@
 </div>
 
 <script>
-// ============ STATE ============
 const state = {
   paused: false,
   simTime: new Date('2026-12-02T08:00:00Z').getTime(),
@@ -769,14 +813,14 @@ const state = {
   maintenance: [],
   nextFlightNum: 100,
   nextACReg: 1,
-  modules: { del:true, gnd:true, twr:true, app:true, ctr:true, checkin:true, baggage:true, cargo:true, fuel:true, cleaning:true, catering:true, water:true, sewage:true, stairs:true, tow:true, tech:true, deice:true },
+  modules: { del:true, gnd:true, twr:true, app:true, ctr:true, checkin:true, baggage:true, cargo:true, fuel:true, cleaning:true, catering:true, water:true, sewage:true, stairs:true, tow:true, tech:true, deice:true, security:true },
   draggingDB: null, dragStartX:0, dragStartY:0, dragOffsetStartX:0, dragOffsetStartY:0,
   cmdPanelSignature: '',
   cmdPanelInteracting: false,
   requestCounter: 0,
   viewMode: 'radar',
   userRole: null,
-  economy: { enabled: true, balance: 5000000, revenue: 0, expenses: 0, prices: { landing:150000, takeoff:120000, parking:5000, fuel:85, cleaning:45000, catering:120000, cargo:250000 }, payroll: 0 },
+  economy: { enabled: true, balance: 5000000, revenue: 0, expenses: 0, prices: { landing:150000, takeoff:120000, parking:5000, fuel:85, cleaning:45000, catering:120000, cargo:250000, security:30000 }, payroll: 0 },
   runways: {
     '10L/28R': { status: 'OPEN', closeUntil: 0, closeReason: '', mode: 'BOTH' },
     '10R/28L': { status: 'OPEN', closeUntil: 0, closeReason: '', mode: 'BOTH' },
@@ -798,10 +842,8 @@ const state = {
   svcRequests: [],
   selectedStand: null,
   currentDoc: null,
-  // HR
   employees: [],
   hrSchedule: { mon:{start:8,end:20}, tue:{start:8,end:20}, wed:{start:8,end:20}, thu:{start:8,end:20}, fri:{start:8,end:20}, sat:{start:9,end:18}, sun:{start:9,end:18} },
-  // Sound
   soundEnabled: true,
   soundSettings: {
     request: { enabled: true, volume: 0.7 },
@@ -817,131 +859,11 @@ const state = {
   },
   lastAutoSave: 0,
   audioCtx: null,
+  gpsServices: [],
+  gpsStandQueues: {},
+  gpsCycles: {},
 };
 
-// ============ AUDIO SYSTEM ============
-function initAudio() {
-  if (!state.audioCtx) {
-    try { state.audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { state.soundEnabled = false; }
-  }
-}
-
-function playSound(type) {
-  if (!state.soundEnabled) return;
-  const s = state.soundSettings[type];
-  if (!s || !s.enabled) return;
-  initAudio();
-  if (!state.audioCtx) return;
-  const ctx = state.audioCtx;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  gain.gain.value = s.volume * 0.3;
-  
-  const configs = {
-    request: { freq: 880, duration: 0.15, type: 'square' },
-    approval: { freq: 660, duration: 0.2, type: 'sine' },
-    warning: { freq: 440, duration: 0.3, type: 'sawtooth' },
-    danger: { freq: 220, duration: 0.4, type: 'sawtooth' },
-    success: { freq: 523, duration: 0.25, type: 'sine' },
-    aircraft_spawn: { freq: 1200, duration: 0.1, type: 'sine' },
-    aircraft_land: { freq: 400, duration: 0.3, type: 'triangle' },
-    aircraft_takeoff: { freq: 600, duration: 0.3, type: 'triangle' },
-    handoff: { freq: 700, duration: 0.15, type: 'sine' },
-    bell: { freq: 1000, duration: 0.2, type: 'sine' },
-  };
-  const c = configs[type] || configs.bell;
-  osc.frequency.value = c.freq;
-  osc.type = c.type;
-  osc.start();
-  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + c.duration);
-  osc.stop(ctx.currentTime + c.duration);
-}
-
-// ============ HR SYSTEM ============
-const hrPositions = [
-  { id:'atc_twr', name:'Диспетчер КДП', rank:'senior', salary: 180000, minComp: 70, maxComp: 95 },
-  { id:'atc_app', name:'Диспетчер ПДП', rank:'senior', salary: 175000, minComp: 65, maxComp: 90 },
-  { id:'atc_gnd', name:'Диспетчер РД', rank:'middle', salary: 150000, minComp: 60, maxComp: 85 },
-  { id:'atc_ctr', name:'Диспетчер ОЦ', rank:'senior', salary: 170000, minComp: 65, maxComp: 90 },
-  { id:'del', name:'Диспетчер ДПП', rank:'middle', salary: 140000, minComp: 55, maxComp: 80 },
-  { id:'ops', name:'Оператор наземных служб', rank:'middle', salary: 95000, minComp: 50, maxComp: 75 },
-  { id:'fuel_tech', name:'Оператор ТЗ', rank:'junior', salary: 75000, minComp: 40, maxComp: 70 },
-  { id:'cleaner', name:'Специалист клининга', rank:'junior', salary: 55000, minComp: 30, maxComp: 60 },
-  { id:'catering', name:'Специалист кейтеринга', rank:'junior', salary: 60000, minComp: 35, maxComp: 65 },
-  { id:'baggage', name:'Грузчик багажа', rank:'junior', salary: 65000, minComp: 35, maxComp: 65 },
-  { id:'cargo', name:'Оператор грузового терминала', rank:'middle', salary: 90000, minComp: 50, maxComp: 75 },
-  { id:'tech_eng', name:'Инженер по ТО', rank:'senior', salary: 160000, minComp: 70, maxComp: 90 },
-  { id:'deice', name:'Оператор противообледенительной обработки', rank:'middle', salary: 85000, minComp: 45, maxComp: 70 },
-  { id:'security', name:'Инспектор СБ', rank:'middle', salary: 110000, minComp: 60, maxComp: 85 },
-  { id:'hr', name:'Специалист отдела кадров', rank:'middle', salary: 100000, minComp: 55, maxComp: 80 },
-  { id:'fire', name:'Спасатель ПСС', rank:'middle', salary: 95000, minComp: 55, maxComp: 80 },
-  { id:'medic', name:'Фельдшер', rank:'middle', salary: 85000, minComp: 50, maxComp: 75 },
-  { id:'driver', name:'Водитель спецтехники', rank:'junior', salary: 70000, minComp: 40, maxComp: 65 },
-];
-
-const hrFirstNames = ['Александр','Дмитрий','Максим','Сергей','Андрей','Алексей','Артём','Илья','Кирилл','Михаил','Никита','Роман','Егор','Арсений','Иван','Денис','Евгений','Тимофей','Владислав','Олег','Павел','Антон','Виктор','Григорий','Фёдор'];
-const hrLastNames = ['Иванов','Петров','Сидоров','Кузнецов','Попов','Соколов','Лебедев','Козлов','Новиков','Морозов','Волков','Соловьёв','Васильев','Зайцев','Павлов','Семёнов','Голубев','Виноградов','Богданов','Воробьёв','Фёдоров','Михайлов','Беляев','Тарасов','Белов'];
-const hrMiddleNames = ['Александрович','Дмитриевич','Сергеевич','Андреевич','Алексеевич','Иванович','Петрович','Николаевич','Владимирович','Михайлович'];
-const hrFemaleFirst = ['Анастасия','Мария','Анна','Виктория','Екатерина','Дарья','Софья','Полина','Алиса','Ксения','Ольга','Татьяна','Наталья','Ирина','Светлана','Елена'];
-const hrFemaleLast = ['Иванова','Петрова','Сидорова','Кузнецова','Попова','Соколова','Лебедева','Козлова','Новикова','Морозова','Волкова','Соловьёва','Васильева','Зайцева','Павлова'];
-const hrFemaleMiddle = ['Ивановна','Петровна','Сергеевна','Александровна','Дмитриевна','Андреевна','Алексеевна','Николаевна','Владимировна','Михайловна'];
-
-const hrReasonsFire = ['По собственному желанию','Сокращение штата','Нарушение трудовой дисциплины','Переход в другую организацию','Выход на пенсию','Неудовлетворительные результаты аттестации'];
-
-function generateEmployees() {
-  state.employees = [];
-  const baseDate = new Date('2020-01-01').getTime();
-  let empId = 1000;
-  
-  hrPositions.forEach(pos => {
-    const count = pos.id.startsWith('atc') ? randInt(3,5) : pos.id === 'ops' ? randInt(2,4) : randInt(1,3);
-    for (let i=0; i<count; i++) {
-      const isFemale = Math.random() > 0.5;
-      const firstName = isFemale ? pick(hrFemaleFirst) : pick(hrFirstNames);
-      const lastName = isFemale ? pick(hrFemaleLast) : pick(hrLastNames);
-      const middleName = isFemale ? pick(hrFemaleMiddle) : pick(hrMiddleNames);
-      const yob = randInt(1970, 2000);
-      const mob = randInt(1,12);
-      const dob = randInt(1,28);
-      const hireYear = randInt(2018, 2025);
-      const hireMonth = randInt(1,12);
-      const hireDay = randInt(1,28);
-      const hireDate = new Date(`${hireYear}-${String(hireMonth).padStart(2,'0')}-${String(hireDay).padStart(2,'0')}`).getTime();
-      const competence = randInt(pos.minComp, pos.maxComp);
-      const isFired = Math.random() < 0.08;
-      const isVacation = !isFired && Math.random() < 0.1;
-      
-      state.employees.push({
-        id: 'EMP-' + (empId++),
-        fullName: `${lastName} ${firstName} ${middleName}`,
-        position: pos.id,
-        positionName: pos.name,
-        rank: pos.rank,
-        salary: pos.salary + randInt(-10000, 10000),
-        competence: competence,
-        dob: `${String(dob).padStart(2,'0')}.${String(mob).padStart(2,'0')}.${yob}`,
-        hireDate: hireDate,
-        fireDate: isFired ? hireDate + randInt(180, 1500) * 86400000 : null,
-        fireReason: isFired ? pick(hrReasonsFire) : null,
-        status: isFired ? 'fired' : isVacation ? 'vacation' : 'active',
-        securityClearance: Math.random() > 0.15,
-        schedule: { ...state.hrSchedule },
-      });
-    }
-  });
-}
-
-function getActiveEmployees() {
-  return state.employees.filter(e => e.status === 'active');
-}
-
-function calculateMonthlyPayroll() {
-  return getActiveEmployees().reduce((sum, e) => sum + e.salary, 0);
-}
-
-// ============ AIRPORT LAYOUT ============
 const controllers = [
   { id:'DEL', name:'ULLI DEL · ДЕЛИВЕРИ', freq:'121.95', color:'#a78bfa', module:'del', role:'del' },
   { id:'GND', name:'ULLI GND · РУЛЕНИЕ', freq:'121.70', color:'#4ade80', module:'gnd', role:'atc' },
@@ -1121,7 +1043,6 @@ function rand(a,b){return a+Math.random()*(b-a);}
 function randInt(a,b){return Math.floor(rand(a,b+1));}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 
-// ============ ROLE SELECTION ============
 function selectRole(role) {
   state.selectedRole = role;
   document.querySelectorAll('.role-option').forEach(el => el.classList.remove('selected'));
@@ -1146,6 +1067,7 @@ function startWithRole() {
   if (state.userRole === 'atc') {
     document.getElementById('mode-del').style.display = 'none';
     document.getElementById('mode-ops').style.display = 'none';
+    document.getElementById('mode-gps').style.display = 'none';
     document.getElementById('mode-split').style.display = 'none';
     setViewMode('radar');
   } else if (state.userRole === 'del' || state.userRole === 'hr') {
@@ -1155,12 +1077,12 @@ function startWithRole() {
     setViewMode('radar');
   }
   generateEmployees();
+  initGPSServices();
   generateFlights();
   switchController(state.userRole === 'del' || state.userRole === 'hr' ? 'DEL' : 'TWR');
   requestAnimationFrame(loop);
 }
 
-// ============ PASSENGER / FLIGHT GENERATION ============
 function generatePassenger(id, seatNo) {
   const isFemale = Math.random() > 0.5;
   const firstName = isFemale ? pick(femaleFirst) : pick(maleFirst);
@@ -1216,10 +1138,15 @@ const serviceTypes = [
   { id:'deice', name:'Антиобледенитель', icon:'❄️', duration: 1200000, module:'deice', mandatory: false, category:'apron', price: 95000, forDeparture: true, forArrival: false, forCargo: false },
   { id:'cargo_load', name:'Погрузка груза', icon:'📦↓', duration: 3600000, module:'cargo', mandatory: true, category:'cargo', price: 150000, forDeparture: true, forArrival: false, forCargo: true },
   { id:'cargo_unload', name:'Выгрузка груза', icon:'📦↑', duration: 3000000, module:'cargo', mandatory: true, category:'cargo', price: 120000, forDeparture: false, forArrival: true, forCargo: true },
-  { id:'cargo_security', name:'Досмотр груза', icon:'🔒', duration: 1800000, module:'cargo', mandatory: true, category:'cargo', price: 80000, forDeparture: true, forArrival: false, forCargo: true },
+  { id:'cargo_security', name:'Досмотр груза', icon:'🔒', duration: 1800000, module:'security', mandatory: true, category:'cargo', price: 80000, forDeparture: true, forArrival: false, forCargo: true },
   { id:'cargo_customs', name:'Таможня груза', icon:'🛃', duration: 2400000, module:'cargo', mandatory: true, category:'cargo', price: 100000, forDeparture: true, forArrival: true, forCargo: true },
   { id:'cargo_storage', name:'Хранение на складе', icon:'🏭', duration: 7200000, module:'cargo', mandatory: false, category:'cargo', price: 50000, forDeparture: false, forArrival: true, forCargo: true },
   { id:'cargo_docs', name:'Оформление документов', icon:'📋', duration: 1200000, module:'cargo', mandatory: true, category:'cargo', price: 30000, forDeparture: true, forArrival: true, forCargo: true },
+  { id:'pax_security', name:'Досмотр пассажиров', icon:'🛂', duration: 1800000, module:'security', mandatory: true, category:'terminal', price: 0, forDeparture: true, forArrival: false, forCargo: false },
+  { id:'baggage_security', name:'Досмотр багажа', icon:'🔍', duration: 1200000, module:'security', mandatory: true, category:'terminal', price: 0, forDeparture: true, forArrival: false, forCargo: false },
+  { id:'metal_detector', name:'Металлоискатель (вход)', icon:'🚨', duration: 600000, module:'security', mandatory: true, category:'terminal', price: 0, forDeparture: true, forArrival: false, forCargo: false },
+  { id:'apron_security', name:'Безопасность перрона', icon:'👮', duration: 3600000, module:'security', mandatory: true, category:'apron', price: 0, forDeparture: true, forArrival: true, forCargo: true },
+  { id:'airfield_security', name:'Безопасность лётного поля', icon:'🛡', duration: 7200000, module:'security', mandatory: true, category:'apron', price: 0, forDeparture: true, forArrival: true, forCargo: true },
 ];
 
 function generateServicesForFlight(flight) {
@@ -1492,6 +1419,14 @@ function generateAutoServiceRequests(flight) {
     };
     flight.additionalRequests.push(svcReq);
     state.svcRequests.push(svcReq);
+    // GPS queue
+    if (!state.gpsStandQueues[flight.stand]) state.gpsStandQueues[flight.stand] = [];
+    state.gpsStandQueues[flight.stand].push({
+      flightCallsign: flight.callsign,
+      service: svcReq,
+      status: 'PENDING',
+      requestedAt: state.simTime,
+    });
   }
   if (numRequests > 0) {
     showToast('📨 ЗАПРОС ОТ БОРТА', `${flight.callsign} запросил доп. услуги (${numRequests})`, 'info');
@@ -1502,6 +1437,7 @@ function generateAutoServiceRequests(flight) {
 function generateFlights() {
   state.flights = [];
   state.svcRequests = [];
+  state.gpsStandQueues = {};
   const baseTime = state.simTime - 2*3600000;
   state.routes.forEach(r => {
     for (let i=0;i<r.count;i++) {
@@ -1798,6 +1734,8 @@ function updateAircraft(dt) {
           showToast('🛬 ПОСАДКА', `${ac.callsign} приземлился, рулит на ${stand.id}`, 'success');
           playSound('aircraft_land');
           if (state.economy.enabled) { state.economy.revenue += state.economy.prices.landing||150000; state.economy.balance += state.economy.prices.landing||150000; }
+          // GPS: запрос на обслуживание по прибытию
+          generateArrivalServiceRequests(ac.flight);
         }
         break;
       case 'TAXI_IN':
@@ -1822,6 +1760,41 @@ function updateAircraft(dt) {
     if (prevState !== ac.state) logEvent(ac, 'state', 'SYSTEM', `${prevState} → ${ac.state}`);
   });
   state.aircraft = state.aircraft.filter(a => a.state !== 'DONE');
+}
+
+function generateArrivalServiceRequests(flight) {
+  if (!flight.additionalRequests) flight.additionalRequests = [];
+  const isCargo = cabinLayouts[flight.acType]?.category === 'cargo';
+  const arrivalServices = serviceTypes.filter(s => s.forArrival && !s.mandatory && state.modules[s.module] && (isCargo ? s.forCargo : !s.forCargo));
+  const numRequests = randInt(1, 3);
+  const shuffled = [...arrivalServices].sort(() => Math.random() - 0.5);
+  const baseTime = state.simTime;
+  for (let i=0; i<numRequests && i<shuffled.length; i++) {
+    const st = shuffled[i];
+    const start = baseTime + randInt(0, 600000);
+    const svcReq = {
+      id: st.id + '_arr_' + i, name: st.name, icon: st.icon,
+      start, end: start + st.duration, duration: st.duration, originalDuration: st.duration,
+      status: 'REQUESTED', priority: 100 + i,
+      assignedTo: 'Бригада ' + randInt(1,8) + '-' + String.fromCharCode(65+randInt(0,3)),
+      mandatory: false, category: st.category,
+      requestedAt: state.simTime, approvedByDel: null,
+      price: st.price, stand: flight.stand || '—', flightCallsign: flight.callsign,
+    };
+    flight.additionalRequests.push(svcReq);
+    state.svcRequests.push(svcReq);
+    if (!state.gpsStandQueues[flight.stand]) state.gpsStandQueues[flight.stand] = [];
+    state.gpsStandQueues[flight.stand].push({
+      flightCallsign: flight.callsign,
+      service: svcReq,
+      status: 'PENDING',
+      requestedAt: state.simTime,
+    });
+  }
+  if (numRequests > 0) {
+    showToast('📨 ЗАПРОС ПО ПРИБЫТИЮ', `${flight.callsign} запросил обслуживание на стоянке ${flight.stand}`, 'info');
+    playSound('request');
+  }
 }
 
 function computeCurrentPosition(ac) {
@@ -1851,14 +1824,18 @@ function setViewMode(mode) {
   const radarContainer = document.getElementById('radar-container');
   const delPanel = document.getElementById('del-panel');
   const opsPanel = document.getElementById('ops-panel');
+  const gpsPanel = document.getElementById('gps-panel');
   radarContainer.style.display = 'none';
   delPanel.style.display = 'none';
   opsPanel.style.display = 'none';
+  gpsPanel.style.display = 'none';
   delPanel.classList.remove('active');
   opsPanel.classList.remove('active');
+  gpsPanel.classList.remove('active');
   if (mode === 'radar') radarContainer.style.display = 'block';
   else if (mode === 'del') { delPanel.style.display = 'block'; delPanel.classList.add('active'); delPanel.innerHTML = renderDelScheduleFull(); }
   else if (mode === 'ops') { opsPanel.style.display = 'block'; opsPanel.classList.add('active'); opsPanel.innerHTML = renderOpsScheduleFull(); }
+  else if (mode === 'gps') { gpsPanel.style.display = 'block'; gpsPanel.classList.add('active'); gpsPanel.innerHTML = renderGPSPanel(); }
   else if (mode === 'split') {
     delPanel.style.display = 'block'; opsPanel.style.display = 'block';
     delPanel.classList.add('active'); opsPanel.classList.add('active');
@@ -2267,7 +2244,6 @@ function renderCmdPanel(force) {
   else if (ctrl === 'CTR') panel.innerHTML = buildCTRPanel(ac);
   state.cmdPanelSignature = newSig;
   panel.querySelectorAll('[data-cmd]').forEach(btn => { btn.onclick = () => execCmd(btn.dataset.cmd, btn.dataset.val); });
-  // ИСПРАВЛЕНИЕ: увеличенная задержка для select
   panel.querySelectorAll('[data-action]').forEach(sel => {
     sel.onfocus = () => { state.cmdPanelInteracting = true; };
     sel.onblur = () => { setTimeout(() => { state.cmdPanelInteracting = false; }, 800); };
@@ -2468,8 +2444,11 @@ function buildTWRPanel(ac) {
     const tofCls = ac.takeoffCleared ? 'granted' : (reqCmds.has('twr_cleared_takeoff') ? 'pending-req' : '');
     html += `<div class="cmd-group"><div class="cmd-group-label">3. Взлёт</div>
       <div class="cmd-buttons"><button data-cmd="twr_cleared_takeoff" class="${tofCls}">${ac.takeoffCleared?'✓ CLEARED TOF':'⚠ CLEARED TAKEOFF'}</button><button data-cmd="twr_cancel_takeoff" class="danger">CANCEL TOF</button></div></div>`;
-    html += `<div class="cmd-group"><div class="cmd-group-label">4. Передача APP</div>
-      <div class="cmd-buttons"><button data-cmd="twr_contact_app" class="warn">CONTACT APP</button></div></div>`;
+    html += `<div class="cmd-group"><div class="cmd-group-label">4. Передача APP / REGION</div>
+      <div class="cmd-buttons">
+        <button data-cmd="twr_contact_app" class="warn">CONTACT APP</button>
+        <button data-cmd="twr_contact_region" class="warn">CONTACT REGION</button>
+      </div></div>`;
   } else {
     const landCls = ac.landingCleared ? 'granted' : (reqCmds.has('twr_cleared_land') ? 'pending-req' : '');
     html += `<div class="cmd-group"><div class="cmd-group-label">1. Посадка</div>
@@ -2677,6 +2656,7 @@ function execCmd(cmd, val) {
     case 'twr_cleared_takeoff': ac.takeoffCleared = true; grantRequest(ac, 'twr_cleared_takeoff'); logEvent(ac, 'cmd', 'TWR', '✓ CLEARED TOF'); break;
     case 'twr_cancel_takeoff': ac.takeoffCleared = false; if (ac.state === 'TAKEOFF') ac.gs = Math.max(80, ac.gs - 40); logEvent(ac, 'danger', 'TWR', 'CANCEL TOF'); break;
     case 'twr_contact_app': ac.handedOff = 'APP'; logEvent(ac, 'handoff', 'TWR→APP', 'Передача APP'); break;
+    case 'twr_contact_region': ac.state = 'DONE'; logEvent(ac, 'handoff', 'TWR→REGION', 'Передача в регион (выход из зоны)'); showToast('🌐 CONTACT REGION', `${ac.callsign} передан в смежный район`, 'info'); break;
     case 'twr_cleared_land': ac.landingCleared = true; grantRequest(ac, 'twr_cleared_land'); logEvent(ac, 'cmd', 'TWR', '✓ CLEARED LAND'); break;
     case 'twr_go_around': ac.landingCleared = false; ac.alt = 3000; ac.gs = 250; ac.state = 'CRUISE'; ac.stateTime = state.simTime; logEvent(ac, 'danger', 'TWR', 'GO AROUND'); break;
     case 'twr_vacate': if (ac.state === 'LANDING') { ac.state = 'TAXI_IN'; ac.stateTime = state.simTime; } logEvent(ac, 'cmd', 'TWR', 'VACATE'); break;
@@ -2695,12 +2675,7 @@ function execCmd(cmd, val) {
     case 'ctr_turn_l': { const hdg = parseInt(document.getElementById('ctr_hdg_input')?.value || ac.hdg); ac.assignedHdg = hdg; logEvent(ac, 'cmd', 'CTR', `L HDG ${hdg}`); break; }
     case 'ctr_turn_r': { const hdg = parseInt(document.getElementById('ctr_hdg_input')?.value || ac.hdg); ac.assignedHdg = hdg; logEvent(ac, 'cmd', 'CTR', `R HDG ${hdg}`); break; }
     case 'ctr_contact_app': ac.handedOff = 'APP'; logEvent(ac, 'handoff', 'CTR→APP', 'Передача APP'); break;
-    case 'ctr_contact_region': 
-      ac.state = 'DONE';
-      logEvent(ac, 'handoff', 'CTR→REGION', 'Передача на смежный РЦ (выход из зоны)');
-      showToast('🌐 CONTACT REGION', `${ac.callsign} передан в смежный район`, 'success');
-      playSound('handoff');
-      break;
+    case 'ctr_contact_region': ac.state = 'DONE'; logEvent(ac, 'handoff', 'CTR→REGION', 'Передача на смежный РЦ (выход из зоны)'); showToast('🌐 CONTACT REGION', `${ac.callsign} передан в смежный район`, 'info'); break;
   }
   state.cmdPanelSignature = '';
   renderCmdPanel(true);
@@ -2862,6 +2837,180 @@ function renderOpsScheduleFull() {
   return html;
 }
 
+// ============ GPS PANEL ============
+function initGPSServices() {
+  state.gpsServices = [];
+  const serviceDefs = [
+    { type: 'baggage', name: 'Багажная служба', icon: '🧳', count: 4, cycleTime: 1500000 },
+    { type: 'fuel', name: 'Топливозаправщик', icon: '⛽', count: 3, cycleTime: 1800000 },
+    { type: 'cleaning', name: 'Клининг', icon: '🧹', count: 3, cycleTime: 1500000 },
+    { type: 'catering', name: 'Кейтеринг', icon: '🍽', count: 2, cycleTime: 1800000 },
+    { type: 'water', name: 'Водозаправщик', icon: '💧', count: 2, cycleTime: 900000 },
+    { type: 'sewage', name: 'Фекальная машина', icon: '🚽', count: 1, cycleTime: 600000 },
+    { type: 'stairs', name: 'Трап', icon: '🪜', count: 4, cycleTime: 300000 },
+    { type: 'tow', name: 'Буксировщик', icon: '🚜', count: 2, cycleTime: 600000 },
+    { type: 'tech', name: 'Тех. обслуживание', icon: '🔧', count: 2, cycleTime: 2700000 },
+    { type: 'deice', name: 'Антиобледенитель', icon: '❄️', count: 2, cycleTime: 1200000 },
+    { type: 'security_pax', name: 'Досмотр пассажиров', icon: '🛂', count: 6, cycleTime: 1800000 },
+    { type: 'security_bag', name: 'Досмотр багажа', icon: '🔍', count: 4, cycleTime: 1200000 },
+    { type: 'security_metal', name: 'Металлоискатель', icon: '🚨', count: 3, cycleTime: 600000 },
+    { type: 'security_apron', name: 'Патруль перрона', icon: '👮', count: 4, cycleTime: 3600000 },
+    { type: 'security_field', name: 'Патруль лётного поля', icon: '🛡', count: 3, cycleTime: 7200000 },
+    { type: 'cargo', name: 'Грузовой терминал', icon: '📦', count: 3, cycleTime: 3600000 },
+  ];
+  serviceDefs.forEach(sd => {
+    for (let i=0; i<sd.count; i++) {
+      state.gpsServices.push({
+        id: sd.type + '_' + (i+1),
+        type: sd.type,
+        name: sd.name + ' #' + (i+1),
+        icon: sd.icon,
+        status: 'IDLE', // IDLE, DISPATCHED, EN_ROUTE, WORKING, RETURNING
+        assignedStand: null,
+        assignedFlight: null,
+        cycleTime: sd.cycleTime,
+        workStartTime: 0,
+        dispatchTime: 0,
+      });
+    }
+    state.gpsCycles[sd.type] = sd.cycleTime;
+  });
+}
+
+function renderGPSPanel() {
+  let html = `<div style="position:sticky; top:0; background:#0a0e14; z-index:20; padding-bottom:8px; border-bottom:1px solid #2a3a4f;">
+    <h3 style="color:#fbbf24; font-size:12px; letter-spacing:1px; margin-bottom:4px;">▸ GPS · ДИСПЕТЧЕР НАЗЕМНЫХ СЛУЖБ</h3>
+    <div style="color:#6b7a8f; font-size:10px;">Управление всеми перронными службами. Отправка к стоянкам, контроль циклов.</div>
+  </div>`;
+  
+  // Summary
+  const idleCount = state.gpsServices.filter(s => s.status === 'IDLE').length;
+  const busyCount = state.gpsServices.filter(s => s.status !== 'IDLE').length;
+  const pendingQueues = Object.values(state.gpsStandQueues).reduce((sum, q) => sum + q.length, 0);
+  
+  html += `<div class="ops-summary">
+    <div class="ops-summary-box"><div class="osb-val">${state.gpsServices.length}</div><div class="osb-label">ВСЕГО СЛУЖБ</div></div>
+    <div class="ops-summary-box"><div class="osb-val">${idleCount}</div><div class="osb-label">СВОБОДНЫ</div></div>
+    <div class="ops-summary-box warn"><div class="osb-val">${busyCount}</div><div class="osb-label">ЗАНЯТЫ</div></div>
+    <div class="ops-summary-box ${pendingQueues>0?'danger':''}"><div class="osb-val">${pendingQueues}</div><div class="osb-label">В ОЧЕРЕДИ</div></div>
+  </div>`;
+  
+  html += `<div class="gps-panel">`;
+  
+  // Left: Stand queues
+  html += `<div class="gps-section">
+    <h4>▸ ОЧЕРЕДИ НА СТОЯНКАХ</h4>`;
+  const activeStands = Object.entries(state.gpsStandQueues).filter(([standId, queue]) => queue.length > 0);
+  if (activeStands.length === 0) {
+    html += `<div style="color:#6b7a8f; padding:20px; text-align:center;">Нет активных запросов на стоянках</div>`;
+  } else {
+    activeStands.forEach(([standId, queue]) => {
+      const stand = airport.stands.find(s => s.id === standId);
+      html += `<div class="gps-stand-queue">
+        <div class="gsq-header">
+          <div class="gsq-cs">СТОЯНКА ${standId} ${stand ? '(перрон '+stand.apron+')' : ''}</div>
+          <div class="gsq-status">${queue.length} запрос(ов)</div>
+        </div>`;
+      queue.forEach((q, idx) => {
+        const svc = q.service;
+        html += `<div style="padding:4px; background:#0a0e14; margin-bottom:4px; font-size:10px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span style="color:#9fb8c9;">${svc.icon} ${svc.name} · ${q.flightCallsign}</span>
+            <span class="gsq-status ${q.status === 'ACTIVE' ? 'active' : q.status === 'DONE' ? 'done' : 'pending'}">${q.status}</span>
+          </div>
+          <div class="gsq-actions">
+            <button class="approve" onclick="gpsDispatchService('${standId}', ${idx})">ОТПРАВИТЬ</button>
+            <button class="reject" onclick="gpsCancelService('${standId}', ${idx})">ОТМЕНА</button>
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+    });
+  }
+  html += `</div>`;
+  
+  // Right: Services list
+  html += `<div class="gps-section">
+    <h4>▸ СЛУЖБЫ И ЦИКЛЫ</h4>`;
+  
+  const groupedByType = {};
+  state.gpsServices.forEach(s => {
+    if (!groupedByType[s.type]) groupedByType[s.type] = [];
+    groupedByType[s.type].push(s);
+  });
+  
+  Object.entries(groupedByType).forEach(([type, services]) => {
+    const cycleMin = Math.round((state.gpsCycles[type] || 1800000) / 60000);
+    html += `<div style="margin-bottom:8px;">
+      <div style="color:#60a5fa; font-size:10px; font-weight:bold; margin-bottom:4px;">${services[0].icon} ${services[0].name.split(' #')[0]} (цикл: <input type="number" value="${cycleMin}" min="1" max="120" style="width:50px; padding:2px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; font-family:inherit; font-size:10px;" onchange="updateGPSCycle('${type}', this.value)"> мин)</div>`;
+    services.forEach(s => {
+      const statusColor = s.status === 'IDLE' ? '#6b7a8f' : s.status === 'WORKING' ? '#4ade80' : s.status === 'EN_ROUTE' || s.status === 'DISPATCHED' ? '#fbbf24' : '#60a5fa';
+      const statusText = s.status === 'IDLE' ? 'СВОБОДНА' : s.status === 'WORKING' ? 'РАБОТАЕТ' : s.status === 'EN_ROUTE' ? 'В ПУТИ' : s.status === 'DISPATCHED' ? 'НАПРАВЛЕНА' : 'ВОЗВРАТ';
+      html += `<div class="gps-service-item">
+        <div class="gs-name">${s.name}</div>
+        <div class="gs-status ${s.status.toLowerCase()}">${statusText}${s.assignedStand ? ' → '+s.assignedStand : ''}</div>
+        <div style="color:#6b7a8f; font-size:9px;">${s.status !== 'IDLE' ? fmtDuration(state.simTime - (s.dispatchTime || state.simTime)) : '—'}</div>
+        <div>
+          ${s.status === 'IDLE' ? '' : `<button class="recall" onclick="gpsRecallService('${s.id}')">ОТЗЫВ</button>`}
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  
+  html += `</div></div>`;
+  return html;
+}
+
+function gpsDispatchService(standId, queueIdx) {
+  const queue = state.gpsStandQueues[standId];
+  if (!queue || !queue[queueIdx]) return;
+  const q = queue[queueIdx];
+  const serviceType = q.service.id.replace(/_arr_\d+$/, '').replace(/_\d+$/, '');
+  // Find idle service of this type
+  const svc = state.gpsServices.find(s => s.type === serviceType && s.status === 'IDLE');
+  if (!svc) {
+    showToast('⚠ НЕТ СВОБОДНЫХ СЛУЖБ', `Все ${serviceType} заняты`, 'warn');
+    return;
+  }
+  svc.status = 'DISPATCHED';
+  svc.assignedStand = standId;
+  svc.assignedFlight = q.flightCallsign;
+  svc.dispatchTime = state.simTime;
+  q.status = 'ACTIVE';
+  showToast('🚗 СЛУЖБА ОТПРАВЛЕНА', `${svc.name} → стоянка ${standId} для ${q.flightCallsign}`, 'info');
+  playSound('approval');
+  refreshPanels();
+}
+
+function gpsCancelService(standId, queueIdx) {
+  const queue = state.gpsStandQueues[standId];
+  if (!queue || !queue[queueIdx]) return;
+  const q = queue[queueIdx];
+  q.status = 'CANCELLED';
+  queue.splice(queueIdx, 1);
+  showToast('✗ ЗАПРОС ОТМЕНЁН', `${q.service.name} для ${q.flightCallsign}`, 'warn');
+  refreshPanels();
+}
+
+function gpsRecallService(svcId) {
+  const svc = state.gpsServices.find(s => s.id === svcId);
+  if (!svc) return;
+  svc.status = 'IDLE';
+  svc.assignedStand = null;
+  svc.assignedFlight = null;
+  showToast('↩ СЛУЖБА ОТОЗВАНА', svc.name, 'info');
+  refreshPanels();
+}
+
+function updateGPSCycle(type, minutes) {
+  state.gpsCycles[type] = parseInt(minutes) * 60000;
+  state.gpsServices.forEach(s => {
+    if (s.type === type) s.cycleTime = parseInt(minutes) * 60000;
+  });
+  showToast('⏱ ЦИКЛ ОБНОВЛЁН', `${type}: ${minutes} мин`, 'info');
+}
+
 function updateSvcTime(callsign, idx, field, value) {
   const f = state.flights.find(x => x.callsign === callsign);
   if (!f) return;
@@ -2926,6 +3075,7 @@ function delReapproveFlight(callsign) {
 function refreshPanels() {
   if (state.viewMode === 'del') setViewMode('del');
   else if (state.viewMode === 'ops') setViewMode('ops');
+  else if (state.viewMode === 'gps') setViewMode('gps');
   else if (state.viewMode === 'split') setViewMode('split');
   renderDelSchedule();
   renderSvcTab();
@@ -3130,6 +3280,800 @@ function renderDocsTab() {
   section.innerHTML = html;
 }
 
+function renderStandsTab() {
+  const section = document.getElementById('stands-section');
+  let html = `<h4>▸ СТОЯНКИ АЭРОПОРТА ULLI</h4>`;
+  html += `<div style="color:#6b7a8f; font-size:10px; margin-bottom:12px;">Клик по стоянке — подробная информация. Цвет: 🟢 свободна, 🟡 занята.</div>`;
+  Object.entries(apronStands).forEach(([apronId, apron]) => {
+    const apronStandsList = airport.stands.filter(s => s.apron === apronId);
+    const freeCount = apronStandsList.filter(s => !s.occupied).length;
+    const busyCount = apronStandsList.filter(s => s.occupied).length;
+    const apronClosed = state.aprons[apronId]?.status === 'CLOSED';
+    html += `<div class="apron-section">
+      <div class="apron-header" style="border-left-color:${apron.color};">
+        <div>
+          <div class="apron-name">${apron.name} ${apronClosed?'<span style="color:#f87171;">[ЗАКРЫТ]</span>':''}</div>
+          <div class="apron-desc">${apron.desc}</div>
+        </div>
+        <div class="apron-stats">
+          <span class="free">● ${freeCount} своб.</span> / 
+          <span class="busy">● ${busyCount} зан.</span> / 
+          Всего: ${apronStandsList.length}
+        </div>
+      </div>
+      <div class="stands-grid">`;
+    apronStandsList.forEach(s => {
+      const isOccupied = s.occupied;
+      const occupiedFlight = isOccupied ? state.flights.find(f => f.callsign === s.occupiedBy) : null;
+      let timerText = '';
+      if (isOccupied && occupiedFlight) {
+        if (occupiedFlight.isDeparture) {
+          const timeToDep = occupiedFlight.schedDep - state.simTime;
+          timerText = `Вылет: ${fmtHM(occupiedFlight.schedDep)} (${fmtCountdown(timeToDep).text})`;
+        } else {
+          timerText = `Прибыл: ${fmtHM(s.occupiedSince)}`;
+        }
+      } else if (s.occupiedUntil) {
+        timerText = `Освободилась: ${fmtHM(s.occupiedUntil)}`;
+      } else {
+        timerText = 'Свободна';
+      }
+      html += `<div class="stand-card ${isOccupied?'occupied':'free'}" onclick="openStandDetail('${s.id}')">
+        <div class="stand-id">${s.id}</div>
+        <div class="stand-type">${s.type === 'cargo' ? '📦 Груз' : s.type === 'business' ? '💼 Бизнес' : s.type === 'ga' ? '🚁 АОН' : '✈ Пасс'}</div>
+        ${isOccupied ? `<div class="stand-ac">${s.occupiedBy}</div><div class="stand-timer">${timerText}</div>` : `<div class="stand-ac" style="color:#4ade80;">СВОБОДНА</div>`}
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  section.innerHTML = html;
+}
+
+function openStandDetail(standId) {
+  const stand = airport.stands.find(s => s.id === standId);
+  if (!stand) return;
+  state.selectedStand = standId;
+  document.getElementById('sd-name').textContent = `СТОЯНКА ${standId}`;
+  const apronInfo = apronStands[stand.apron];
+  document.getElementById('sd-sub').textContent = `${apronInfo?.name || ''} · Тип: ${stand.type}`;
+  const body = document.getElementById('stand-detail-body');
+  const isOccupied = stand.occupied;
+  const occupiedFlight = isOccupied ? state.flights.find(f => f.callsign === stand.occupiedBy) : null;
+  const occupiedAC = isOccupied ? state.aircraft.find(a => a.callsign === stand.occupiedBy) : null;
+  let html = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">`;
+  html += `<div class="info-block"><div class="lbl">СТОЯНКА</div><div class="val">${stand.id}</div></div>`;
+  html += `<div class="info-block"><div class="lbl">ПЕРРОН</div><div class="val">${stand.apron} · ${apronInfo?.name||''}</div></div>`;
+  html += `<div class="info-block"><div class="lbl">ТИП</div><div class="val amber">${stand.type === 'cargo' ? 'ГРУЗОВАЯ' : stand.type === 'business' ? 'БИЗНЕС' : stand.type === 'ga' ? 'АОН' : 'ПАССАЖИРСКАЯ'}</div></div>`;
+  html += `<div class="info-block"><div class="lbl">СТАТУС</div><div class="val ${isOccupied?'amber':''}">${isOccupied ? 'ЗАНЯТА' : 'СВОБОДНА'}</div></div>`;
+  html += `</div>`;
+  if (isOccupied && occupiedFlight) {
+    html += `<div class="section-head">▸ ТЕКУЩЕЕ ВС</div>`;
+    html += `<div class="info-grid">
+      <div class="info-block"><div class="lbl">ПОЗЫВНОЙ</div><div class="val">${occupiedFlight.callsign}</div></div>
+      <div class="info-block"><div class="lbl">ТИП ВС</div><div class="val">${occupiedFlight.acType}</div></div>
+      <div class="info-block"><div class="lbl">РЕГИСТРАЦИЯ</div><div class="val">${occupiedFlight.acReg}</div></div>
+      <div class="info-block"><div class="lbl">РЕЙС</div><div class="val">${occupiedFlight.dep_icao} → ${occupiedFlight.arr_icao}</div></div>
+      <div class="info-block"><div class="lbl">ПЛАН. ВЫЛЕТ</div><div class="val amber">${fmtHM(occupiedFlight.schedDep)}</div></div>
+      <div class="info-block"><div class="lbl">СТАТУС DEL</div><div class="val amber">${occupiedFlight.deliveryStatus}</div></div>
+    </div>`;
+    if (occupiedAC) {
+      const timeOnStand = state.simTime - stand.occupiedSince;
+      html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #2a3a4f;">
+        <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ ТЕКУЩЕЕ СОСТОЯНИЕ</div>
+        <div style="font-size:11px;">Состояние: <span style="color:#4ade80;">${occupiedAC.state}</span></div>
+        <div style="font-size:11px;">На стоянке: <span style="color:#fbbf24;">${fmtDuration(timeOnStand)}</span></div>
+        <div style="font-size:11px;">Высота: <span style="color:#9fb8c9;">${Math.floor(occupiedAC.alt)} ft</span></div>
+        <div style="font-size:11px;">Топливо: <span style="color:#9fb8c9;">${Math.floor(occupiedFlight.fuel.current)} кг</span></div>
+      </div>`;
+    }
+    if (occupiedFlight.isDeparture) {
+      const timeToDep = occupiedFlight.schedDep - state.simTime;
+      const countdown = fmtCountdown(timeToDep);
+      html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #fbbf24;">
+        <div style="color:#fbbf24; font-size:11px; margin-bottom:4px;">▸ ДО ВЫЛЕТА</div>
+        <div class="countdown ${countdown.cls}" style="font-size:16px;">${countdown.text}</div>
+      </div>`;
+    }
+  } else if (stand.occupiedUntil) {
+    const timeSinceFree = state.simTime - stand.occupiedUntil;
+    html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #4ade80;">
+      <div style="color:#4ade80; font-size:11px; margin-bottom:4px;">▸ ОСВОБОДИЛАСЬ</div>
+      <div style="font-size:11px;">${fmtHM(stand.occupiedUntil)} (${fmtDuration(timeSinceFree)} назад)</div>
+    </div>`;
+  } else {
+    html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #4ade80;">
+      <div style="color:#4ade80; font-size:11px;">▸ СТОЯНКА СВОБОДНА И ГОТОВА К ПРИЁМУ ВС</div>
+    </div>`;
+  }
+  html += `<div class="section-head">▸ ИСТОРИЯ СТОЯНКИ</div>`;
+  if (stand.history && stand.history.length > 0) {
+    html += `<div style="max-height:200px; overflow-y:auto;">`;
+    stand.history.forEach(h => {
+      html += `<div class="stand-history-item">
+        <div class="sh-time">${fmtTime(h.time)}</div>
+        <div class="sh-ac">${h.type}</div>
+        <div class="sh-msg">${h.msg}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div style="color:#6b7a8f; padding:10px; text-align:center;">История пуста</div>`;
+  }
+  body.innerHTML = html;
+  document.getElementById('modal-stand').classList.add('show');
+}
+
+function closeStandModal() { state.selectedStand = null; document.getElementById('modal-stand').classList.remove('show'); }
+
+// ============ HR SYSTEM ============
+const hrPositions = [
+  { id:'atc_twr', name:'Диспетчер КДП', rank:'senior', salary: 180000, minComp: 70, maxComp: 95 },
+  { id:'atc_app', name:'Диспетчер ПДП', rank:'senior', salary: 175000, minComp: 65, maxComp: 90 },
+  { id:'atc_gnd', name:'Диспетчер РД', rank:'middle', salary: 150000, minComp: 60, maxComp: 85 },
+  { id:'atc_ctr', name:'Диспетчер ОЦ', rank:'senior', salary: 170000, minComp: 65, maxComp: 90 },
+  { id:'del', name:'Диспетчер ДПП', rank:'middle', salary: 140000, minComp: 55, maxComp: 80 },
+  { id:'ops', name:'Оператор наземных служб', rank:'middle', salary: 95000, minComp: 50, maxComp: 75 },
+  { id:'fuel_tech', name:'Оператор ТЗ', rank:'junior', salary: 75000, minComp: 40, maxComp: 70 },
+  { id:'cleaner', name:'Специалист клининга', rank:'junior', salary: 55000, minComp: 30, maxComp: 60 },
+  { id:'catering', name:'Специалист кейтеринга', rank:'junior', salary: 60000, minComp: 35, maxComp: 65 },
+  { id:'baggage', name:'Грузчик багажа', rank:'junior', salary: 65000, minComp: 35, maxComp: 65 },
+  { id:'cargo', name:'Оператор грузового терминала', rank:'middle', salary: 90000, minComp: 50, maxComp: 75 },
+  { id:'tech_eng', name:'Инженер по ТО', rank:'senior', salary: 160000, minComp: 70, maxComp: 90 },
+  { id:'deice', name:'Оператор противообледенительной обработки', rank:'middle', salary: 85000, minComp: 45, maxComp: 70 },
+  { id:'security', name:'Инспектор СБ', rank:'middle', salary: 110000, minComp: 60, maxComp: 85 },
+  { id:'hr', name:'Специалист отдела кадров', rank:'middle', salary: 100000, minComp: 55, maxComp: 80 },
+  { id:'fire', name:'Спасатель ПСС', rank:'middle', salary: 95000, minComp: 55, maxComp: 80 },
+  { id:'medic', name:'Фельдшер', rank:'middle', salary: 85000, minComp: 50, maxComp: 75 },
+  { id:'driver', name:'Водитель спецтехники', rank:'junior', salary: 70000, minComp: 40, maxComp: 65 },
+];
+
+const hrFirstNames = ['Александр','Дмитрий','Максим','Сергей','Андрей','Алексей','Артём','Илья','Кирилл','Михаил','Никита','Роман','Егор','Арсений','Иван','Денис','Евгений','Тимофей','Владислав','Олег','Павел','Антон','Виктор','Григорий','Фёдор'];
+const hrLastNames = ['Иванов','Петров','Сидоров','Кузнецов','Попов','Соколов','Лебедев','Козлов','Новиков','Морозов','Волков','Соловьёв','Васильев','Зайцев','Павлов','Семёнов','Голубев','Виноградов','Богданов','Воробьёв','Фёдоров','Михайлов','Беляев','Тарасов','Белов'];
+const hrMiddleNames = ['Александрович','Дмитриевич','Сергеевич','Андреевич','Алексеевич','Иванович','Петрович','Николаевич','Владимирович','Михайлович'];
+const hrFemaleFirst = ['Анастасия','Мария','Анна','Виктория','Екатерина','Дарья','Софья','Полина','Алиса','Ксения','Ольга','Татьяна','Наталья','Ирина','Светлана','Елена'];
+const hrFemaleLast = ['Иванова','Петрова','Сидорова','Кузнецова','Попова','Соколова','Лебедева','Козлова','Новикова','Морозова','Волкова','Соловьёва','Васильева','Зайцева','Павлова'];
+const hrFemaleMiddle = ['Ивановна','Петровна','Сергеевна','Александровна','Дмитриевна','Андреевна','Алексеевна','Николаевна','Владимировна','Михайловна'];
+const hrReasonsFire = ['По собственному желанию','Сокращение штата','Нарушение трудовой дисциплины','Переход в другую организацию','Выход на пенсию','Неудовлетворительные результаты аттестации'];
+
+function generateEmployees() {
+  state.employees = [];
+  let empId = 1000;
+  hrPositions.forEach(pos => {
+    const count = pos.id.startsWith('atc') ? randInt(3,5) : pos.id === 'ops' ? randInt(2,4) : randInt(1,3);
+    for (let i=0; i<count; i++) {
+      const isFemale = Math.random() > 0.5;
+      const firstName = isFemale ? pick(hrFemaleFirst) : pick(hrFirstNames);
+      const lastName = isFemale ? pick(hrFemaleLast) : pick(hrLastNames);
+      const middleName = isFemale ? pick(hrFemaleMiddle) : pick(hrMiddleNames);
+      const yob = randInt(1970, 2000);
+      const mob = randInt(1,12);
+      const dob = randInt(1,28);
+      const hireYear = randInt(2018, 2025);
+      const hireMonth = randInt(1,12);
+      const hireDay = randInt(1,28);
+      const hireDate = new Date(`${hireYear}-${String(hireMonth).padStart(2,'0')}-${String(hireDay).padStart(2,'0')}`).getTime();
+      const competence = randInt(pos.minComp, pos.maxComp);
+      const isFired = Math.random() < 0.08;
+      const isVacation = !isFired && Math.random() < 0.1;
+      state.employees.push({
+        id: 'EMP-' + (empId++),
+        fullName: `${lastName} ${firstName} ${middleName}`,
+        position: pos.id,
+        positionName: pos.name,
+        rank: pos.rank,
+        salary: pos.salary + randInt(-10000, 10000),
+        competence: competence,
+        dob: `${String(dob).padStart(2,'0')}.${String(mob).padStart(2,'0')}.${yob}`,
+        hireDate: hireDate,
+        fireDate: isFired ? hireDate + randInt(180, 1500) * 86400000 : null,
+        fireReason: isFired ? pick(hrReasonsFire) : null,
+        status: isFired ? 'fired' : isVacation ? 'vacation' : 'active',
+        securityClearance: Math.random() > 0.15,
+        schedule: { ...state.hrSchedule },
+        workedHours: randInt(80, 160),
+        overtimeHours: randInt(0, 20),
+      });
+    }
+  });
+}
+
+function getActiveEmployees() {
+  return state.employees.filter(e => e.status === 'active');
+}
+
+function calculateMonthlyPayroll() {
+  return getActiveEmployees().reduce((sum, e) => sum + e.salary, 0);
+}
+
+function showHRModal() {
+  document.getElementById('modal-hr').classList.add('show');
+  renderHRContent();
+}
+function closeHRModal() { document.getElementById('modal-hr').classList.remove('show'); }
+
+function renderHRContent() {
+  const content = document.getElementById('hr-modal-body');
+  const activeEmps = getActiveEmployees();
+  const totalPayroll = calculateMonthlyPayroll();
+  const totalEmps = state.employees.length;
+  const onVacation = state.employees.filter(e => e.status === 'vacation').length;
+  const fired = state.employees.filter(e => e.status === 'fired').length;
+  
+  let html = `<div class="hr-stats">
+    <div class="hr-stat"><div class="hr-val">${totalEmps}</div><div class="hr-label">ВСЕГО СОТРУДНИКОВ</div></div>
+    <div class="hr-stat"><div class="hr-val">${activeEmps.length}</div><div class="hr-label">АКТИВНЫХ</div></div>
+    <div class="hr-stat warn"><div class="hr-val">${onVacation}</div><div class="hr-label">В ОТПУСКЕ</div></div>
+    <div class="hr-stat danger"><div class="hr-val">${fired}</div><div class="hr-label">УВОЛЕНО</div></div>
+  </div>`;
+  
+  html += `<div class="econ-box" style="margin-bottom:16px;">
+    <span style="color:#6b7a8f; font-size:10px;">МЕСЯЧНЫЙ ФОНД ЗАРПЛАТ: </span>
+    <span class="val">${totalPayroll.toLocaleString('ru')} ₽</span>
+    <span style="color:#6b7a8f; font-size:10px; margin-left:10px;">ГОДОВОЙ: </span>
+    <span class="val">${(totalPayroll*12).toLocaleString('ru')} ₽</span>
+  </div>`;
+  
+  html += `<div class="section-head">▸ РЕЖИМ РАБОТЫ АЭРОПОРТА</div>`;
+  html += `<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin-bottom:16px;">`;
+  ['mon','tue','wed','thu','fri','sat','sun'].forEach(day => {
+    const sch = state.hrSchedule[day];
+    const dayNames = {mon:'ПН',tue:'ВТ',wed:'СР',thu:'ЧТ',fri:'ПТ',sat:'СБ',sun:'ВС'};
+    html += `<div style="background:#0a0e14; border:1px solid #2a3a4f; padding:6px; text-align:center;">
+      <div style="color:#fbbf24; font-size:10px; font-weight:bold;">${dayNames[day]}</div>
+      <input type="number" value="${sch.start}" min="0" max="23" style="width:40px; padding:2px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; font-family:inherit; font-size:10px; text-align:center;" onchange="updateSchedule('${day}','start',this.value)">
+      <span style="color:#6b7a8f; font-size:9px;">-</span>
+      <input type="number" value="${sch.end}" min="0" max="24" style="width:40px; padding:2px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; font-family:inherit; font-size:10px; text-align:center;" onchange="updateSchedule('${day}','end',this.value)">
+    </div>`;
+  });
+  html += `</div>`;
+  
+  html += `<div class="section-head">▸ ОТЧЁТ ПО ОТРАБОТАННОМУ ВРЕМЕНИ</div>`;
+  html += `<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:16px;">`;
+  const totalWorked = activeEmps.reduce((sum, e) => sum + e.workedHours, 0);
+  const totalOvertime = activeEmps.reduce((sum, e) => sum + e.overtimeHours, 0);
+  const avgComp = activeEmps.length > 0 ? Math.round(activeEmps.reduce((sum, e) => sum + e.competence, 0) / activeEmps.length) : 0;
+  html += `<div class="ops-summary-box"><div class="osb-val">${totalWorked}ч</div><div class="osb-label">ОТРАБОТАНО</div></div>`;
+  html += `<div class="ops-summary-box warn"><div class="osb-val">${totalOvertime}ч</div><div class="osb-label">СВЕРХУРОЧНЫЕ</div></div>`;
+  html += `<div class="ops-summary-box"><div class="osb-val">${avgComp}%</div><div class="osb-label">СР. КОМПЕТЕНЦИЯ</div></div>`;
+  html += `</div>`;
+  
+  html += `<div class="section-head">▸ СПИСОК СОТРУДНИКОВ</div>`;
+  html += `<div style="margin-bottom:10px;"><input type="text" id="hr_search" placeholder="Поиск по ФИО или должности..." oninput="filterEmployees()" style="width:100%; padding:6px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; font-family:inherit;"></div>`;
+  html += `<div id="hr-employee-list">`;
+  state.employees.forEach((emp, idx) => {
+    const rankClass = emp.rank === 'senior' ? 'senior' : emp.rank === 'chief' ? 'chief' : '';
+    const rankLabel = emp.rank === 'senior' ? 'СТАРШИЙ' : emp.rank === 'chief' ? 'ВЕДУЩИЙ' : 'СПЕЦИАЛИСТ';
+    const hireDate = new Date(emp.hireDate);
+    const hireStr = `${String(hireDate.getUTCDate()).padStart(2,'0')}.${String(hireDate.getUTCMonth()+1).padStart(2,'0')}.${hireDate.getUTCFullYear()}`;
+    html += `<div class="employee-card" data-emp-idx="${idx}" onclick="showEmployeeDetail(${idx})">
+      <div class="emp-header">
+        <div>
+          <span class="emp-rank ${rankClass}">${rankLabel}</span>
+          <span class="emp-name">${emp.fullName}</span>
+        </div>
+        <span class="emp-status ${emp.status}">${emp.status === 'active' ? 'АКТИВЕН' : emp.status === 'vacation' ? 'ОТПУСК' : 'УВОЛЕН'}</span>
+      </div>
+      <div class="emp-position">${emp.positionName} · Таб. №${emp.id}</div>
+      <div class="emp-details">
+        <div>Д.Р.: <span>${emp.dob}</span></div>
+        <div>Принят: <span>${hireStr}</span></div>
+        <div>Компетенция: <span style="color:${emp.competence>80?'#4ade80':emp.competence>60?'#fbbf24':'#f87171'};">${emp.competence}%</span></div>
+        <div>Зарплата: <span>${emp.salary.toLocaleString('ru')} ₽</span></div>
+        <div>Отработано: <span>${emp.workedHours}ч</span></div>
+        <div>Сверхурочные: <span>${emp.overtimeHours}ч</span></div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  
+  html += `<div class="section-head">▸ НАЙМ СОТРУДНИКОВ</div>`;
+  html += `<div style="margin-bottom:10px;"><button onclick="generateCandidates()" style="padding:6px 16px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">🔄 СГЕНЕРИРОВАТЬ КАНДИДАТОВ</button></div>`;
+  html += `<div id="hr-candidates-list"></div>`;
+  
+  content.innerHTML = html;
+}
+
+function updateSchedule(day, field, value) {
+  state.hrSchedule[day][field] = parseInt(value);
+  showToast('📅 ГРАФИК ОБНОВЛЁН', `${day.toUpperCase()} ${field}: ${value}`, 'info');
+}
+
+function filterEmployees() {
+  const search = document.getElementById('hr_search')?.value.toLowerCase() || '';
+  document.querySelectorAll('.employee-card').forEach(card => {
+    const idx = parseInt(card.dataset.empIdx);
+    const emp = state.employees[idx];
+    const match = emp.fullName.toLowerCase().includes(search) || emp.positionName.toLowerCase().includes(search);
+    card.style.display = match ? 'block' : 'none';
+  });
+}
+
+function generateCandidates() {
+  const candidates = [];
+  const vacantPositions = hrPositions.filter(pos => {
+    const currentCount = state.employees.filter(e => e.position === pos.id && e.status === 'active').length;
+    return currentCount < 3;
+  });
+  if (vacantPositions.length === 0) {
+    document.getElementById('hr-candidates-list').innerHTML = '<div style="color:#6b7a8f; padding:10px;">Нет вакантных должностей</div>';
+    return;
+  }
+  const numCandidates = Math.min(5, vacantPositions.length);
+  const shuffled = [...vacantPositions].sort(() => Math.random() - 0.5);
+  for (let i=0; i<numCandidates; i++) {
+    const pos = shuffled[i];
+    const isFemale = Math.random() > 0.5;
+    const firstName = isFemale ? pick(hrFemaleFirst) : pick(hrFirstNames);
+    const lastName = isFemale ? pick(hrFemaleLast) : pick(hrLastNames);
+    const middleName = isFemale ? pick(hrFemaleMiddle) : pick(hrMiddleNames);
+    const yob = randInt(1980, 2000);
+    const mob = randInt(1,12);
+    const dob = randInt(1,28);
+    const competence = randInt(50, 95);
+    const expectedSalary = pos.salary + randInt(-15000, 15000);
+    candidates.push({
+      fullName: `${lastName} ${firstName} ${middleName}`,
+      position: pos.id,
+      positionName: pos.name,
+      rank: pos.rank,
+      expectedSalary: expectedSalary,
+      competence: competence,
+      dob: `${String(dob).padStart(2,'0')}.${String(mob).padStart(2,'0')}.${yob}`,
+      experience: randInt(1, 15),
+      securityClearance: Math.random() > 0.3,
+    });
+  }
+  const list = document.getElementById('hr-candidates-list');
+  list.innerHTML = candidates.map((c, idx) => {
+    const rankClass = c.rank === 'senior' ? 'senior' : c.rank === 'chief' ? 'chief' : '';
+    const rankLabel = c.rank === 'senior' ? 'СТАРШИЙ' : c.rank === 'chief' ? 'ВЕДУЩИЙ' : 'СПЕЦИАЛИСТ';
+    return `<div class="hire-candidate">
+      <div class="hc-info">
+        <div class="hc-name">${c.fullName} <span class="emp-rank ${rankClass}">${rankLabel}</span></div>
+        <div class="hc-details">${c.positionName} · Опыт: ${c.experience} лет · Компетенция: <span style="color:${c.competence>80?'#4ade80':c.competence>60?'#fbbf24':'#f87171'};">${c.competence}%</span></div>
+        <div class="hc-details">Д.Р.: ${c.dob} · Ожидаемая ЗП: ${c.expectedSalary.toLocaleString('ru')} ₽ · СБ: ${c.securityClearance ? '✓' : '✗'}</div>
+      </div>
+      <div class="hc-actions">
+        <button class="hire" onclick="hireCandidate(${idx})">НАНЯТЬ</button>
+        <button class="reject" onclick="rejectCandidate(${idx})">ОТКЛОНИТЬ</button>
+      </div>
+    </div>`;
+  }).join('');
+  window._candidates = candidates;
+}
+
+function hireCandidate(idx) {
+  const c = window._candidates[idx];
+  if (!c) return;
+  const empId = 1000 + state.employees.length;
+  const hireDate = state.simTime;
+  state.employees.push({
+    id: 'EMP-' + empId,
+    fullName: c.fullName,
+    position: c.position,
+    positionName: c.positionName,
+    rank: c.rank,
+    salary: c.expectedSalary,
+    competence: c.competence,
+    dob: c.dob,
+    hireDate: hireDate,
+    fireDate: null,
+    fireReason: null,
+    status: 'active',
+    securityClearance: c.securityClearance,
+    schedule: { ...state.hrSchedule },
+    workedHours: 0,
+    overtimeHours: 0,
+  });
+  showToast('✓ СОТРУДНИК НАНЯТ', `${c.fullName} — ${c.positionName}`, 'success');
+  renderHRContent();
+}
+
+function rejectCandidate(idx) {
+  if (!window._candidates) return;
+  window._candidates.splice(idx, 1);
+  generateCandidates();
+  showToast('✗ КАНДИДАТ ОТКЛОНЁН', '', 'warn');
+}
+
+function showEmployeeDetail(idx) {
+  const emp = state.employees[idx];
+  if (!emp) return;
+  const rankLabel = emp.rank === 'senior' ? 'СТАРШИЙ СПЕЦИАЛИСТ' : emp.rank === 'chief' ? 'ВЕДУЩИЙ СПЕЦИАЛИСТ' : 'СПЕЦИАЛИСТ';
+  const hireDate = new Date(emp.hireDate);
+  const hireStr = `${String(hireDate.getUTCDate()).padStart(2,'0')}.${String(hireDate.getUTCMonth()+1).padStart(2,'0')}.${hireDate.getUTCFullYear()}`;
+  const content = document.getElementById('hr-modal-body');
+  let html = `<div style="padding:16px;">
+    <div style="color:#4ade80; font-size:18px; font-weight:bold; margin-bottom:4px;">${emp.fullName}</div>
+    <div style="color:#fbbf24; font-size:12px; margin-bottom:12px;">${emp.positionName} · Таб. №${emp.id}</div>
+    <div class="info-grid" style="margin-bottom:16px;">
+      <div class="info-block"><div class="lbl">РАНГ</div><div class="val">${rankLabel}</div></div>
+      <div class="info-block"><div class="lbl">КОМПЕТЕНЦИЯ</div><div class="val amber">${emp.competence}%</div></div>
+      <div class="info-block"><div class="lbl">ЗАРПЛАТА</div><div class="val">${emp.salary.toLocaleString('ru')} ₽/мес</div></div>
+      <div class="info-block"><div class="lbl">СТАТУС</div><div class="val ${emp.status==='active'?'amber':''}">${emp.status === 'active' ? 'АКТИВЕН' : emp.status === 'vacation' ? 'В ОТПУСКЕ' : 'УВОЛЕН'}</div></div>
+      <div class="info-block"><div class="lbl">ДАТА РОЖДЕНИЯ</div><div class="val">${emp.dob}</div></div>
+      <div class="info-block"><div class="lbl">ПРИНЯТ НА РАБОТУ</div><div class="val">${hireStr}</div></div>
+      <div class="info-block"><div class="lbl">ОТРАБОТАНО</div><div class="val">${emp.workedHours}ч</div></div>
+      <div class="info-block"><div class="lbl">СВЕРХУРОЧНЫЕ</div><div class="val amber">${emp.overtimeHours}ч</div></div>
+    </div>
+    ${emp.fireDate ? `<div style="padding:8px; background:#3a1a1a; border:1px solid #f87171; margin-bottom:12px;">
+      <div style="color:#f87171; font-weight:bold;">УВОЛЕН: ${fmtHM(emp.fireDate)}</div>
+      <div style="color:#9fb8c9; font-size:11px; margin-top:4px;">Причина: ${emp.fireReason}</div>
+    </div>` : ''}
+    <div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:12px;">
+      <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ ДОПУСК СБ</div>
+      <div style="font-size:11px;">Служба безопасности: <span style="color:${emp.securityClearance?'#4ade80':'#f87171'}; font-weight:bold;">${emp.securityClearance ? '✓ ДОПУСК ПОЛУЧЕН' : '✗ ДОПУСК ОЖИДАЕТ'}</span></div>
+    </div>
+    <div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:12px;">
+      <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ ГРАФИК РАБОТЫ</div>
+      ${Object.entries(emp.schedule).map(([day, sch]) => {
+        const dayNames = {mon:'ПН',tue:'ВТ',wed:'СР',thu:'ЧТ',fri:'ПТ',sat:'СБ',sun:'ВС'};
+        return `<div style="font-size:11px; padding:2px 0;">${dayNames[day]}: ${String(sch.start).padStart(2,'0')}:00 - ${String(sch.end).padStart(2,'0')}:00</div>`;
+      }).join('')}
+    </div>
+    <div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:12px;">
+      <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ РЕДАКТИРОВАТЬ ЗАРПЛАТУ</div>
+      <div class="inline-cmd">
+        <label>Зарплата (₽):</label>
+        <input type="number" id="emp_salary_edit" value="${emp.salary}" min="30000" max="500000" step="5000">
+        <button onclick="updateEmployeeSalary(${idx})">СОХРАНИТЬ</button>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      ${emp.status === 'active' ? `<button onclick="sendEmployeeOnVacation(${idx})" style="padding:6px 12px; background:#3a2a0a; border:1px solid #fbbf24; color:#fbbf24; cursor:pointer; font-family:inherit;">ОТПУСК</button>` : ''}
+      ${emp.status === 'vacation' ? `<button onclick="returnEmployeeFromVacation(${idx})" style="padding:6px 12px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">ВЕРНУТЬ</button>` : ''}
+      ${emp.status !== 'fired' ? `<button onclick="fireEmployee(${idx})" style="padding:6px 12px; background:#3a1a1a; border:1px solid #f87171; color:#f87171; cursor:pointer; font-family:inherit;">УВОЛИТЬ</button>` : ''}
+      <button onclick="renderHRContent()" style="padding:6px 12px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">НАЗАД</button>
+    </div>
+  </div>`;
+  content.innerHTML = html;
+}
+
+function updateEmployeeSalary(idx) {
+  const newSalary = parseInt(document.getElementById('emp_salary_edit')?.value);
+  if (newSalary && newSalary >= 30000 && newSalary <= 500000) {
+    state.employees[idx].salary = newSalary;
+    showToast('💰 ЗАРПЛАТА ОБНОВЛЕНА', `${state.employees[idx].fullName}: ${newSalary.toLocaleString('ru')} ₽`, 'success');
+    showEmployeeDetail(idx);
+  }
+}
+
+function sendEmployeeOnVacation(idx) {
+  state.employees[idx].status = 'vacation';
+  showToast('🏖 ОТПУСК', `${state.employees[idx].fullName} отправлен в отпуск`, 'info');
+  renderHRContent();
+}
+
+function returnEmployeeFromVacation(idx) {
+  state.employees[idx].status = 'active';
+  showToast('✓ ВОЗВРАТ', `${state.employees[idx].fullName} вернулся из отпуска`, 'success');
+  renderHRContent();
+}
+
+function fireEmployee(idx) {
+  const reason = prompt('Причина увольнения:', 'По собственному желанию');
+  if (reason === null) return;
+  state.employees[idx].status = 'fired';
+  state.employees[idx].fireDate = state.simTime;
+  state.employees[idx].fireReason = reason;
+  showToast('✗ УВОЛЕН', `${state.employees[idx].fullName}: ${reason}`, 'warn');
+  renderHRContent();
+}
+
+// ============ SOUND SYSTEM ============
+function initAudio() {
+  if (!state.audioCtx) {
+    try { state.audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { state.soundEnabled = false; }
+  }
+}
+
+function playSound(type) {
+  if (!state.soundEnabled) return;
+  const s = state.soundSettings[type];
+  if (!s || !s.enabled) return;
+  initAudio();
+  if (!state.audioCtx) return;
+  const ctx = state.audioCtx;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  gain.gain.value = s.volume * 0.3;
+  const configs = {
+    request: { freq: 880, duration: 0.15, type: 'square' },
+    approval: { freq: 660, duration: 0.2, type: 'sine' },
+    warning: { freq: 440, duration: 0.3, type: 'sawtooth' },
+    danger: { freq: 220, duration: 0.4, type: 'sawtooth' },
+    success: { freq: 523, duration: 0.25, type: 'sine' },
+    aircraft_spawn: { freq: 1200, duration: 0.1, type: 'sine' },
+    aircraft_land: { freq: 400, duration: 0.3, type: 'triangle' },
+    aircraft_takeoff: { freq: 600, duration: 0.3, type: 'triangle' },
+    handoff: { freq: 700, duration: 0.15, type: 'sine' },
+    bell: { freq: 1000, duration: 0.2, type: 'sine' },
+  };
+  const c = configs[type] || configs.bell;
+  osc.frequency.value = c.freq;
+  osc.type = c.type;
+  osc.start();
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + c.duration);
+  osc.stop(ctx.currentTime + c.duration);
+}
+
+function showSoundModal() {
+  document.getElementById('modal-sound').classList.add('show');
+  renderSoundContent();
+}
+function closeSoundModal() { document.getElementById('modal-sound').classList.remove('show'); }
+
+function renderSoundContent() {
+  const content = document.getElementById('sound-modal-body');
+  const soundLabels = {
+    request: '📨 Запрос от борта',
+    approval: '✓ Разрешение получено',
+    warning: '⚠ Предупреждение',
+    danger: '🚨 Опасность / Go-around',
+    success: '✅ Успешное действие',
+    aircraft_spawn: '✈ Появление борта на радаре',
+    aircraft_land: '🛬 Посадка',
+    aircraft_takeoff: '🛫 Взлёт',
+    handoff: '🔄 Передача между диспетчерами',
+    bell: '🔔 Уведомление',
+  };
+  let html = `<div style="margin-bottom:12px;">
+    <div class="check-row"><input type="checkbox" id="sound_master" ${state.soundEnabled?'checked':''} onchange="toggleMasterSound()"><label for="sound_master" style="font-weight:bold; color:#fbbf24;">ЗВУКИ ВКЛЮЧЕНЫ</label></div>
+  </div>`;
+  html += `<div class="section-head">▸ НАСТРОЙКИ ЗВУКОВ</div>`;
+  Object.entries(state.soundSettings).forEach(([key, s]) => {
+    html += `<div class="sound-item">
+      <input type="checkbox" ${s.enabled?'checked':''} onchange="toggleSound('${key}', this.checked)">
+      <label>${soundLabels[key] || key}</label>
+      <input type="range" min="0" max="1" step="0.1" value="${s.volume}" onchange="setSoundVolume('${key}', this.value)">
+      <button onclick="testSound('${key}')">▶ ТЕСТ</button>
+    </div>`;
+  });
+  html += `<div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
+    <button onclick="closeSoundModal()" style="padding:6px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">ЗАКРЫТЬ</button>
+  </div>`;
+  content.innerHTML = html;
+}
+
+function toggleMasterSound() {
+  state.soundEnabled = document.getElementById('sound_master').checked;
+  if (state.soundEnabled) initAudio();
+}
+
+function toggleSound(key, enabled) {
+  state.soundSettings[key].enabled = enabled;
+}
+
+function setSoundVolume(key, volume) {
+  state.soundSettings[key].volume = parseFloat(volume);
+}
+
+function testSound(key) {
+  playSound(key);
+}
+
+// ============ SAVE/LOAD ============
+function showSaveModal() {
+  document.getElementById('modal-save').classList.add('show');
+  renderSaveContent();
+}
+function closeSaveModal() { document.getElementById('modal-save').classList.remove('show'); }
+
+function renderSaveContent() {
+  const content = document.getElementById('save-modal-body');
+  const lastSave = state.lastAutoSave ? fmtTime(state.lastAutoSave) : 'никогда';
+  content.innerHTML = `
+    <div style="padding:12px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:12px;">
+      <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ АВТОСОХРАНЕНИЕ</div>
+      <div style="font-size:11px; color:#9fb8c9;">Последнее автосохранение: <span style="color:#4ade80;">${lastSave}</span></div>
+      <div style="font-size:10px; color:#6b7a8f; margin-top:4px;">Автосохранение происходит каждые 10 минут симуляционного времени в формате JSON.</div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+      <button onclick="manualSave()" style="padding:8px 16px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">💾 СОХРАНИТЬ ИГРУ (JSON)</button>
+      <button onclick="document.getElementById('load-file-input').click()" style="padding:8px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">📂 ЗАГРУЗИТЬ ИГРУ</button>
+      <input type="file" id="load-file-input" accept=".json" style="display:none;" onchange="loadGameFromFile(event)">
+      <button onclick="exportHistory()" style="padding:8px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">📜 ЭКСПОРТ ИСТОРИИ</button>
+    </div>
+    <div class="section-head">▸ СОХРАНЁННЫЕ ИГРЫ В LOCALSTORAGE</div>
+    <div id="saved-games-list"></div>
+  `;
+  renderSavedGamesList();
+}
+
+function renderSavedGamesList() {
+  const list = document.getElementById('saved-games-list');
+  if (!list) return;
+  const keys = Object.keys(localStorage).filter(k => k.startsWith('ulli_save_'));
+  if (keys.length === 0) {
+    list.innerHTML = '<div style="color:#6b7a8f; padding:10px;">Нет сохранённых игр</div>';
+    return;
+  }
+  list.innerHTML = keys.map(k => {
+    try {
+      const data = JSON.parse(localStorage.getItem(k));
+      const date = new Date(data.timestamp).toLocaleString('ru');
+      return `<div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="color:#4ade80; font-weight:bold;">${k.replace('ulli_save_','')}</div>
+          <div style="color:#6b7a8f; font-size:10px;">${date}</div>
+        </div>
+        <div style="display:flex; gap:4px;">
+          <button onclick="loadSavedGame('${k}')" style="padding:4px 10px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit; font-size:10px;">ЗАГРУЗИТЬ</button>
+          <button onclick="deleteSavedGame('${k}')" style="padding:4px 10px; background:#3a1a1a; border:1px solid #f87171; color:#f87171; cursor:pointer; font-family:inherit; font-size:10px;">УДАЛИТЬ</button>
+        </div>
+      </div>`;
+    } catch(e) { return ''; }
+  }).join('');
+}
+
+function manualSave() {
+  const name = prompt('Название сохранения:', 'save_' + new Date().toISOString().slice(0,10));
+  if (!name) return;
+  const saveData = collectSaveData();
+  localStorage.setItem('ulli_save_' + name, JSON.stringify(saveData));
+  downloadSaveFile(saveData, name);
+  showToast('💾 ИГРА СОХРАНЕНА', name, 'success');
+  renderSaveContent();
+}
+
+function collectSaveData() {
+  return {
+    timestamp: Date.now(),
+    simTime: state.simTime,
+    simRate: state.simRate,
+    activeController: state.activeController,
+    activeView: state.activeView,
+    selectedAC: state.selectedAC,
+    aircraft: state.aircraft.map(a => ({...a, _hist: undefined})),
+    flights: state.flights,
+    routes: state.routes,
+    maintenance: state.maintenance,
+    nextFlightNum: state.nextFlightNum,
+    nextACReg: state.nextACReg,
+    activeRunway: state.activeRunway,
+    runwayDirection: state.runwayDirection,
+    modules: state.modules,
+    economy: state.economy,
+    runways: state.runways,
+    aprons: state.aprons,
+    metar: state.metar,
+    employees: state.employees,
+    hrSchedule: state.hrSchedule,
+    soundSettings: state.soundSettings,
+    soundEnabled: state.soundEnabled,
+    userRole: state.userRole,
+    svcRequests: state.svcRequests,
+    requestCounter: state.requestCounter,
+    gpsCycles: state.gpsCycles,
+    stands: airport.stands.map(s => ({id:s.id, occupied:s.occupied, occupiedBy:s.occupiedBy, occupiedSince:s.occupiedSince, occupiedUntil:s.occupiedUntil, history:s.history})),
+  };
+}
+
+function downloadSaveFile(data, name) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ulli_save_${name}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function loadSavedGame(key) {
+  const data = localStorage.getItem(key);
+  if (!data) return;
+  if (!confirm('Загрузить сохранение? Текущий прогресс будет потерян.')) return;
+  applySaveData(JSON.parse(data));
+  closeSaveModal();
+  showToast('📂 ИГРА ЗАГРУЖЕНА', key, 'success');
+}
+
+function loadGameFromFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      applySaveData(data);
+      closeSaveModal();
+      showToast('📂 ИГРА ЗАГРУЖЕНА', file.name, 'success');
+    } catch(err) {
+      alert('Ошибка загрузки файла: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function applySaveData(data) {
+  state.simTime = data.simTime;
+  state.simRate = data.simRate || 60;
+  state.activeController = data.activeController;
+  state.activeView = data.activeView;
+  state.selectedAC = data.selectedAC;
+  state.aircraft = data.aircraft || [];
+  state.flights = data.flights || [];
+  state.routes = data.routes || [];
+  state.maintenance = data.maintenance || [];
+  state.nextFlightNum = data.nextFlightNum || 100;
+  state.nextACReg = data.nextACReg || 1;
+  state.activeRunway = data.activeRunway || '10L';
+  state.runwayDirection = data.runwayDirection || '10';
+  state.modules = data.modules || state.modules;
+  state.economy = data.economy || state.economy;
+  state.runways = data.runways || state.runways;
+  state.aprons = data.aprons || state.aprons;
+  state.metar = data.metar || state.metar;
+  state.employees = data.employees || [];
+  state.hrSchedule = data.hrSchedule || state.hrSchedule;
+  state.soundSettings = data.soundSettings || state.soundSettings;
+  state.soundEnabled = data.soundEnabled !== undefined ? data.soundEnabled : true;
+  state.userRole = data.userRole;
+  state.svcRequests = data.svcRequests || [];
+  state.requestCounter = data.requestCounter || 0;
+  state.gpsCycles = data.gpsCycles || {};
+  if (data.stands) {
+    data.stands.forEach(ds => {
+      const s = airport.stands.find(x => x.id === ds.id);
+      if (s) {
+        s.occupied = ds.occupied;
+        s.occupiedBy = ds.occupiedBy;
+        s.occupiedSince = ds.occupiedSince;
+        s.occupiedUntil = ds.occupiedUntil;
+        s.history = ds.history || [];
+      }
+    });
+  }
+  if (state.userRole) {
+    document.getElementById('role-overlay').style.display = 'none';
+    document.getElementById('role-badge').textContent = 'РОЛЬ: ' + state.userRole.toUpperCase();
+  }
+  document.getElementById('simrate').textContent = state.simRate;
+  refreshPanels();
+  renderControllers();
+}
+
+function deleteSavedGame(key) {
+  if (!confirm('Удалить сохранение ' + key + '?')) return;
+  localStorage.removeItem(key);
+  renderSavedGamesList();
+}
+
+function exportHistory() {
+  const history = {
+    timestamp: Date.now(),
+    flights: state.flights.map(f => ({
+      callsign: f.callsign,
+      route: `${f.dep_icao}→${f.arr_icao}`,
+      schedDep: f.schedDep,
+      deliveryStatus: f.deliveryStatus,
+      services: f.services,
+      additionalRequests: f.additionalRequests,
+      deliveryLog: f.deliveryLog,
+    })),
+    economy: state.economy,
+    employees: state.employees,
+    bellItems: state.bellItems,
+  };
+  const blob = new Blob([JSON.stringify(history, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ulli_history_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📜 ИСТОРИЯ ЭКСПОРТИРОВАНА', 'Файл сохранён', 'success');
+}
+
+function autoSave() {
+  const saveData = collectSaveData();
+  localStorage.setItem('ulli_save_autosave', JSON.stringify(saveData));
+  state.lastAutoSave = state.simTime;
+}
+
+// ============ DOCUMENTS ============
 const documentContents = {
   fpl: { title: 'FPL — PLAN OF FLIGHT (ICAO FORMAT)', content: `FPL-SU100-IS
 A320/M-SDE3FGHIRWY/LB1
@@ -3465,565 +4409,29 @@ function signDocument() {
 
 function closeDocModal() { document.getElementById('modal-doc').classList.remove('show'); state.currentDoc = null; }
 
-function renderStandsTab() {
-  const section = document.getElementById('stands-section');
-  let html = `<h4>▸ СТОЯНКИ АЭРОПОРТА ULLI</h4>`;
-  html += `<div style="color:#6b7a8f; font-size:10px; margin-bottom:12px;">Клик по стоянке — подробная информация. Цвет: 🟢 свободна, 🟡 занята.</div>`;
-  Object.entries(apronStands).forEach(([apronId, apron]) => {
-    const apronStandsList = airport.stands.filter(s => s.apron === apronId);
-    const freeCount = apronStandsList.filter(s => !s.occupied).length;
-    const busyCount = apronStandsList.filter(s => s.occupied).length;
-    const apronClosed = state.aprons[apronId]?.status === 'CLOSED';
-    html += `<div class="apron-section">
-      <div class="apron-header" style="border-left-color:${apron.color};">
-        <div>
-          <div class="apron-name">${apron.name} ${apronClosed?'<span style="color:#f87171;">[ЗАКРЫТ]</span>':''}</div>
-          <div class="apron-desc">${apron.desc}</div>
-        </div>
-        <div class="apron-stats">
-          <span class="free">● ${freeCount} своб.</span> / 
-          <span class="busy">● ${busyCount} зан.</span> / 
-          Всего: ${apronStandsList.length}
-        </div>
-      </div>
-      <div class="stands-grid">`;
-    apronStandsList.forEach(s => {
-      const isOccupied = s.occupied;
-      const occupiedFlight = isOccupied ? state.flights.find(f => f.callsign === s.occupiedBy) : null;
-      let timerText = '';
-      if (isOccupied && occupiedFlight) {
-        if (occupiedFlight.isDeparture) {
-          const timeToDep = occupiedFlight.schedDep - state.simTime;
-          timerText = `Вылет: ${fmtHM(occupiedFlight.schedDep)} (${fmtCountdown(timeToDep).text})`;
-        } else {
-          timerText = `Прибыл: ${fmtHM(s.occupiedSince)}`;
-        }
-      } else if (s.occupiedUntil) {
-        timerText = `Освободилась: ${fmtHM(s.occupiedUntil)}`;
-      } else {
-        timerText = 'Свободна';
-      }
-      html += `<div class="stand-card ${isOccupied?'occupied':'free'}" onclick="openStandDetail('${s.id}')">
-        <div class="stand-id">${s.id}</div>
-        <div class="stand-type">${s.type === 'cargo' ? '📦 Груз' : s.type === 'business' ? '💼 Бизнес' : s.type === 'ga' ? '🚁 АОН' : '✈ Пасс'}</div>
-        ${isOccupied ? `<div class="stand-ac">${s.occupiedBy}</div><div class="stand-timer">${timerText}</div>` : `<div class="stand-ac" style="color:#4ade80;">СВОБОДНА</div>`}
-      </div>`;
-    });
-    html += `</div></div>`;
-  });
-  section.innerHTML = html;
-}
-
-function openStandDetail(standId) {
-  const stand = airport.stands.find(s => s.id === standId);
-  if (!stand) return;
-  state.selectedStand = standId;
-  document.getElementById('sd-name').textContent = `СТОЯНКА ${standId}`;
-  const apronInfo = apronStands[stand.apron];
-  document.getElementById('sd-sub').textContent = `${apronInfo?.name || ''} · Тип: ${stand.type}`;
-  const body = document.getElementById('stand-detail-body');
-  const isOccupied = stand.occupied;
-  const occupiedFlight = isOccupied ? state.flights.find(f => f.callsign === stand.occupiedBy) : null;
-  const occupiedAC = isOccupied ? state.aircraft.find(a => a.callsign === stand.occupiedBy) : null;
-  let html = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">`;
-  html += `<div class="info-block"><div class="lbl">СТОЯНКА</div><div class="val">${stand.id}</div></div>`;
-  html += `<div class="info-block"><div class="lbl">ПЕРРОН</div><div class="val">${stand.apron} · ${apronInfo?.name||''}</div></div>`;
-  html += `<div class="info-block"><div class="lbl">ТИП</div><div class="val amber">${stand.type === 'cargo' ? 'ГРУЗОВАЯ' : stand.type === 'business' ? 'БИЗНЕС' : stand.type === 'ga' ? 'АОН' : 'ПАССАЖИРСКАЯ'}</div></div>`;
-  html += `<div class="info-block"><div class="lbl">СТАТУС</div><div class="val ${isOccupied?'amber':''}">${isOccupied ? 'ЗАНЯТА' : 'СВОБОДНА'}</div></div>`;
-  html += `</div>`;
-  if (isOccupied && occupiedFlight) {
-    html += `<div class="section-head">▸ ТЕКУЩЕЕ ВС</div>`;
-    html += `<div class="info-grid">
-      <div class="info-block"><div class="lbl">ПОЗЫВНОЙ</div><div class="val">${occupiedFlight.callsign}</div></div>
-      <div class="info-block"><div class="lbl">ТИП ВС</div><div class="val">${occupiedFlight.acType}</div></div>
-      <div class="info-block"><div class="lbl">РЕГИСТРАЦИЯ</div><div class="val">${occupiedFlight.acReg}</div></div>
-      <div class="info-block"><div class="lbl">РЕЙС</div><div class="val">${occupiedFlight.dep_icao} → ${occupiedFlight.arr_icao}</div></div>
-      <div class="info-block"><div class="lbl">ПЛАН. ВЫЛЕТ</div><div class="val amber">${fmtHM(occupiedFlight.schedDep)}</div></div>
-      <div class="info-block"><div class="lbl">СТАТУС DEL</div><div class="val amber">${occupiedFlight.deliveryStatus}</div></div>
-    </div>`;
-    if (occupiedAC) {
-      const timeOnStand = state.simTime - stand.occupiedSince;
-      html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #2a3a4f;">
-        <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ ТЕКУЩЕЕ СОСТОЯНИЕ</div>
-        <div style="font-size:11px;">Состояние: <span style="color:#4ade80;">${occupiedAC.state}</span></div>
-        <div style="font-size:11px;">На стоянке: <span style="color:#fbbf24;">${fmtDuration(timeOnStand)}</span></div>
-        <div style="font-size:11px;">Высота: <span style="color:#9fb8c9;">${Math.floor(occupiedAC.alt)} ft</span></div>
-        <div style="font-size:11px;">Топливо: <span style="color:#9fb8c9;">${Math.floor(occupiedFlight.fuel.current)} кг</span></div>
-      </div>`;
-    }
-    if (occupiedFlight.isDeparture) {
-      const timeToDep = occupiedFlight.schedDep - state.simTime;
-      const countdown = fmtCountdown(timeToDep);
-      html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #fbbf24;">
-        <div style="color:#fbbf24; font-size:11px; margin-bottom:4px;">▸ ДО ВЫЛЕТА</div>
-        <div class="countdown ${countdown.cls}" style="font-size:16px;">${countdown.text}</div>
-      </div>`;
-    }
-  } else if (stand.occupiedUntil) {
-    const timeSinceFree = state.simTime - stand.occupiedUntil;
-    html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #4ade80;">
-      <div style="color:#4ade80; font-size:11px; margin-bottom:4px;">▸ ОСВОБОДИЛАСЬ</div>
-      <div style="font-size:11px;">${fmtHM(stand.occupiedUntil)} (${fmtDuration(timeSinceFree)} назад)</div>
-    </div>`;
-  } else {
-    html += `<div style="margin-top:10px; padding:8px; background:#0a0e14; border:1px solid #4ade80;">
-      <div style="color:#4ade80; font-size:11px;">▸ СТОЯНКА СВОБОДНА И ГОТОВА К ПРИЁМУ ВС</div>
-    </div>`;
-  }
-  html += `<div class="section-head">▸ ИСТОРИЯ СТОЯНКИ</div>`;
-  if (stand.history && stand.history.length > 0) {
-    html += `<div style="max-height:200px; overflow-y:auto;">`;
-    stand.history.forEach(h => {
-      html += `<div class="stand-history-item">
-        <div class="sh-time">${fmtTime(h.time)}</div>
-        <div class="sh-ac">${h.type}</div>
-        <div class="sh-msg">${h.msg}</div>
-      </div>`;
-    });
-    html += `</div>`;
-  } else {
-    html += `<div style="color:#6b7a8f; padding:10px; text-align:center;">История пуста</div>`;
-  }
-  body.innerHTML = html;
-  document.getElementById('modal-stand').classList.add('show');
-}
-
-function closeStandModal() { state.selectedStand = null; document.getElementById('modal-stand').classList.remove('show'); }
-
-// ============ HR MODAL ============
-function showHRModal() {
-  document.getElementById('modal-hr').classList.add('show');
-  renderHRContent();
-}
-function closeHRModal() { document.getElementById('modal-hr').classList.remove('show'); }
-
-function renderHRContent() {
-  const content = document.getElementById('hr-modal-body');
-  const activeEmps = getActiveEmployees();
-  const totalPayroll = calculateMonthlyPayroll();
-  const totalEmps = state.employees.length;
-  const onVacation = state.employees.filter(e => e.status === 'vacation').length;
-  const fired = state.employees.filter(e => e.status === 'fired').length;
-  
-  let html = `<div class="hr-stats">
-    <div class="hr-stat"><div class="hr-val">${totalEmps}</div><div class="hr-label">ВСЕГО СОТРУДНИКОВ</div></div>
-    <div class="hr-stat"><div class="hr-val">${activeEmps.length}</div><div class="hr-label">АКТИВНЫХ</div></div>
-    <div class="hr-stat warn"><div class="hr-val">${onVacation}</div><div class="hr-label">В ОТПУСКЕ</div></div>
-    <div class="hr-stat danger"><div class="hr-val">${fired}</div><div class="hr-label">УВОЛЕНО</div></div>
-  </div>`;
-  
-  html += `<div class="econ-box" style="margin-bottom:16px;">
-    <span style="color:#6b7a8f; font-size:10px;">МЕСЯЧНЫЙ ФОНД ЗАРПЛАТ: </span>
-    <span class="val">${totalPayroll.toLocaleString('ru')} ₽</span>
-    <span style="color:#6b7a8f; font-size:10px; margin-left:10px;">ГОДОВОЙ: </span>
-    <span class="val">${(totalPayroll*12).toLocaleString('ru')} ₽</span>
-  </div>`;
-  
-  // Schedule editor
-  html += `<div class="section-head">▸ РЕЖИМ РАБОТЫ АЭРОПОРТА</div>`;
-  html += `<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin-bottom:16px;">`;
-  ['mon','tue','wed','thu','fri','sat','sun'].forEach(day => {
-    const sch = state.hrSchedule[day];
-    const dayNames = {mon:'ПН',tue:'ВТ',wed:'СР',thu:'ЧТ',fri:'ПТ',sat:'СБ',sun:'ВС'};
-    html += `<div style="background:#0a0e14; border:1px solid #2a3a4f; padding:6px; text-align:center;">
-      <div style="color:#fbbf24; font-size:10px; font-weight:bold;">${dayNames[day]}</div>
-      <input type="number" value="${sch.start}" min="0" max="23" style="width:40px; padding:2px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; font-family:inherit; font-size:10px; text-align:center;" onchange="updateSchedule('${day}','start',this.value)">
-      <span style="color:#6b7a8f; font-size:9px;">-</span>
-      <input type="number" value="${sch.end}" min="0" max="24" style="width:40px; padding:2px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; font-family:inherit; font-size:10px; text-align:center;" onchange="updateSchedule('${day}','end',this.value)">
-    </div>`;
-  });
-  html += `</div>`;
-  
-  // Employees list
-  html += `<div class="section-head">▸ СПИСОК СОТРУДНИКОВ</div>`;
-  html += `<div style="margin-bottom:10px;"><input type="text" id="hr_search" placeholder="Поиск по ФИО или должности..." oninput="filterEmployees()" style="width:100%; padding:6px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; font-family:inherit;"></div>`;
-  html += `<div id="hr-employee-list">`;
-  state.employees.forEach((emp, idx) => {
-    const rankClass = emp.rank === 'senior' ? 'senior' : emp.rank === 'chief' ? 'chief' : '';
-    const rankLabel = emp.rank === 'senior' ? 'СТАРШИЙ' : emp.rank === 'chief' ? 'ВЕДУЩИЙ' : 'СПЕЦИАЛИСТ';
-    html += `<div class="employee-card" data-emp-idx="${idx}" onclick="showEmployeeDetail(${idx})">
-      <div class="emp-header">
-        <div>
-          <span class="emp-rank ${rankClass}">${rankLabel}</span>
-          <span class="emp-name">${emp.fullName}</span>
-        </div>
-        <span class="emp-status ${emp.status}">${emp.status === 'active' ? 'АКТИВЕН' : emp.status === 'vacation' ? 'ОТПУСК' : 'УВОЛЕН'}</span>
-      </div>
-      <div class="emp-position">${emp.positionName} · Таб. №${emp.id}</div>
-      <div class="emp-details">
-        <div>Д.Р.: <span>${emp.dob}</span></div>
-        <div>Принят: <span>${fmtHM(emp.hireDate).split(':')[0]}:${fmtHM(emp.hireDate).split(':')[1]}.${new Date(emp.hireDate).getUTCFullYear()}</span></div>
-        <div>Компетенция: <span style="color:${emp.competence>80?'#4ade80':emp.competence>60?'#fbbf24':'#f87171'};">${emp.competence}%</span></div>
-        <div>Зарплата: <span>${emp.salary.toLocaleString('ru')} ₽</span></div>
-      </div>
-    </div>`;
-  });
-  html += `</div>`;
-  
-  content.innerHTML = html;
-}
-
-function updateSchedule(day, field, value) {
-  state.hrSchedule[day][field] = parseInt(value);
-  showToast('📅 ГРАФИК ОБНОВЛЁН', `${day.toUpperCase()} ${field}: ${value}`, 'info');
-}
-
-function filterEmployees() {
-  const search = document.getElementById('hr_search')?.value.toLowerCase() || '';
-  document.querySelectorAll('.employee-card').forEach(card => {
-    const idx = parseInt(card.dataset.empIdx);
-    const emp = state.employees[idx];
-    const match = emp.fullName.toLowerCase().includes(search) || emp.positionName.toLowerCase().includes(search);
-    card.style.display = match ? 'block' : 'none';
+function renderStrips() {
+  const bay = document.getElementById('strip-bay');
+  bay.innerHTML = '';
+  state.aircraft.filter(a => isRelevantToController(a, state.activeController)).slice(0,8).forEach(ac => {
+    const s = document.createElement('div');
+    s.className = 'strip';
+    let info = ac.callsign + ' · ' + ac.state;
+    if (ac.assignedRunway) info += ' · ' + ac.assignedRunway;
+    const reqs = getPendingRequests(ac).filter(r => r.pos === state.activeController);
+    if (reqs.length > 0) { s.classList.add('has-req'); info = '⚠ ' + info; }
+    s.textContent = info;
+    s.onclick = () => openFlightCard(ac.callsign);
+    s.ondblclick = () => openFlightCard(ac.callsign);
+    bay.appendChild(s);
   });
 }
 
-function showEmployeeDetail(idx) {
-  const emp = state.employees[idx];
-  if (!emp) return;
-  const rankLabel = emp.rank === 'senior' ? 'СТАРШИЙ СПЕЦИАЛИСТ' : emp.rank === 'chief' ? 'ВЕДУЩИЙ СПЕЦИАЛИСТ' : 'СПЕЦИАЛИСТ';
-  const hireDate = new Date(emp.hireDate);
-  const hireStr = `${String(hireDate.getUTCDate()).padStart(2,'0')}.${String(hireDate.getUTCMonth()+1).padStart(2,'0')}.${hireDate.getUTCFullYear()}`;
-  
-  let html = `<div style="padding:16px;">
-    <div style="color:#4ade80; font-size:18px; font-weight:bold; margin-bottom:4px;">${emp.fullName}</div>
-    <div style="color:#fbbf24; font-size:12px; margin-bottom:12px;">${emp.positionName} · Таб. №${emp.id}</div>
-    
-    <div class="info-grid" style="margin-bottom:16px;">
-      <div class="info-block"><div class="lbl">РАНГ</div><div class="val">${rankLabel}</div></div>
-      <div class="info-block"><div class="lbl">КОМПЕТЕНЦИЯ</div><div class="val amber">${emp.competence}%</div></div>
-      <div class="info-block"><div class="lbl">ЗАРПЛАТА</div><div class="val">${emp.salary.toLocaleString('ru')} ₽/мес</div></div>
-      <div class="info-block"><div class="lbl">СТАТУС</div><div class="val ${emp.status==='active'?'amber':''}">${emp.status === 'active' ? 'АКТИВЕН' : emp.status === 'vacation' ? 'В ОТПУСКЕ' : 'УВОЛЕН'}</div></div>
-      <div class="info-block"><div class="lbl">ДАТА РОЖДЕНИЯ</div><div class="val">${emp.dob}</div></div>
-      <div class="info-block"><div class="lbl">ПРИНЯТ НА РАБОТУ</div><div class="val">${hireStr}</div></div>
-    </div>
-    
-    ${emp.fireDate ? `<div style="padding:8px; background:#3a1a1a; border:1px solid #f87171; margin-bottom:12px;">
-      <div style="color:#f87171; font-weight:bold;">УВОЛЕН: ${fmtHM(emp.fireDate)}</div>
-      <div style="color:#9fb8c9; font-size:11px; margin-top:4px;">Причина: ${emp.fireReason}</div>
-    </div>` : ''}
-    
-    <div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:12px;">
-      <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ ДОПУСК СБ</div>
-      <div style="font-size:11px;">Служба безопасности: <span style="color:${emp.securityClearance?'#4ade80':'#f87171'}; font-weight:bold;">${emp.securityClearance ? '✓ ДОПУСК ПОЛУЧЕН' : '✗ ДОПУСК ОЖИДАЕТ'}</span></div>
-    </div>
-    
-    <div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:12px;">
-      <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ ГРАФИК РАБОТЫ</div>
-      ${Object.entries(emp.schedule).map(([day, sch]) => {
-        const dayNames = {mon:'ПН',tue:'ВТ',wed:'СР',thu:'ЧТ',fri:'ПТ',sat:'СБ',sun:'ВС'};
-        return `<div style="font-size:11px; padding:2px 0;">${dayNames[day]}: ${String(sch.start).padStart(2,'0')}:00 - ${String(sch.end).padStart(2,'0')}:00</div>`;
-      }).join('')}
-    </div>
-    
-    <div style="display:flex; gap:8px; justify-content:flex-end;">
-      ${emp.status === 'active' ? `<button onclick="sendEmployeeOnVacation(${idx})" style="padding:6px 12px; background:#3a2a0a; border:1px solid #fbbf24; color:#fbbf24; cursor:pointer; font-family:inherit;">ОТПУСК</button>` : ''}
-      ${emp.status === 'vacation' ? `<button onclick="returnEmployeeFromVacation(${idx})" style="padding:6px 12px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">ВЕРНУТЬ</button>` : ''}
-      ${emp.status !== 'fired' ? `<button onclick="fireEmployee(${idx})" style="padding:6px 12px; background:#3a1a1a; border:1px solid #f87171; color:#f87171; cursor:pointer; font-family:inherit;">УВОЛИТЬ</button>` : ''}
-      <button onclick="closeHRModal()" style="padding:6px 12px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">ЗАКРЫТЬ</button>
-    </div>
-  </div>`;
-  
-  document.getElementById('hr-modal-body').innerHTML = html;
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab===name));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.toggle('active', t.id==='tab-'+name));
 }
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => switchTab(t.dataset.tab));
 
-function sendEmployeeOnVacation(idx) {
-  state.employees[idx].status = 'vacation';
-  showToast('🏖 ОТПУСК', `${state.employees[idx].fullName} отправлен в отпуск`, 'info');
-  renderHRContent();
-}
-
-function returnEmployeeFromVacation(idx) {
-  state.employees[idx].status = 'active';
-  showToast('✓ ВОЗВРАТ', `${state.employees[idx].fullName} вернулся из отпуска`, 'success');
-  renderHRContent();
-}
-
-function fireEmployee(idx) {
-  const reason = prompt('Причина увольнения:', 'По собственному желанию');
-  if (reason === null) return;
-  state.employees[idx].status = 'fired';
-  state.employees[idx].fireDate = state.simTime;
-  state.employees[idx].fireReason = reason;
-  showToast('✗ УВОЛЕН', `${state.employees[idx].fullName}: ${reason}`, 'warn');
-  renderHRContent();
-}
-
-// ============ SOUND MODAL ============
-function showSoundModal() {
-  document.getElementById('modal-sound').classList.add('show');
-  renderSoundContent();
-}
-function closeSoundModal() { document.getElementById('modal-sound').classList.remove('show'); }
-
-function renderSoundContent() {
-  const content = document.getElementById('sound-modal-body');
-  const soundLabels = {
-    request: '📨 Запрос от борта',
-    approval: '✓ Разрешение получено',
-    warning: '⚠ Предупреждение',
-    danger: '🚨 Опасность / Go-around',
-    success: '✅ Успешное действие',
-    aircraft_spawn: '✈ Появление борта на радаре',
-    aircraft_land: '🛬 Посадка',
-    aircraft_takeoff: '🛫 Взлёт',
-    handoff: '🔄 Передача между диспетчерами',
-    bell: '🔔 Уведомление',
-  };
-  let html = `<div style="margin-bottom:12px;">
-    <div class="check-row"><input type="checkbox" id="sound_master" ${state.soundEnabled?'checked':''} onchange="toggleMasterSound()"><label for="sound_master" style="font-weight:bold; color:#fbbf24;">ЗВУКИ ВКЛЮЧЕНЫ</label></div>
-  </div>`;
-  html += `<div class="section-head">▸ НАСТРОЙКИ ЗВУКОВ</div>`;
-  Object.entries(state.soundSettings).forEach(([key, s]) => {
-    html += `<div class="sound-item">
-      <input type="checkbox" ${s.enabled?'checked':''} onchange="toggleSound('${key}', this.checked)">
-      <label>${soundLabels[key] || key}</label>
-      <input type="range" min="0" max="1" step="0.1" value="${s.volume}" onchange="setSoundVolume('${key}', this.value)">
-      <button onclick="testSound('${key}')">▶ ТЕСТ</button>
-    </div>`;
-  });
-  html += `<div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
-    <button onclick="closeSoundModal()" style="padding:6px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">ЗАКРЫТЬ</button>
-  </div>`;
-  content.innerHTML = html;
-}
-
-function toggleMasterSound() {
-  state.soundEnabled = document.getElementById('sound_master').checked;
-  if (state.soundEnabled) initAudio();
-}
-
-function toggleSound(key, enabled) {
-  state.soundSettings[key].enabled = enabled;
-}
-
-function setSoundVolume(key, volume) {
-  state.soundSettings[key].volume = parseFloat(volume);
-}
-
-function testSound(key) {
-  playSound(key);
-}
-
-// ============ SAVE/LOAD MODAL ============
-function showSaveModal() {
-  document.getElementById('modal-save').classList.add('show');
-  renderSaveContent();
-}
-function closeSaveModal() { document.getElementById('modal-save').classList.remove('show'); }
-
-function renderSaveContent() {
-  const content = document.getElementById('save-modal-body');
-  const lastSave = state.lastAutoSave ? fmtTime(state.lastAutoSave) : 'никогда';
-  content.innerHTML = `
-    <div style="padding:12px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:12px;">
-      <div style="color:#fbbf24; font-size:11px; margin-bottom:6px;">▸ АВТОСОХРАНЕНИЕ</div>
-      <div style="font-size:11px; color:#9fb8c9;">Последнее автосохранение: <span style="color:#4ade80;">${lastSave}</span></div>
-      <div style="font-size:10px; color:#6b7a8f; margin-top:4px;">Автосохранение происходит каждые 10 минут симуляционного времени в формате JSON.</div>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-      <button onclick="manualSave()" style="padding:8px 16px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">💾 СОХРАНИТЬ ИГРУ (JSON)</button>
-      <button onclick="document.getElementById('load-file-input').click()" style="padding:8px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">📂 ЗАГРУЗИТЬ ИГРУ</button>
-      <input type="file" id="load-file-input" accept=".json" style="display:none;" onchange="loadGameFromFile(event)">
-      <button onclick="exportHistory()" style="padding:8px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">📜 ЭКСПОРТ ИСТОРИИ</button>
-    </div>
-    <div class="section-head">▸ СОХРАНЁННЫЕ ИГРЫ В LOCALSTORAGE</div>
-    <div id="saved-games-list"></div>
-  `;
-  renderSavedGamesList();
-}
-
-function renderSavedGamesList() {
-  const list = document.getElementById('saved-games-list');
-  if (!list) return;
-  const keys = Object.keys(localStorage).filter(k => k.startsWith('ulli_save_'));
-  if (keys.length === 0) {
-    list.innerHTML = '<div style="color:#6b7a8f; padding:10px;">Нет сохранённых игр</div>';
-    return;
-  }
-  list.innerHTML = keys.map(k => {
-    try {
-      const data = JSON.parse(localStorage.getItem(k));
-      const date = new Date(data.timestamp).toLocaleString('ru');
-      return `<div style="padding:8px; background:#0a0e14; border:1px solid #2a3a4f; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="color:#4ade80; font-weight:bold;">${k.replace('ulli_save_','')}</div>
-          <div style="color:#6b7a8f; font-size:10px;">${date}</div>
-        </div>
-        <div style="display:flex; gap:4px;">
-          <button onclick="loadSavedGame('${k}')" style="padding:4px 10px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit; font-size:10px;">ЗАГРУЗИТЬ</button>
-          <button onclick="deleteSavedGame('${k}')" style="padding:4px 10px; background:#3a1a1a; border:1px solid #f87171; color:#f87171; cursor:pointer; font-family:inherit; font-size:10px;">УДАЛИТЬ</button>
-        </div>
-      </div>`;
-    } catch(e) { return ''; }
-  }).join('');
-}
-
-function manualSave() {
-  const name = prompt('Название сохранения:', 'save_' + new Date().toISOString().slice(0,10));
-  if (!name) return;
-  const saveData = collectSaveData();
-  localStorage.setItem('ulli_save_' + name, JSON.stringify(saveData));
-  // Также скачать файл
-  downloadSaveFile(saveData, name);
-  showToast('💾 ИГРА СОХРАНЕНА', name, 'success');
-  renderSaveContent();
-}
-
-function collectSaveData() {
-  return {
-    timestamp: Date.now(),
-    simTime: state.simTime,
-    simRate: state.simRate,
-    activeController: state.activeController,
-    activeView: state.activeView,
-    selectedAC: state.selectedAC,
-    aircraft: state.aircraft.map(a => ({...a, _hist: undefined})),
-    flights: state.flights,
-    routes: state.routes,
-    maintenance: state.maintenance,
-    nextFlightNum: state.nextFlightNum,
-    nextACReg: state.nextACReg,
-    activeRunway: state.activeRunway,
-    runwayDirection: state.runwayDirection,
-    modules: state.modules,
-    economy: state.economy,
-    runways: state.runways,
-    aprons: state.aprons,
-    metar: state.metar,
-    employees: state.employees,
-    hrSchedule: state.hrSchedule,
-    soundSettings: state.soundSettings,
-    soundEnabled: state.soundEnabled,
-    userRole: state.userRole,
-    svcRequests: state.svcRequests,
-    requestCounter: state.requestCounter,
-    stands: airport.stands.map(s => ({id:s.id, occupied:s.occupied, occupiedBy:s.occupiedBy, occupiedSince:s.occupiedSince, occupiedUntil:s.occupiedUntil, history:s.history})),
-  };
-}
-
-function downloadSaveFile(data, name) {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `ulli_save_${name}_${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function loadSavedGame(key) {
-  const data = localStorage.getItem(key);
-  if (!data) return;
-  if (!confirm('Загрузить сохранение? Текущий прогресс будет потерян.')) return;
-  applySaveData(JSON.parse(data));
-  closeSaveModal();
-  showToast('📂 ИГРА ЗАГРУЖЕНА', key, 'success');
-}
-
-function loadGameFromFile(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    try {
-      const data = JSON.parse(e.target.result);
-      applySaveData(data);
-      closeSaveModal();
-      showToast('📂 ИГРА ЗАГРУЖЕНА', file.name, 'success');
-    } catch(err) {
-      alert('Ошибка загрузки файла: ' + err.message);
-    }
-  };
-  reader.readAsText(file);
-}
-
-function applySaveData(data) {
-  state.simTime = data.simTime;
-  state.simRate = data.simRate || 60;
-  state.activeController = data.activeController;
-  state.activeView = data.activeView;
-  state.selectedAC = data.selectedAC;
-  state.aircraft = data.aircraft || [];
-  state.flights = data.flights || [];
-  state.routes = data.routes || [];
-  state.maintenance = data.maintenance || [];
-  state.nextFlightNum = data.nextFlightNum || 100;
-  state.nextACReg = data.nextACReg || 1;
-  state.activeRunway = data.activeRunway || '10L';
-  state.runwayDirection = data.runwayDirection || '10';
-  state.modules = data.modules || state.modules;
-  state.economy = data.economy || state.economy;
-  state.runways = data.runways || state.runways;
-  state.aprons = data.aprons || state.aprons;
-  state.metar = data.metar || state.metar;
-  state.employees = data.employees || [];
-  state.hrSchedule = data.hrSchedule || state.hrSchedule;
-  state.soundSettings = data.soundSettings || state.soundSettings;
-  state.soundEnabled = data.soundEnabled !== undefined ? data.soundEnabled : true;
-  state.userRole = data.userRole;
-  state.svcRequests = data.svcRequests || [];
-  state.requestCounter = data.requestCounter || 0;
-  if (data.stands) {
-    data.stands.forEach(ds => {
-      const s = airport.stands.find(x => x.id === ds.id);
-      if (s) {
-        s.occupied = ds.occupied;
-        s.occupiedBy = ds.occupiedBy;
-        s.occupiedSince = ds.occupiedSince;
-        s.occupiedUntil = ds.occupiedUntil;
-        s.history = ds.history || [];
-      }
-    });
-  }
-  if (state.userRole) {
-    document.getElementById('role-overlay').style.display = 'none';
-    document.getElementById('role-badge').textContent = 'РОЛЬ: ' + state.userRole.toUpperCase();
-  }
-  document.getElementById('simrate').textContent = state.simRate;
-  refreshPanels();
-  renderControllers();
-}
-
-function deleteSavedGame(key) {
-  if (!confirm('Удалить сохранение ' + key + '?')) return;
-  localStorage.removeItem(key);
-  renderSavedGamesList();
-}
-
-function exportHistory() {
-  const history = {
-    timestamp: Date.now(),
-    flights: state.flights.map(f => ({
-      callsign: f.callsign,
-      route: `${f.dep_icao}→${f.arr_icao}`,
-      schedDep: f.schedDep,
-      deliveryStatus: f.deliveryStatus,
-      services: f.services,
-      additionalRequests: f.additionalRequests,
-      deliveryLog: f.deliveryLog,
-    })),
-    economy: state.economy,
-    employees: state.employees,
-    bellItems: state.bellItems,
-  };
-  const blob = new Blob([JSON.stringify(history, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `ulli_history_${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('📜 ИСТОРИЯ ЭКСПОРТИРОВАНА', 'Файл сохранён', 'success');
-}
-
-function autoSave() {
-  const saveData = collectSaveData();
-  localStorage.setItem('ulli_save_autosave', JSON.stringify(saveData));
-  state.lastAutoSave = state.simTime;
-}
-
-// ============ METAR MODAL ============
 function showMetarModal() {
   document.getElementById('modal-metar').classList.add('show');
   renderMetarContent();
@@ -4164,56 +4572,6 @@ function showEconModal() {
 }
 function closeEconModal() { document.getElementById('modal-econ').classList.remove('show'); }
 
-function renderEconContent() {
-  const e = state.economy;
-  const monthlyPayroll = calculateMonthlyPayroll();
-  const content = document.getElementById('econ-modal-body');
-  content.innerHTML = `
-    <div class="econ-stats">
-      <div class="econ-stat"><div class="stat-val">${e.balance.toLocaleString('ru')} ₽</div><div class="stat-label">БАЛАНС АЭРОПОРТА</div></div>
-      <div class="econ-stat"><div class="stat-val">${e.revenue.toLocaleString('ru')} ₽</div><div class="stat-label">ДОХОД</div></div>
-      <div class="econ-stat ${e.expenses>0?'danger':''}"><div class="stat-val">${e.expenses.toLocaleString('ru')} ₽</div><div class="stat-label">РАСХОД</div></div>
-      <div class="econ-stat warn"><div class="stat-val">${monthlyPayroll.toLocaleString('ru')} ₽</div><div class="stat-label">ФОНД ЗАРПЛАТ/МЕС</div></div>
-    </div>
-    <div class="section-head">▸ ЦЕНЫ НА УСЛУГИ</div>
-    <div class="econ-prices">
-      <div class="econ-price-item"><label>🛬 Посадка (₽)</label><input type="number" id="econ_price_landing" value="${e.prices.landing||150000}"></div>
-      <div class="econ-price-item"><label>🛫 Взлёт (₽)</label><input type="number" id="econ_price_takeoff" value="${e.prices.takeoff||120000}"></div>
-      <div class="econ-price-item"><label>🅿️ Парковка/час (₽)</label><input type="number" id="econ_price_parking" value="${e.prices.parking||5000}"></div>
-      <div class="econ-price-item"><label>⛽ Топливо/литр (₽)</label><input type="number" id="econ_price_fuel" value="${e.prices.fuel||85}"></div>
-      <div class="econ-price-item"><label>🧹 Клининг (₽)</label><input type="number" id="econ_price_cleaning" value="${e.prices.cleaning||45000}"></div>
-      <div class="econ-price-item"><label>🍽 Кейтеринг (₽)</label><input type="number" id="econ_price_catering" value="${e.prices.catering||120000}"></div>
-      <div class="econ-price-item"><label>📦 Грузовой терминал (₽)</label><input type="number" id="econ_price_cargo" value="${e.prices.cargo||250000}"></div>
-    </div>
-    <div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
-      <button onclick="resetEconomy()" style="padding:6px 16px; background:#3a1a1a; border:1px solid #f87171; color:#f87171; cursor:pointer; font-family:inherit;">СБРОС БАЛАНСА</button>
-      <button onclick="applyEconomy()" style="padding:6px 16px; background:#1f3a2a; border:1px solid #4ade80; color:#4ade80; cursor:pointer; font-family:inherit;">ПРИМЕНИТЬ ЦЕНЫ</button>
-      <button onclick="closeEconModal()" style="padding:6px 16px; background:#1a2332; border:1px solid #2a3a4f; color:#9fb8c9; cursor:pointer; font-family:inherit;">ЗАКРЫТЬ</button>
-    </div>
-  `;
-}
-
-function applyEconomy() {
-  state.economy.prices.landing = parseInt(document.getElementById('econ_price_landing').value) || 150000;
-  state.economy.prices.takeoff = parseInt(document.getElementById('econ_price_takeoff').value) || 120000;
-  state.economy.prices.parking = parseInt(document.getElementById('econ_price_parking').value) || 5000;
-  state.economy.prices.fuel = parseInt(document.getElementById('econ_price_fuel').value) || 85;
-  state.economy.prices.cleaning = parseInt(document.getElementById('econ_price_cleaning').value) || 45000;
-  state.economy.prices.catering = parseInt(document.getElementById('econ_price_catering').value) || 120000;
-  state.economy.prices.cargo = parseInt(document.getElementById('econ_price_cargo').value) || 250000;
-  showToast('💰 ЦЕНЫ ОБНОВЛЕНЫ', 'Экономика аэропорта обновлена', 'success');
-  renderEconContent();
-}
-
-function resetEconomy() {
-  if (!confirm('Сбросить баланс экономики?')) return;
-  state.economy.balance = 5000000;
-  state.economy.revenue = 0;
-  state.economy.expenses = 0;
-  renderEconContent();
-  showToast('💰 БАЛАНС СБРОШЕН', 'Баланс: 5 000 000 ₽', 'warn');
-}
-
 function showRwyModal() {
   document.getElementById('modal-rwy').classList.add('show');
   renderRwyContent();
@@ -4232,7 +4590,7 @@ function renderRwyContent() {
   </div>`;
   html += `<div class="rwy-control-panel">
     <h4>▸ РЕЖИМЫ ИСПОЛЬЗОВАНИЯ ВПП</h4>
-    <div style="color:#6b7a8f; font-size:10px; margin-bottom:8px;">Отметьте чекбоксами назначение каждой ВПП.</div>
+    <div style="color:#6b7a8f; font-size:10px; margin-bottom:8px;">Отметьте чекбоксами назначение каждой ВПП. Можно использовать обе одновременно.</div>
     <div class="rwy-matrix">
       <div class="header-cell">ВПП</div>
       <div class="header-cell">🛬 ПРИЁМ</div>
@@ -4343,7 +4701,7 @@ function openModal() {
   document.getElementById('s-date').value = d.toISOString().slice(0,10);
   document.getElementById('s-time').value = d.toISOString().slice(11,16);
   ['del','gnd','twr','app','ctr'].forEach(m => document.getElementById('m-'+m).checked = state.modules[m]);
-  ['checkin','baggage','cargo','fuel','cleaning','catering','water','sewage','stairs','tow','tech','deice'].forEach(s => document.getElementById('s-'+s).checked = state.modules[s]);
+  ['checkin','baggage','cargo','fuel','cleaning','catering','water','sewage','stairs','tow','tech','deice','security'].forEach(s => document.getElementById('s-'+s).checked = state.modules[s]);
   renderRouteList();
 }
 function closeModal() { document.getElementById('modal-settings').classList.remove('show'); }
@@ -4374,7 +4732,7 @@ function applySettings() {
   const timeStr = document.getElementById('s-time').value;
   if (dateStr && timeStr) state.simTime = new Date(dateStr + 'T' + timeStr + ':00Z').getTime();
   ['del','gnd','twr','app','ctr'].forEach(m => state.modules[m] = document.getElementById('m-'+m).checked);
-  ['checkin','baggage','cargo','fuel','cleaning','catering','water','sewage','stairs','tow','tech','deice'].forEach(s => state.modules[s] = document.getElementById('s-'+s).checked);
+  ['checkin','baggage','cargo','fuel','cleaning','catering','water','sewage','stairs','tow','tech','deice','security'].forEach(s => state.modules[s] = document.getElementById('s-'+s).checked);
   if (!state.modules[controllers.find(c=>c.id===state.activeController).module]) {
     const firstEnabled = controllers.find(c => state.modules[c.module]);
     if (firstEnabled) switchController(firstEnabled.id);
@@ -4963,7 +5321,6 @@ function loop(now) {
     });
     
     if (state.economy.enabled) {
-      // Зарплаты каждый симуляционный день
       if (!state._lastPayrollDay) state._lastPayrollDay = Math.floor(state.simTime / 86400000);
       const currentDay = Math.floor(state.simTime / 86400000);
       if (currentDay > state._lastPayrollDay) {
@@ -4987,7 +5344,6 @@ function loop(now) {
       });
     }
     
-    // Автосохранение каждые 10 минут сим-времени
     if (state.simTime - state.lastAutoSave >= 600000) {
       autoSave();
       state.lastAutoSave = state.simTime;
@@ -5012,6 +5368,9 @@ function loop(now) {
     } else if (state.viewMode === 'ops') {
       const opsPanel = document.getElementById('ops-panel');
       if (opsPanel && opsPanel.classList.contains('active')) opsPanel.innerHTML = renderOpsScheduleFull();
+    } else if (state.viewMode === 'gps') {
+      const gpsPanel = document.getElementById('gps-panel');
+      if (gpsPanel && gpsPanel.classList.contains('active')) gpsPanel.innerHTML = renderGPSPanel();
     } else if (state.viewMode === 'split') {
       const delPanel = document.getElementById('del-panel');
       const opsPanel = document.getElementById('ops-panel');
@@ -5026,6 +5385,7 @@ function loop(now) {
     renderStandsTab();
     if (state.selectedAC) renderCmdPanel();
     if (state.acModalCallsign) renderACModal();
+    if (state.selectedStand) openStandDetail(state.selectedStand);
   }
   requestAnimationFrame(loop);
 }
